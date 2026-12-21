@@ -1,0 +1,417 @@
+{\rtf1\ansi\ansicpg1252\deff0\deflang1031\deflangfe1031\deftab709{\fonttbl{\f0\fswiss\fprq2\fcharset0 Arial;}{\f1\froman\fprq2\fcharset0 Times New Roman;}{\f2\fnil\fcharset0 Arial;}{\f3\fnil\fcharset0 Consolas;}}
+{\colortbl ;\red0\green0\blue0;\red35\green0\blue221;}
+{\*\generator Msftedit 5.41.21.2509;}\viewkind4\uc1\pard\nowidctlpar\qj\b\f0\fs28 How to build a Super-Mario-Land-Editor\par
+\b0\fs24\par
+\b Levels:\par
+\pard\nowidctlpar\b0\f1\par
+\pard\nowidctlpar\qj\f0 Das SML-Rom ist in 64 Rom-B\'e4nke unterteilt. Jede Rombank ist 4kb gro\'df. Aus Sicht des Gameboys wird jede Rombank (bis auf die nullte) von 4000h bis 7FFFh adressiert. Wenn hier also beispielsweise von 05:4010 gesprochen wird ist damit die Adresse 4010h in RB 05h gemeint. Diese Adresse entspricht der Adresse 14010h im eigentlichen Rom. (4000h * 5 + 4010 - 4000)\par
+\pard\nowidctlpar\f1\par
+\f0 Jedes Level besitzt zwei Rom-B\f1\'e4\f0 nke. \f1\par
+\par
+\f0 Alle Daten von Level 1 sind in RB. 5h. Die dazugeh\f1\'f6\f0 rige Tilepalette ist in RB 25h. Entsprechend sind alle Daten f\f1\'fc\f0 r Level 2 in RB. 6h und die dazugeh\f1\'f6\f0 rige Tilepalette in RB 26h. Insgesamt ist also Platz f\f1\'fc\f0 r bis zu 32 (20h) Level. \f1\par
+\par
+\f0 Die Leveldaten sind wie folgt angeordnet:\f1\par
+\par
+\par
+\pard\nowidctlpar\qj\b\f0 XX:4040 Level Header (80h Bytes):  \par
+\b0\par
+\pard\nowidctlpar Der Level Header enth\f1\'e4\f0 lt verschiedene Informationen \f1\'fc\f0 ber das Level. Er ist 80h bytes lang von denen bisher aber nur die ersten 4 genutzt sind. Der Rest ist reserviert.\f1\par
+\par
+\tab\f0 Byte 00:\tab Level Type:\f1\par
+\par
+\tab\tab\tab\f0 00 = Normales Level\f1\par
+\tab\tab\tab\f0 0A = Marine-Pop-Level (Uboot)\f1\par
+\tab\tab\tab\f0 0B = Sky-Pop-Level (Flugzeug)\f1\par
+\par
+\tab\f0 Byte 01:\tab Level Musik:\f1\par
+\par
+\tab\tab\tab\f0 00 = leave current song\f1\par
+\f0\tab\tab\tab 01 = level complete\par
+\f1\tab\tab\tab\f0 02 = Mario down\f1\par
+\tab\tab\tab\f0 03 = Easton Kingdom (Underground theme)\f1\par
+\f0\tab\tab\tab 04 = Coin Room\par
+\f1\tab\tab\tab\f0 05 = Marine Pop / Sky Pop\f1\par
+\tab\tab\tab\f0 06 = Chai Kingdom (Chinese theme)\f1\par
+\tab\tab\tab\f0 07 = Birabuto Kingdom (Main theme)\f1\par
+\tab\tab\tab\f0 08 = Muda Kingdom (Ocean theme)\f1\par
+\tab\tab\tab\f0 09 = Bonus chance\f1\par
+\tab\tab\tab\f0 0A = Bonus taken (rise and rise)\f1\par
+\f0\tab\tab\tab 0B = Boss battle\par
+\f1\tab\tab\tab\f0 0C = Can-Can (Invincibility)\f1\par
+\tab\tab\tab\f0 0D = Bonus taken (finale)\f1\par
+\tab\tab\tab\f0 0E = No Bonus\f1\par
+\tab\tab\tab\f0 0F = Oh! Daisy!\f1\par
+\tab\tab\tab\f0 10 = Game over\f1\par
+\tab\tab\tab\f0 11 = Rocket ship ride\f1\par
+\tab\tab\tab\f0 12 = No! Daisy!\f1\par
+\pard\nowidctlpar\qj\f0\tab\tab\tab 13 = The evil alien Tatanga\par
+\pard\nowidctlpar\f1\par
+\tab\f0 Byte 02:\tab Coin-Room-Music\f1\par
+\tab\tab\tab\par
+\tab\tab\tab\f0 Siehe Byte 01\f1\par
+\par
+\tab\f0 Byte 03:\tab Countdown Timer\f1\par
+\par
+\tab\tab\tab\f0 Kleinster Wert: 01 ( = 100)\f1\par
+\tab\tab\tab\f0 Gr\f1\'f6\'df\f0 ter Wert: 09 (= 900)\f1\par
+\tab\tab\tab\f0 Theroetisch auch 0A \f1\endash\f0  0F m\f1\'f6\f0 glich... sieht aber scheisse aus!\f1\par
+\par
+\par
+\pard\nowidctlpar\qj\b\f0 XX:40C0 Pointerliste Bonusscreens (40h Bytes):\par
+\b0\par
+\pard\nowidctlpar Die Level in SML sind in einzelne Screens unterteilt. Jeder Screen besteht aus 20 Spalten a 16 Tiles. Die Reihenfolge der Screens wird in Pointerlisten gespeichert. Die Pointer zeigen auf die entsprechenden Screendaten im Screendata-Block (siehe unten). Auf diese Weise kann also ein Screen auch mehrfach im Level verwendet werden. In der Pointerliste f\f1\'fc\f0 r Bonusscreens ist Platz f\f1\'fc\f0 r bis zu 32 Pointer. \f1\par
+\par
+\f0 Wenn nicht alle 32 Screens genutzt werden muss hier der letzte Screen zwei mal eingetragen werden da es sonst zu Fehlern im Spiel kommt. \f1\par
+\par
+\pard\nowidctlpar\qj\b\f0\par
+\pard\nowidctlpar XX:4100 Pointerliste Screenorder (40h + 1 Bytes ):\b0\f1\par
+\pard\nowidctlpar\qj\f0\par
+\pard\nowidctlpar Die Pointerliste f\f1\'fc\f0 r die Screenorder enth\f1\'e4\f0 lt die Reihenfolge der einzelnen Screens des Levels. Ein Level kann aus bis zu 32 Screens bestehen. Genau wie die Bonusscreen-Pointerliste zeigen auch die Pointer in der Screenorder-Liste auf Positionen im Screendata-Block. \f1\par
+\par
+\f0 Auf den Letzten Screen des Levels muss ein Byte mit dem Wert FF folgen damit auch das Spiel wei\f1\'df\f0 , dass das Level zuende ist.\f1\par
+\par
+\par
+\pard\nowidctlpar\qj\b\f0 XX:4160 Checkpointliste (20h + 1 Bytes):\par
+\b0\par
+\pard\nowidctlpar Die Checkpointliste enth\f1\'e4\f0 lt die Nummer der Screens in denen sich ein Checkpoint befindet an dem das Spiel nach Marios traurigem Verscheiden wieder aufgenommen wird. \f1\par
+\par
+\f0 Jedes Level muss mindestens einen Checkpoint enthalten. Sinnvollerweise handelt es sich dabei um den Screen 20h, den ersten Screen des Levels (der kein Bonusscreen ist).\f1\par
+\par
+\f0 Da bis zu 32 Checkpoints m\f1\'f6\f0 glich sind kann theoretisch f\f1\'fc\f0 r jeden screen des Levels auch ein Checkpoint gesetzt werden.\f1\par
+\par
+\f0 Auf den letzten verwendeten Checkpoint muss (wie bei der Screenorder) ein Byte mit dem Wert FF folgen um dem Spiel klarzumachen, dass keine weiteren Checkpoints mehr zu erwarten sind.\f1\par
+\par
+\par
+\par
+\pard\nowidctlpar\qj\b\f0 XX:4200 Bonuspipelist (C0h + 1 Bytes)\par
+\par
+\b0 Die Bonuspipelist enth\'e4lt die Informationen \'fcber die Positionen und Funktionen der R\'f6hren im Level die zu Bonusscreens f\'fchren. F\'fcr jede R\'f6hre werden 6 bytes ben\'f6tigt. Es sind also bis zu 32 Bonusr\'f6hren m\'f6glich. \par
+\par
+Um zu kennzeichnen, dass es sich bei einer R\'f6hre um die letzte im Level handelt muss auf deren Bonuspipelist-Eintrag ein FF folgen.\par
+\par
+Jeder Bonuspipelist-Eintrag setzt sich aus folgenden sechs Bytes zusammen:\par
+\par
+\tab Byte 0 - Entry Screen:\par
+\par
+\tab\tab Enth\'e4lt die nummer des Levelscreens in dem die R\'f6hre betreten werden \tab\tab\tab kann.\par
+\par
+\tab Byte 1 - X-Position\par
+\par
+\tab\tab Enth\'e4lt die horizontale Position innerhalb des Screens (in Tiles von links \tab\tab\tab nach rechts) an der sich das Tile f\'fcr die obere, linke Ecke der R\'f6hre (Tilenr \tab\tab 70h) befindet. (Dieses Tile muss dort  sein, sonst funktioniert die R\'f6hre \tab\tab\tab nicht!)\par
+\par
+\tab Byte 2 - Ziel Screen\par
+\par
+\tab\tab Enth\'e4lt die nummer des Screens zu dem die R\'f6hre f\'fchren sollte. Dabei muss \tab\tab es sich um einen der in der Bonusscreen-Pointerliste definierten \tab\tab\tab\tab Bonusscreens handeln (0h - 20h).\par
+\par
+\tab Byte 3 - Return Screen\par
+\par
+\tab\tab Enth\'e4lt die Nummer des Screens in dem man nach der R\'fcckkehr aus dem \tab\tab Bonusraum landet. Im Originalspiel handelt es sich dabei immer um \tab\tab\tab denselben Raum aus dem man den Bonusscreen auch betreten hat. Dies ist \tab\tab aber nicht zwingend notwendig. Sollte der Return Screen allerdings vor dem \tab\tab Entry Screen liegen kann die R\'f6hre erneut betreten werden.\par
+\par
+\tab Byte 4 - Return X-Position\par
+\par
+\tab\tab Enth\'e4lt die genaue horizontale Position in Pixeln (von links) an der Mario \tab\tab\tab wieder auftaucht, wenn er aus einer R\'f6hre zur\'fcckkommt. \par
+\par
+\par
+\tab Byte 5- Return Y-Position\par
+\par
+\tab\tab Enth\'e4lt die genaue vertikale Position in Pixeln (von oben) an der Mario \tab\tab\tab wieder auftaucht, wenn er aus eine R\'f6hre zur\'fcckkommt. \par
+\par
+\par
+\par
+\b\par
+\par
+XX:4400 Enemylist (900h Bytes):\par
+\b0\par
+\pard\nowidctlpar Die Enemylist enth\f1\'e4\f0 lt \f1\endash\f0  wie erwartet \f1\endash\f0  die im Level verteilten Gegner bzw. Entitys.\f1\par
+\par
+\f0 F\f1\'fc\f0 r jeden Entity werden vier Byte ben\f1\'f6\f0 tigt. Auch die Enemylist muss mit einem FF-Byte finalisiert werden.\f1\par
+\par
+ \f0 Es ist also pro Level Platz f\f1\'fc\f0 r bis zu 575 Gegner. (Was f\f1\'fc\f0 r ein Terror!)\f1\par
+\par
+\f0 Die vier Bytes f\f1\'fc\f0 r einen Entity setzen sich wie folgt zusammen:\f1\par
+\par
+\tab\f0 Byte 0 & 1 - Entity-X-Pos:\tab\f1\par
+\tab\tab\par
+\tab\tab\f0 Hier wird die X-Position des Entitys im Level angegeben. Dabei wird das \tab\tab\tab Level in Abschnitte a 16 Pixel ( = 2 Tiles) unterteilt. Byte 1 enth\f1\'e4\f0 lt das LSB, \tab\tab Byte 0 das MSB der X-Position. Da 00 die erste Pixelspalte im eigentlichen \tab\tab Level bezeichnet ist es (derzeit) nicht m\f1\'f6\f0 glich Gegner in Bonusscreens zu \tab\tab platzieren.\f1\par
+\par
+\tab\tab\f0 Der kleinste m\f1\'f6\f0 gliche Wert ist 00 0D. Entitys die davor gesetzt wurden \tab\tab\tab werden vom Spiel ignoriert. \f1\par
+\par
+\tab\tab\f0 Der gr\f1\'f6\'df\f0 te m\f1\'f6\f0 gliche Wert leitet sich aus der Zahl der 32 m\f1\'f6\f0 gliche Screens \tab\tab ab und lautet 01 40.\f1\par
+\par
+\tab\f0 Byte 2 \f1\endash\f0  X-Finetune und Y-Pos\f1\par
+\par
+\tab\tab\f0 Byte 2 wird Bitweise ausgelesen. \f1\par
+\par
+\tab\tab\f0 Bit 7 und 6 enthalten finetune-Daten f\f1\'fc\f0 r die X-Position des Entitys:\f1\par
+\par
+\tab\tab\tab\f0 00 = Keine Korrektur\f1\par
+\tab\tab\tab\f0 01 = 04 Pixel weiter rechts\f1\par
+\tab\tab\f0  \tab 10 = 08 Pixel weiter rechts\f1\par
+\tab\tab\tab\f0 11 = 12 Pixel weiter rechts\f1\par
+\par
+\tab\tab\f0 Bit 5 ist immer 0.\f1\par
+\tab\tab\par
+\tab\tab\f0 Bit 4 enth\f1\'e4\f0 lt ein Offset f\f1\'fc\f0 r die Y-Position des Entitys. Ist es 1 wird der Entity \tab\tab 10h Tiles weiter Oben geladen.\f1\par
+\par
+\tab\tab\f0 Bits 3 \f1\endash\f0  0 (High Nibble) enthalten die Y-Position des Entitys. Dabei ist 00 auf \tab\tab der H\f1\'f6\f0 he der Infozeile (MARIOxXX WORLD XX-XX TIME XXX), 01 8 Pixel \tab\tab ( = 1 Tile) tiefer und so weiter.\par
+\f1\par
+\tab\f0 Byte 3 - Entity Type\f1\par
+\par
+\tab\tab\f0 Hier wird angegeben welche Art von Entity gemeint ist. Es folgt eine Liste:\par
+\par
+\pard\f1\tab\tab\cf1 00 \tab Chibibo (Goomba)\par
+\tab\tab 01 \tab Chibibo dead\par
+\tab\tab 02 \tab Pakkun Flower\par
+\tab\tab 03\tab Infinte Ganchan (Boulder)\par
+\tab\tab 04 \tab Nokobon (Bomb Koopa)\par
+\tab\tab 05 \tab Nokobon Bomb\par
+\tab\tab 06 \tab Pipe Fist\par
+\tab\tab 07 \tab Elevator leicht erh\'f6ht\par
+\cf2\tab\tab 08\tab King Totomesu (Lion Boss)\par
+\cf1\tab\tab 09 \tab Pompon Flower\par
+\tab\tab 0A \tab Vertically moving Platform\par
+\tab\tab 0B\tab Horizontally moving Platform\par
+\tab\tab 0C \tab Falling Brick\par
+\tab\tab 0D \tab NICHTS\par
+\tab\tab 0E \tab Fly / Kumo\par
+\tab\tab 0F \tab Fly dead\par
+\tab\tab 10 \tab Honen (Skeleton Fish)\par
+\tab\tab 11 \tab NICHTS\par
+\tab\tab 12 \tab NICHTS\par
+\tab\tab 13 \tab Elevator direkt am Boden\par
+\tab\tab 14 \tab Elevator f\'e4hrt hoch\par
+\tab\tab 15 \tab Death Sound 01\par
+\tab\tab 16 \tab Mekabon (Robot)\par
+\tab\tab 17 \tab Mekabon Head\par
+\tab\tab 18 \tab Mekabon (Robot)\par
+\tab\tab 19 \tab Death Sound 02\par
+\cf2\tab\tab 1A \tab Dragonzamasu (Seahoarse Boss)\par
+\cf1\tab\tab 1B \tab Gao Fireball high\par
+\tab\tab 1C \tab Death sound 03\par
+\tab\tab 1D \tab Yurarin (swimming Seahorse)\par
+\tab\tab 1E \tab King Totomesu Fireball low\par
+\tab\tab 1F \tab King Totomesu Fireball high\par
+\tab\tab 20 \tab Floating Fly\par
+\tab\tab 21 \tab Double Yurarin Fireball\par
+\tab\tab 22 \tab Yurarin Fireball low\par
+\tab\tab 23 \tab Yurarin Fireball high\par
+\tab\tab 24 \tab Yurarin Boo (jumpin Seahorse)\par
+\tab\tab 25 \tab Suu (descending Spider)\par
+\tab\tab 26 \tab NICHTS\par
+\tab\tab 27 \tab NICHTS\par
+\tab\tab 28 \tab Mushroom jumping (nur Grafik)\par
+\tab\tab 29 \tab Mushroom (nur Grafik)\par
+\tab\tab 2A \tab Heart jumping (nur Grafik)\par
+\tab\tab 2B\tab Heart (nur Grafik)\par
+\tab\tab 2C \tab Star (nur Grafik)\par
+\tab\tab 2D\tab Flower high (nur Grafik)\par
+\tab\tab 2E \tab Flower low (nur Grafik)\par
+\tab\tab 2F \tab 3 Torion (Tripple fish)\par
+\tab\tab 30 \tab Torion\par
+\tab\tab 31 \tab Tokotoko (Running Head)\par
+\cf2\tab\tab 32 \tab Hiyoihoi (Stone Head Boss)\par
+\cf1\tab\tab 33\tab Ganchan\par
+\tab\tab 34 \tab Star left (nur Grafik)\par
+\tab\tab 35 \tab Falling Stalactite\par
+\par
+\tab\tab 36 \tab Instable Platform\par
+\tab\tab 37 \tab NICHTS\par
+\tab\tab 38 \tab Diagonally moving Platform 1\par
+\tab\tab 39 \tab Diagonally moving Platform 2\par
+\tab\tab 3A \tab Skinny vertically moving platform\par
+\tab\tab 3B \tab Skinny horizintally moving platform\par
+\tab\tab 3C \tab Batadon (Flying Stone head)\par
+\tab\tab 3D \tab NICHTS\par
+\tab\tab 3E \tab NICHTS\par
+\tab\tab 3F \tab Gao / Nyoloiin (Lion /Snake)\par
+\tab\tab 40 \tab Dying Gao\par
+\tab\tab 41 \tab Death sound 04\par
+\tab\tab 42 \tab Bunbun (Arrow Bee)\par
+\tab\tab 43 \tab Bunbun dead\par
+\tab\tab 44 \tab Death sound 05\par
+\tab\tab 45 \tab NICHTS\par
+\tab\tab 46 \tab Explosion\par
+\tab\tab 47 \tab Single Ganchan\par
+\tab\tab 48 \tab Tamao (Dragonzamasu \'84Sidekick\ldblquote )\par
+\tab\tab 49\tab Gira Louncher (Bullet Bill Cannon)\par
+\tab\tab 4A\tab Gira high\par
+\tab\tab 4B \tab Gira low\par
+\tab\tab 4C \tab Skip Level Platform\par
+\tab\tab 4D\tab Skip Level Platform instantly moving\par
+\tab\tab 4E \tab NICHTS\par
+\tab\tab 4F \tab Explosion Ball\par
+\tab\tab 50 \tab NICHTS\par
+\tab\tab 51 \tab Pompon Flower Pollen\par
+\tab\tab 52\tab Rocketon (Airplane Gunner)\par
+\tab\tab 53 \tab Chicken\par
+\tab\tab 54 \tab Roto Disc\par
+\tab\tab 55 \tab Headstand Pakkun\par
+\tab\tab 56 \tab Pionpi (Zombie Chinese)\par
+\tab\tab 57 \tab Knocked out Pionpi\par
+\tab\tab 58\tab Another Fireball\par
+\tab\tab 59\tab NICHTS\par
+\tab\tab 5A \tab Rocketon Gira\par
+\cf2\tab\tab 5B \tab Tatanga\par
+\cf1\tab\tab 5C\tab Tatanga tripple Fireball\par
+\tab\tab 5D \tab Up and left Fireball\par
+\tab\tab 5E \tab Another Fireball\par
+\tab\tab 5F \tab Diagonally left down then left FB.\par
+\tab\tab 60 \tab Tatanga instantly fighting\par
+\cf2\tab\tab 61\tab Biokinton (Cloud boss)\par
+\pard\nowidctlpar\cf1\tab\tab 62\tab Boikinton dead (Tatanga Music)\cf0\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\pard\nowidctlpar\qj\b\f0 XX:4D00 Itemlist (300h Bytes):\par
+\par
+\b0 Die Itemlist enth\'e4lt die Positionen von bis zu 255 im Level versteckten Items. Jeder Eintrag ist drei Byte lang und auch sie wird mit einen FF-Byte finalisiert.\par
+\par
+\tab Byte 1 - Screennr\par
+\par
+\tab\tab Nummer des Screens in dem das Item sitzt. Ein Screen kann mehrere Items \tab\tab haben. Allerdings m\'fcssen die Eintr\'e4ge in der Itemlist daf\'fcr von links nach \tab\tab rechts geordnet werden. (Was ja auch schon allein aus gr\'fcnden der Ordnung \tab\tab Sinn ergibt.)\par
+\par
+\tab Byte 2 - X-Position\par
+\par
+\tab\tab Enth\'e4lt die horizontale Position des Items. In dieser Spalte muss sich \tab\tab\tab entweder ein ?-Block (81), ein zertr\'fcmmerbarer Block (80) oder ein \tab\tab\tab unsichtbarer Block (muss ich nochmal nachschauen) befinden. Das Item wird \tab\tab automatisch im untersten dieser Bl\'f6cke platziert, sofern mehrere davon \tab\tab\tab vorhanden sind. Mehrere Items pro Spalte sind nicht m\'f6glich! Wenn sich \tab\tab\tab keiner der Bl\'f6cke in der Spalte befindet wird das Item ignoriert!\par
+\par
+\tab Byte 3 - Item Type\par
+\par
+\tab\tab Enth\'e4lt die Information was \'fcberhaupt f\'fcr ein Item gesetzt werden soll. \tab\tab\tab M\'f6gliche Werte:\par
+\par
+\tab\tab\tab 28:\tab Pilz\par
+\tab\tab\tab 2A:\tab 1up\par
+\tab\tab\tab 2C:\tab Stern\par
+\tab\tab\tab C0:\tab Multible Coin Box\par
+\tab\tab\tab 07:\tab Aufzug\par
+\tab\tab\tab F0:\tab Stein (um unsichtbare Bl\'f6cke sichtbar zu machen)\par
+\par
+\par
+\b XX:5000 Screendaten (3000h Bytes):\par
+\b0\par
+Die Screendaten enthalten, wie der Name schon sagt, die Informationen \'fcber den Aufbau der einzelnen Screens. Hier liegt also das Herz des Levels. \par
+\par
+Jeder Screen setzt sich aus 20 vertikalen Zeilen zusammen die jeweils 16 Tiles enthalten. \par
+\par
+Die Struktur einer Zeile sieht wie folgt aus:\par
+\par
+\tab Startbyte:\tab\par
+\par
+\tab\tab Das erste Nibble des Startbytes enth\'e4lt die Position des ersten zu \tab\tab\tab\tab zeichnenden Tiles der Zeile von oben. Alle Tiles die davor liegen werden als \tab\tab Tile 2C (Blank Tile) dargestellt.\par
+\par
+\tab\tab Das zweite Nibble enth\'e4lt die Zahl der ab dieser Position direkt \tab\tab\tab\tab aufeinanderfolgenden Tiles und somit die Zahl der Eintr\'e4ge der auf das \tab\tab\tab Startbyte folgenden Tilelist.\par
+\par
+\tab Tilelist:\par
+\par
+\tab\tab Die Tilelist enth\'e4lt die zu zeichnenden Tiles. (Ein Byte pro Tile.) Sie bezieht \tab\tab sich dabei auf die Eintr\'e4ge der Tilepalette die sich in der aktuellen \tab\tab\tab\tab Rombank+20h befindet und sp\'e4ter behandelt wird. \par
+\par
+\tab\par
+\tab Startbytes und Tilelisten k\'f6nnen mehrfach hintereinandergesetzt werden bis das \tab unterste Tile erreicht ist. \par
+\par
+\tab Zeilenende:\par
+\par
+\tab\tab Das Zeilenende wird durch ein Byte mit dem Wert FE markiert.\par
+\par
+\par
+Nach dem letzten Screen wird wie vermutlich erwartet mit FF finalisiert.\par
+\par
+\par
+\par
+\b Die Tile-Palette:\par
+\b0\par
+Die Tile-Palette besteht aus 24 * 16 ( = 384) Tiles. Sie befindet sich in einer eigenen Rombank die der Level-RB + 20h entspricht, wo sie bei XX:4000 beginnt. Jedes Tile ist 8x8 Pixel gro\'df mit einer Farbtiefe von 2 Bit. Die Tiles werden sequentiell in folgendem, unkomprimierten Format gespeichert. (Es folgt ein Zitat aus dem Gameboy Programming Manual):\par
+\par
+\pard\f2 The tile images are stored in the Tile Pattern\par
+Tables. Each 8x8 image occupies 16 bytes, where each 2\par
+bytes represent a line:\par
+\par
+\b Tile: \tab\tab\tab\tab\tab\tab Image:\fs20\par
+\par
+\b0\f3 .33333.. \tab\tab\tab .33333.. -> \tab 01111100 -> $7C\par
+22...22. \tab\tab\tab\tab\tab 01111100 -> $7C\par
+11...11. \tab\tab\tab 22...22. -> \tab 00000000 -> $00\par
+2222222. <-- digits \tab\tab\tab 11000110 -> $C6\par
+33...33. represent \tab 11...11. -> \tab 11000110 -> $C6\par
+22...22. color \tab\tab\tab\tab 00000000 -> $00\par
+11...11. numbers \tab\tab 2222222. -> \tab 00000000 -> $00\par
+........ \tab\tab\tab\tab\tab 11111110 -> $FE\par
+\tab\tab\tab\tab 33...33. -> \tab 11000110 -> $C6\par
+\tab\tab\tab\tab\tab\tab 11000110 -> $C6\par
+\tab\tab\tab\tab 22...22. -> \tab 00000000 -> $00\par
+\tab\tab\tab\tab\tab\tab 11000110 -> $C6\par
+\tab\tab\tab\tab 11...11. -> \tab 11000110 -> $C6\par
+\tab\tab\tab\tab\tab\tab 00000000 -> $00\par
+\tab\tab\tab\tab ........ -> \tab 00000000 -> $00\par
+\pard\nowidctlpar\qj\tab\tab\tab\tab\tab\tab 00000000 -> $00\f2\fs24\par
+\f0\par
+Wer jetzt bei Mathe aufgepasst hat errechnet flux, dass die Tilepalette 1800h Bytes umfasst. Theoretisch passt also noch eine zweite Tilepalette in die Rombank.... K\'f6nnte eine M\'f6glichkeit sein sp\'e4ter noch Features einzubauen.\par
+\par
+\par
+\b WAS MUSS DER EDITIOR TUN?:\b0\par
+\par
+Als erstes sollte der Editor das Rom durchgehen und checken wie viele Level darin vorhanden sind. Daf\'fcr habe ich an der Adresse 342E eine Konstante abgelegt. Nennen wir sie doch einfach K_Levelcount Wenn ein Level hinzugef\'fcgt oder gel\'f6scht wird sollte diese ge\'e4ndert werden. Sie hat zwar noch keinen Einfluss auf das Spiel, welches in der derzeitigen version einfach so lange das n\'e4chste level l\'e4d bis Tatanga auftaucht und besiegt wird. Es ist aber denkbar in sp\'e4teren Versionen einzubauen, dass das Spiel nach dem durchspielen aller Level auch ohne Tatanga am Ende wieder zum Titelscreen zur\'fcckkehrt.\par
+\par
+Wir haben also jetzt ausgelesen wie viele Level das Spiel enth\'e4lt. Als n\'e4chstes sollten wir ausw\'e4hlen k\'f6nnen welches Level wir bearbeiten wollen. F\'fcr den Fall, dass es sich um ein leeres Level handelt, muss K_Levelcount auf den entsprechenden Wert gesetzt werden.\par
+\par
+Eine Variable, nennen wir sie V_Cur_Level wird auf die Nummer des aktuellen Levels gesetzt. \'dcber (V_Cur_Level + 4h) * 4000h bekommen wir das Offset f\'fcr die dem Level zugeh\'f6rige Rombank. \'dcber (V_Cur_Level + 24h) * 4000h bekommen wir das Offset f\'fcr die RB der zugeh\'f6rigen Tilepalette.\par
+\par
+Nun wird die Tilepalette geladen. Im Falle eines leeren Levels besteht sie nur aus nullen und ist somit schlicht wei\'df!\par
+\par
+Die Tilepalette sollte in einem eigenen Fenster angezeigt werden und in ihre 8x8 pixel gro\'dfen Tiles gerastert sein. \par
+\par
+Als n\'e4chstes muss das eigentliche Level geladen werden. Auch dies sollte in einen eigenen Fenster dargestellt werden. \par
+\par
+Ich denke es wird am einfachsten sein, dass Level aus dem spiel auszulesen und in einem unkomprimierten Format in einer temp oder projektdatei zu speichern. Im Original SML war es m\'f6glich, dank der Pointerlisten-Architektur einen Screen mehrfach zu verwenden. Da in meiner erweiterten version genung Platz ist um alle 32 m\'f6glichen screens auch einzeln zu speichern ist das aber nicht mehr notwendig. Die Pointerliste kann also einfach sequentiell auf einen Screen nach dem anderen zeigen und wird somit zum rudiment\'e4ren Element degradiert!\par
+\par
+Als n\'e4chstes m\'fcssen in der Level-Darstellung, Entitys, Items und R\'f6hren integriert werden. Ich denke wir sollten das so angehen: \par
+\par
+Entitys werden einfach wie im Spiel auch \'fcber dem Hintergrund angezeigt.\par
+Items werden, am besten in einer anderen Farbe, \'fcber die entsprechenden Bl\'f6cke gelegt.\par
+R\'f6hren die betretbar sind bekommen auch einen andere Farbe. \par
+\par
+Um sowohl den Levelhintergrund als auch das Geschehen im Vordergrund bearbeiten zu k\'f6nnen bietet es sich an zwischen zwei Modi umschalten zu k\'f6nnen:\par
+\par
+Im BG-Modus k\'f6nnen, zB. per drag and drop, die Tiles aus der Tilepalette ausgew\'e4hlt und im Level-Screen platziert werden. \par
+\par
+Im ... hmmm nennen wir es Actions-Modus k\'f6nnen dann Sprites und Items gesetzt und R\'f6hren definiert werden. \par
+\par
+An dieser Stelle bietet es sich an noch etwas \'fcber die Tile-Palette zu schreiben:\par
+\par
+Es k\'f6nnen n\'e4mlich nicht alle Tiles f\'fcr alle Zwecke verwendet werden!\par
+\par
+F\'fcr die BG-Map kommen nur die Tiles von XX:4800 bis XX:57FF in Frage. Davon sind die Tiles von XX:4800 bis XX:4FFF zwar verwendbar, doch enthalten sie fast ausschlie\'dflich die Grafiken f\'fcr die Monster-Sprites. Einzig XX:4800 (zertr\'fcmmerbarer Block) und XX:4810 (?-Block) eignen sich so richtig f\'fcr das Leveldesign.\par
+\par
+Ab XX:5000 beginnen die Tats\'e4chlichen BG-Tiles. Diese werden nochmal in zwei Kathegorien unterteilt: Die Tiles von XX:5000 bis XX:55FF sind nur f\'fcr den Hintergrund da, w\'e4rend die Tiles von XX:5600 bis XX:57FF solide sind, sprich Mario kollidiert mit ihnen. \par
+\par
+Eine Besondere Bedeutung kommt dem Tile XX:52C0 zu. Dieses Teil ist absolut blank und wird f\'fcr den leeren Hintergrund verwendet. Wenn also ein Tile gel\'f6scht wird, sollte es durch XX:52C0 ersetzt werden!\par
+\par
+In den Screendaten werden die Tiles \'fcber ihre beiden mittleren Ziffern angesteuert. XX:52C0 wird also beispielsweise durch 2C abgek\'fcrzt. Auf diese Weise kann jedes Tile in einem einzigen Byte korrekt angesteuert werden! Das ist auch der Grund, warum die Tiles erst ab XX:4800 benutzbar sind, da sonst keine eindeutige zuordnung m\'f6glich w\'e4re. Die ersten Tiles 800h Tiles k\'f6nnen nur f\'fcr Sprites verwendet werden und gehen f\'fcr die Animationen von Mario drauf!\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\pard\nowidctlpar\f1\tab\tab\par
+}
+ 

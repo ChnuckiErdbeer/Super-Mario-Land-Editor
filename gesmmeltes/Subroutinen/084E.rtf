@@ -1,0 +1,390 @@
+{\rtf1\ansi\ansicpg1252\deff0{\fonttbl{\f0\fnil\fcharset0 Courier New;}{\f1\fnil\fcharset0 Calibri;}}
+{\colortbl ;\red192\green80\blue77;\red0\green176\blue80;\red255\green0\blue0;\red0\green0\blue0;\red155\green0\blue211;}
+{\*\generator Msftedit 5.41.21.2509;}\viewkind4\uc1\pard\lang1031\f0\fs22\par
+\par
+\par
+\cf1 ROM0:084E\'feF0 9C        ld   a,(FF00+9C)             ;68 3\par
+ROM0:0850 A7           and  a                       ;69 1\par
+\par
+\cf2 ROM0:0851 28 03        jr   z,0856                  ;71 2/3\par
+\par
+\cf1 ROM0:0853 3D           dec  a                       ;72 1\par
+ROM0:0854 E0 9C        ld   (FF00+9C),a             ;75 3\par
+\cf0\par
+\cf3 0856 JUMPZIEL VON 0851:\cf0\par
+\cf1\par
+ROM0:0856 11 F0 FF     ld   de,FFF0                 ;78 3\par
+ROM0:0859 06 0A        ld   b,0A                    ;80 2\par
+ROM0:085B 21 90 D1     ld   hl,D190                 ;83 3\par
+\cf3\par
+085E JUMPZIEL VON 0865:\cf1\par
+\par
+ROM0:085E 7E           ld   a,(hl)                  ;85 2\cf0\par
+\cf1 ROM0:085F FE FF        cp   FF                      ;87 2\par
+\cf0\par
+\cf2 ROM0:0861 20 05        jr   nz,0868                 ;89 2/3\cf0\par
+\par
+\cf3 0863 JUMPZIEL VON 096C:\cf0\par
+\par
+\cf1 ROM0:0863 19           add  hl,de                   ;91 2\par
+ROM0:0864 05           dec  b                       ;92 1\cf0\par
+\par
+\cf2 ROM0:0865 20 F7        jr   nz,085E                 ;95 2/3\par
+\cf0\par
+\cf4 ROM0:0867 C9           ret                          ;99 4\par
+\cf0\par
+\cf3 0868 JUMPZIEL VON 0861:\cf0\par
+\par
+\cf1 ROM0:0868 E0 FB        ld   (FF00+FB),a             ;2  3\cf0\par
+\par
+\cf1 ROM0:086A 7D           ld   a,l                     ;3  1\par
+ROM0:086B E0 FC        ld   (FF00+FC),a             ;6  3\par
+\par
+ROM0:086D C5           push bc                      ;10 4\par
+ROM0:086E E5           push hl                      ;14 4\par
+\par
+ROM0:086F 01 0A 00     ld   bc,000A                 ;17 3\par
+ROM0:0872 09           add  hl,bc                   ;19 2\par
+ROM0:0873 4E           ld   c,(hl)                  ;21 2\par
+ROM0:0874 2C           inc  l                       ;22 1\par
+ROM0:0875 2C           inc  l                       ;23 1\par
+ROM0:0876 7E           ld   a,(hl)                  ;25 2\par
+ROM0:0877 E0 9B        ld   (FF00+9B),a             ;28 3\par
+\par
+ROM0:0879 FA 01 C2     ld   a,(C201)                ;32 4\par
+ROM0:087C 47           ld   b,a                     ;33 1\par
+ROM0:087D F0 99        ld   a,(FF00+99)             ;36 3\par
+ROM0:087F FE 02        cp   02                      ;38 2\par
+\cf0\par
+\cf2 ROM0:0881 20 0B        jr   nz,088E                 ;40 2/3\par
+\par
+\cf1 ROM0:0883 FA 03 C2     ld   a,(C203)                ;44 4\par
+ROM0:0886 FE 18        cp   18                      ;46 2\par
+\cf0\par
+\cf2 ROM0:0888 28 04        jr   z,088E                  ;48 2/3\par
+\par
+\cf1 ROM0:088A 3E FE        ld   a,FE                    ;50 2\par
+ROM0:088C 80           add  a,b                     ;51 1\par
+ROM0:088D 47           ld   b,a                     ;52 1\cf0\par
+\par
+\cf3 088E JUMPZIEL VON 0881:\cf0\par
+\par
+\par
+\cf1 ROM0:088E 78           ld   a,b                     ;53 1\par
+ROM0:088F E0 A0        ld   (FF00+A0),a             ;56 3\par
+\cf0\par
+\cf1 ROM0:0891 FA 01 C2     ld   a,(C201)                ;60 4\par
+ROM0:0894 C6 06        add  a,06                    ;62 2\par
+ROM0:0896 E0 A1        ld   (FF00+A1),a             ;65 3\par
+\par
+ROM0:0898 FA 02 C2     ld   a,(C202)                ;69 4\par
+ROM0:089B 47           ld   b,a                     ;70 1\par
+ROM0:089C D6 03        sub  03                      ;72 2\par
+ROM0:089E E0 A2        ld   (FF00+A2),a             ;75 3\par
+\par
+\cf0\par
+\cf1 ROM0:08A0 3E 02        ld   a,02                    ;77 2\par
+ROM0:08A2 80           add  a,b                     ;78 1\par
+ROM0:08A3 E0 8F        ld   (FF00+8F),a             ;81 3\par
+\par
+ROM0:08A5 E1           pop  hl                      ;84 3\par
+ROM0:08A6 E5           push hl                      ;88 4\par
+\par
+\cf5 ROM0:08A7 CD AF 0A     call 0AAF                    ;94 6\par
+\cf0\par
+\cf1 ROM0:08AA A7           and  a                       ;95 1\par
+\cf0\par
+\cf2 ROM0:08AB CA 6A 09     jp   z,096A                  ;98 3/4\par
+\cf0\par
+\cf1 ROM0:08AE F0 FC        ld   a,(FF00+FC)             ;1  3\par
+ROM0:08B0 FE 90        cp   90                      ;3  2\par
+\cf0\par
+\cf2 ROM0:08B2 CA 7C 09     jp   z,097C                  ;6  3/4\par
+\par
+\cf1 ROM0:08B5 F0 FB        ld   a,(FF00+FB)             ;9  3\par
+ROM0:08B7 F0 B3        ld   a,(FF00+B3)             ;12 3\par
+ROM0:08B9 FE 0D        cp   0D                      ;14 2\par
+\cf0\par
+\cf2 ROM0:08BB 28 06        jr   z,08C3                  ;16 2/3\par
+\cf0\par
+\cf1 ROM0:08BD FA D3 C0     ld   a,(C0D3)                ;20 4\par
+ROM0:08C0 A7           and  a                       ;21 1\par
+\cf0\par
+\cf2 ROM0:08C1 28 04        jr   z,08C7                  ;23 2/3\cf0\par
+\par
+\cf3 08C3 JUMPZIEL VON 08BB:\par
+\par
+\cf1 ROM0:08C3 2D           dec  l                       ;24 1\par
+\cf2\par
+ROM0:08C4 C3 4B 09     jp   094B                    ;28 4\cf0\par
+\par
+\cf3 08C7 JUMPZIEL VON 08C1:\cf0\par
+\par
+\cf1 ROM0:08C7 FA 02 C2     ld   a,(C202)                ;32 4\par
+ROM0:08CA C6 06        add  a,06                    ;34 2\par
+ROM0:08CC 4E           ld   c,(hl)                  ;36 2\par
+ROM0:08CD 2D           dec  l                       ;37 1\par
+ROM0:08CE 91           sub  c                       ;38 1\par
+\cf0\par
+\cf2 ROM0:08CF 38 7A        jr   c,094B                  ;40 2/3\cf0\par
+\par
+\cf1 ROM0:08D1 FA 02 C2     ld   a,(C202)                ;44 4\par
+ROM0:08D4 D6 06        sub  06                      ;46 2\par
+ROM0:08D6 90           sub  b                       ;47 1\par
+\cf0\par
+\cf2 ROM0:08D7 30 72        jr   nc,094B                 ;49 2/3\par
+\par
+\cf1 ROM0:08D9 46           ld   b,(hl)                  ;51 2\par
+ROM0:08DA 05           dec  b                       ;52 1\par
+ROM0:08DB 05           dec  b                       ;53 1\par
+ROM0:08DC 05           dec  b                       ;54 1\par
+ROM0:08DD FA 01 C2     ld   a,(C201)                ;58 4\par
+ROM0:08E0 90           sub  b                       ;59 1\cf0\par
+\par
+\cf2 ROM0:08E1 30 68        jr   nc,094B                 ;61 2/3\par
+\par
+\cf1 ROM0:08E3 2D           dec  l                       ;62 1\par
+ROM0:08E4 2D           dec  l                       ;63 1\par
+ROM0:08E5 E5           push hl                      ;67 4\par
+ROM0:08E6 01 0A 00     ld   bc,000A                 ;70 3\par
+ROM0:08E9 09           add  hl,bc                   ;72 2\par
+ROM0:08EA CB 7E        bit  7,(hl)                  ;75 3\par
+ROM0:08EC E1           pop  hl                      ;78 3\par
+\cf0\par
+\cf2 ROM0:08ED 20 78        jr   nz,0967                 ;80 2/3\cf0\par
+\par
+\cf5 ROM0:08EF CD 10 0A     call 0A10                    ;86 6\par
+ROM0:08F2 CD 01 2A     call 2A01                    ;92 6\cf0\par
+\par
+\cf1 ROM0:08F5 A7           and  a                       ;93 1\par
+\cf0\par
+\cf2 ROM0:08F6 28 6F        jr   z,0967                  ;95 2/3\par
+\cf0\par
+\cf1 ROM0:08F8 21 0A C2     ld   hl,C20A                 ;98 3\par
+ROM0:08FB 36 00        ld   (hl),00                 ;1  3\par
+ROM0:08FD 2D           dec  l                       ;2  1\par
+ROM0:08FE 2D           dec  l                       ;3  1\par
+ROM0:08FF 36 0D        ld   (hl),0D                 ;6  3\par
+ROM0:0901 2D           dec  l                       ;7  1\par
+ROM0:0902 36 01        ld   (hl),01                 ;10 3\par
+\cf0\par
+\cf1 ROM0:0904 21 03 C2     ld   hl,C203                 ;13 3\par
+ROM0:0907 7E           ld   a,(hl)                  ;15 2\par
+ROM0:0908 E6 F0        and  F0                      ;17 2\par
+ROM0:090A F6 04        or   04                      ;19 2\par
+ROM0:090C 77           ld   (hl),a                  ;21 2\par
+\cf0\par
+\cf3 090D JUMPZIEL VON 097A:\cf0\par
+\par
+\cf1 ROM0:090D 3E 03        ld   a,03                    ;23 2\par
+ROM0:090F EA E0 DF     ld   (DFE0),a                ;27 4\par
+\par
+ROM0:0912 FA 02 C2     ld   a,(C202)                ;31 4\par
+ROM0:0915 C6 FC        add  a,FC                    ;33 2\par
+ROM0:0917 E0 EB        ld   (FF00+EB),a             ;36 3\par
+\par
+ROM0:0919 FA 01 C2     ld   a,(C201)                ;40 4\par
+ROM0:091C D6 10        sub  10                      ;42 2\par
+ROM0:091E E0 EC        ld   (FF00+EC),a             ;45 3\par
+\cf0\par
+\cf1 ROM0:0920 F0 9E        ld   a,(FF00+9E)             ;48 3\par
+ROM0:0922 E0 ED        ld   (FF00+ED),a             ;51 3\cf0\par
+\par
+\cf1 ROM0:0924 F0 9C        ld   a,(FF00+9C)             ;54 3\par
+ROM0:0926 A7           and  a                       ;55 1\par
+\cf0\par
+\cf2 ROM0:0927 28 1D        jr   z,0946                  ;57 2/3\cf0\par
+\par
+\cf1 ROM0:0929 F0 9D        ld   a,(FF00+9D)             ;60 3\par
+ROM0:092B FE 03        cp   03                      ;62 2\par
+\cf0\par
+\cf2 ROM0:092D 28 03        jr   z,0932                  ;64 2/3\cf0\par
+\par
+\cf1 ROM0:092F 3C           inc  a                       ;65 1\par
+ROM0:0930 E0 9D        ld   (FF00+9D),a             ;68 3\cf0\par
+\par
+\cf3 0932 JUMPZIEL VON 092D:\cf0\par
+\par
+\cf1 ROM0:0932 47           ld   b,a                     ;69 1\par
+ROM0:0933 F0 ED        ld   a,(FF00+ED)             ;72 3\par
+ROM0:0935 FE 50        cp   50                      ;74 2\par
+\cf0\par
+\cf2 ROM0:0937 28 0D        jr   z,0946                  ;76 2/3\cf0\par
+\par
+\cf3 0939 JUMPZIEL VON 093C:\cf0\par
+\par
+\cf1 ROM0:0939 CB 27        sla  a                       ;78 2\par
+ROM0:093B 05           dec  b                       ;79 1\par
+\cf0\par
+\cf2 ROM0:093C 20 FB        jr   nz,0939                 ;82 2/3\cf0\par
+\par
+\cf1 ROM0:093E E0 ED        ld   (FF00+ED),a             ;85 3\par
+\cf0\par
+\cf3 0940 JUMPZIEL VON 0949:\par
+\cf0\par
+\cf1 ROM0:0940 3E 32        ld   a,32                    ;87 2\par
+ROM0:0942 E0 9C        ld   (FF00+9C),a             ;90 3\par
+\cf0\par
+\cf2 ROM0:0944 18 21        jr   0967                    ;93 3\cf0\par
+\par
+\cf3 0946 JUMPZIEL VON 0927 und 0937:\cf0\par
+\par
+\cf1 ROM0:0946 AF           xor  a                       ;94 1\par
+ROM0:0947 E0 9D        ld   (FF00+9D),a             ;97 3\par
+\cf0\par
+\cf2 ROM0:0949 18 F5        jr   0940                    ;0  3\cf0\par
+\par
+\cf3 094B JUMPZIEL VON 08C4, 08CF, 08D7 und 08E1:\cf0\par
+\par
+\cf1 ROM0:094B 2D           dec  l                       ;1  1\par
+ROM0:094C 2D           dec  l                       ;2  1\par
+\par
+ROM0:094D FA D3 C0     ld   a,(C0D3)                ;6  4\par
+ROM0:0950 A7           and  a                       ;7  1\par
+\cf0\par
+\cf2 ROM0:0951 20 21        jr   nz,0974                 ;9  2/3\cf0\par
+\par
+\cf1 ROM0:0953 F0 99        ld   a,(FF00+99)             ;12 3\par
+ROM0:0955 FE 03        cp   03                      ;14 2\par
+\cf0\par
+\cf2 ROM0:0957 30 0E        jr   nc,0967                 ;16 2/3\cf0\par
+\par
+\cf5 ROM0:0959 CD 44 2A     call 2A44                    ;22 6\par
+\cf1\par
+ROM0:095C A7           and  a                       ;23 1\par
+\cf0\par
+\cf2 ROM0:095D 28 08        jr   z,0967                  ;25 2/3\cf0\par
+\par
+\cf1 ROM0:095F F0 99        ld   a,(FF00+99)             ;28 3\par
+ROM0:0961 A7           and  a                       ;29 1\par
+\par
+\cf2 ROM0:0962 20 0B        jr   nz,096F                 ;31 2/3\cf0\par
+\par
+\cf5 ROM0:0964 CD F1 09     call 09F1                    ;37 6\cf0\par
+\par
+\cf3 0967 JUMPZIEL VON 08ED, 08F6, 0944, 0957, 095D, 0972, 0978, 098C und 09B2:\cf0\par
+\cf1\par
+ROM0:0967 E1           pop  hl                      ;40 3\par
+ROM0:0968 C1           pop  bc                      ;43 3\par
+\cf4 ROM0:0969 C9           ret                          ;47 4\cf1\par
+\cf0\par
+\cf3 096A JUMPZIEL VON 08AB:\par
+\par
+\cf1 ROM0:096A E1           pop  hl                      ;50 3\par
+ROM0:096B C1           pop  bc                      ;53 3\par
+\cf0\par
+\cf2 ROM0:096C C3 63 08     jp   0863                    ;57 4\cf0\par
+\par
+\cf3 096F JUMPZIEL VON 0962:\cf0\par
+\par
+\cf5 ROM0:096F CD E0 09     call 09E0                    ;63 6\par
+\cf0\par
+\cf2 ROM0:0972 18 F3        jr   0967                    ;66 3\cf0\par
+\cf3\par
+0974 JUMPZIEL VON 0951:\cf0\par
+\cf5\par
+ROM0:0974 CD 06 2B     call 2B06                    ;72 6\par
+\cf0\par
+\cf1 ROM0:0977 A7           and  a                       ;73 1\par
+\cf0\par
+\cf2 ROM0:0978 28 ED        jr   z,0967                  ;76 2/3\cf0\par
+\par
+\cf2 ROM0:097A 18 91        jr   090D                    ;79 3\cf0\par
+\par
+\cf3 097C JUMPZIEL VON 08B2:\cf0\par
+\cf1\par
+ROM0:097C F0 FB        ld   a,(FF00+FB)             ;82 3\par
+ROM0:097E FE 29        cp   29                      ;84 2\par
+\cf0\par
+\cf2 ROM0:0980 28 32        jr   z,09B4                  ;86 2/3\cf0\par
+\par
+\cf1 ROM0:0982 FE 34        cp   34                      ;88 2\par
+\par
+\cf2 ROM0:0984 28 3E        jr   z,09C4                  ;90 2/3\cf0\par
+\par
+\cf1 ROM0:0986 FE 2B        cp   2B                      ;92 2\cf0\par
+\par
+\cf2 ROM0:0988 28 46        jr   z,09D0                  ;94 2/3\cf0\par
+\par
+\cf1 ROM0:098A FE 2E        cp   2E                      ;96 2\cf0\par
+\par
+\cf2 ROM0:098C 20 D9        jr   nz,0967                 ;99 2/3\cf0\par
+\par
+\cf1 ROM0:098E F0 99        ld   a,(FF00+99)             ;2  3\par
+ROM0:0990 FE 02        cp   02                      ;4  2\cf0\par
+\par
+\cf2 ROM0:0992 20 26        jr   nz,09BA                 ;6  2/3\par
+\cf0\par
+\cf1 ROM0:0994 E0 B5        ld   (FF00+B5),a             ;9  3\par
+\par
+\cf3 0996 JUMPZIEL VON 09C2:\cf1\par
+\par
+ROM0:0996 3E 04        ld   a,04                    ;11 2\par
+ROM0:0998 EA E0 DF     ld   (DFE0),a                ;15 4\par
+\par
+\cf3 099B JUMPZIEL VON 09B8 UND 09CE:\cf1\par
+\par
+ROM0:099B 3E 10        ld   a,10                    ;17 2\par
+ROM0:099D E0 ED        ld   (FF00+ED),a             ;20 3\par
+\cf0\par
+\cf3 099F JUMPZIEL VON 09DE:\cf1\par
+\par
+ROM0:099F FA 02 C2     ld   a,(C202)                ;24 4\par
+ROM0:09A2 C6 FC        add  a,FC                    ;26 2\par
+ROM0:09A4 E0 EB        ld   (FF00+EB),a             ;29 3\par
+\par
+ROM0:09A6 FA 01 C2     ld   a,(C201)                ;33 4\par
+ROM0:09A9 D6 10        sub  10                      ;35 2\par
+ROM0:09AB E0 EC        ld   (FF00+EC),a             ;38 3\par
+\par
+ROM0:09AD 2D           dec  l                       ;39 1\par
+ROM0:09AE 2D           dec  l                       ;40 1\par
+ROM0:09AF 2D           dec  l                       ;41 1\par
+ROM0:09B0 36 FF        ld   (hl),FF                 ;44 3\par
+\cf0\par
+\cf2 ROM0:09B2 18 B3        jr   0967                    ;47 3\cf0\par
+\par
+\cf3 09B4 JUMPZIEL VON 0980:\cf0\par
+\par
+\cf1 ROM0:09B4 F0 99        ld   a,(FF00+99)             ;50 3\par
+ROM0:09B6 FE 02        cp   02                      ;52 2\par
+\cf0\par
+\cf2 ROM0:09B8 28 E1        jr   z,099B                  ;55 2/3\cf0\par
+\par
+\cf3 09BA JUMPZIEL VON 0992:\par
+\cf0\par
+\cf1 ROM0:09BA 3E 01        ld   a,01                    ;57 2\par
+ROM0:09BC E0 99        ld   (FF00+99),a             ;60 3\par
+\par
+ROM0:09BE 3E 50        ld   a,50                    ;62 2\par
+ROM0:09C0 E0 A6        ld   (FF00+A6),a             ;65 3\par
+\cf0\par
+\cf2 ROM0:09C2 18 D2        jr   0996                    ;68 3\cf0\par
+\par
+\cf3 09C4 JUMPZIEL VON 0984:\cf0\par
+\cf1\par
+ROM0:09C4 3E F8        ld   a,F8                    ;70 2\par
+ROM0:09C6 EA D3 C0     ld   (C0D3),a                ;74 4\par
+\par
+ROM0:09C9 3E 0C        ld   a,0C                    ;76 2\par
+ROM0:09CB EA E8 DF     ld   (DFE8),a                ;80 4\par
+\cf2\par
+ROM0:09CE 18 CB        jr   099B                    ;83 3\cf0\par
+\par
+\cf3 09D0 JUMPZIEL VON 0988:\cf0\par
+\par
+\cf1 ROM0:09D0 3E FF        ld   a,FF                    ;85 2\par
+ROM0:09D2 E0 ED        ld   (FF00+ED),a             ;88 3\par
+\par
+ROM0:09D4 3E 08        ld   a,08                    ;90 2\par
+ROM0:09D6 EA E0 DF     ld   (DFE0),a                ;94 4\cf0\par
+\par
+\par
+\cf1 ROM0:09D9 3E 01        ld   a,01                    ;96 2\par
+ROM0:09DB EA A3 C0     ld   (C0A3),a                ;0  4\par
+\cf0\par
+\cf2 ROM0:09DE 18 BF        jr   099F                    ;3  3\par
+\cf0\par
+\pard\sa200\sl276\slmult1\lang7\f1\par
+}
+ 

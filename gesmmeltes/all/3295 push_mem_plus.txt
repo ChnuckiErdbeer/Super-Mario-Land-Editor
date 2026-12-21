@@ -1,0 +1,33 @@
+3295 Push_Mem_Plus:
+
+(CF02) = ROMbank
+b = Zahl der zu füllenden stellen
+(hl) source pos
+(de) target pos
+
+
+xxxxxxxLOS GEHTSxxxxxxxxxxxxxx
+
+
+f5		Push af
+
+// Choose ROMbank (CF02):
+
+f0 fd		ld a,(FFFD)
+e0 e1		ld (FFE1),a
+fa 02 cf	ld a,(cf02)
+c6 20		add a, 20
+e0 fd		ld (FFFD), a
+ea 00 20		ld (2000),a
+
+// Call Push_Mem:
+
+cd de 05		Call 05DE
+
+// Call ROMbank back:
+
+cd 53 17		Call 1753
+
+f1		Pop af
+c9		ret		
+

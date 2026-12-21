@@ -1,0 +1,320 @@
+{\rtf1\ansi\ansicpg1252\deff0\deflang1031{\fonttbl{\f0\fnil\fcharset0 Courier New;}{\f1\fnil\fcharset0 Calibri;}}
+{\colortbl ;\red255\green0\blue0;\red0\green0\blue0;\red192\green80\blue77;\red155\green0\blue211;\red255\green192\blue0;\red0\green176\blue80;}
+{\*\generator Msftedit 5.41.21.2509;}\viewkind4\uc1\pard\ri-1800\cf1\b\f0\fs22 JUMPZIEL VON 219B:\par
+\par
+\par
+\cf2 "FFEA" = 03\cf1\par
+\par
+\cf3 2188\tab a = 03\tab\tab a wird auf $03 gesetzt.\par
+218A\tab "FFEA" = a\tab\tab Der Wert an der Position "FFEA" (Zeropage) \tab\tab\tab\tab wird auf den in a abgelegten Wert ($03) \tab\tab\tab\tab\tab gesetzt.\par
+\cf0\par
+\par
+\par
+b = "FFA4"\par
+a = "C0AA"\par
+\par
+\par
+\cf3 218C\tab a = "FFA4"\tab\tab a wird auf den an "FFA4" (Zeropage) \tab\tab\tab\tab\tab\tab gespeicherten Wert gesetzt.\par
+218E\tab b = a\tab\tab\tab Der in a abgelegte wert an der Position \tab\tab\tab\tab\tab "FFA4" wird nach b kopiert.\par
+218F\tab a = "C0AA"\tab\tab a wird auf den an "C0AA" (Internal Ram \tab\tab\tab\tab\tab Bank 0") gespeicherten Wert gesetzt.\par
+\cf0 2192\tab\cf3 cp b\tab\tab\tab Der in a gespeicherte Wert an Position \tab\tab\tab\tab\tab "C0AA" wird mit dem in b gespeicherten \tab\tab\tab\tab\tab Wert an Position "FFA4" verglichen.\par
+2193\tab ret z\tab\tab\tab Sollten die Werte in a und b gleich sein \tab\tab\tab\tab\tab wird die Prozedur beendet!!!\par
+\par
+\par
+\cf4\par
+\cf3 2194\tab a = a xor a\tab Sollten a und b verschiden sein wird a mit \tab\tab\tab\tab sich selber verxort und somit auf 0 \tab\tab\tab\tab\tab\tab gesetzt. \par
+2195\tab "FFEA" = a\tab\tab Der Wert an der Position "FFEA" (Zeropage) \tab\tab\tab\tab wird auf a (=0) gesetzt.\par
+2197\tab ret\tab\tab\tab Die Prozedur wird beendet!!!\cf0\par
+\par
+\cf5 EINSTIEGSPUNKT PROZEDUR 2198:\par
+\par
+\par
+\par
+\cf2\par
+\par
+\cf3 2198\tab a = "FFEA"\tab\tab a wird auf den Wert an "FFEA" (Zeropage) \tab\tab\tab\tab\tab\tab\tab gesetzt.\par
+219A a = a \tab\tab and a\tab a wird mit sich selbst verundet. Dadurch \tab\tab\tab\tab\tab\tab\'e4ndert sich a zwar nicht, es wird aber das \tab\tab\tab\tab\tab\tab\tab Zeroflag gesetzt sollte a = 00 sein. \tab\tab\tab\tab\tab\tab\tab\tab Ausserdem wird das half carry flag \tab\tab\tab\tab\tab\tab\tab\tab gesetzt.\par
+219B\tab jr nz,EB ^\tab\tab Wenn a nicht 0 ist wird nach $2188 \tab\tab\tab\tab\tab\tab\tab\tab zur\'fcckgesprungen.\par
+\par
+\par
+\par
+\par
+cp ("FFA4 and 08) "FFA3"\par
+if a != "hl" then ret\par
+\par
+219d\tab a = "FFA4"\tab\tab Wenn doch wird a auf den Wert an "FFA4" \tab\tab\tab\tab\tab\tab\tab (Zeropage) gesetzt.\par
+219F\tab a = a and 08\tab a wird mit 08 (= 00001000) verundet. \par
+\tab\tab\tab\tab im Falle de ersten Stops ist a hier = $02. \tab\tab\tab\tab\tab\tab\tab Es wird also folgendes berechnet:\par
+\tab\tab\tab\tab\tab a = $02 = 00000010\par
+\tab\tab\tab\tab and\tab     $08 = 00001000\par
+\tab\tab\tab\tab -----------------------\par
+\tab\tab\tab\tab\tab     $00 = 00000000\tab\tab\tab\tab\par
+21A1\tab hl = FFA3\tab\tab hl wird auf den Wert FFA3 gesetzt.\par
+21A4\tab cp "hl"\tab\tab a wird mit dem Wert an der Position "hl" \tab\tab\tab\tab\tab (="FFA3" Zeropage) verglichen. Wenn sie \tab\tab\tab\tab\tab gleich sind wird das Zeroflag gesetzt.\par
+21A5\tab ret nz\tab\tab Wenn a (= "FFA4" Zeropage) nicht gleich \tab\tab\tab\tab\tab "hl" (= "FFA3" Zeropage) ist (also in der \tab\tab\tab\tab\tab letzten Aktion nicht das Zeroflag gesetzt \tab\tab\tab\tab\tab wurde) wird die Prozedur beendet!!!\par
+\par
+\par
+\par
+\par
+\cf4\par
+\cf3 21A6\tab a = "hl"\tab\tab Wenn doch wird a auf den Wert an "hl" \tab\tab\tab\tab\tab gesetzt.\par
+21A7\tab a = a xor 08\tab a wird mit $08 verxort. Beim ersten \tab\tab\tab\tab\tab\tab Durchlauf hat a hier den Wert $00. Es wird \tab\tab\tab\tab also folgende Berechnung durchgef\'fchrt:\par
+\tab\tab\tab\tab\tab a = $00 = 00000000\par
+\tab\tab\tab\tab xor\tab     $08 = 00001000\par
+\tab\tab\tab\tab -----------------------\par
+\tab\tab\tab\tab\tab     $08 = 00001000\par
+21A9\tab "hl" = a\tab\tab der Wert an der Position "hl" wird auf a \tab\tab\tab\tab\tab gesetzt. Betrachtet man die letzten drei \tab\tab\tab\tab\tab Schritte sieht man, dass "hl" mit $08 \tab\tab\tab\tab\tab verxort wurde.\par
+\tab\par
+\cf0\par
+\cf3 21AA\tab a = a and a\tab a wird mit sich selbst verundet. Dadurch \tab\tab\tab\tab\tab\'e4ndert sich a zwar nicht, es wird aber das \tab\tab\tab\tab Zeroflag gesetzt sollte a = 00 sein. \tab\tab\tab\tab\tab\tab Ausserdem wird das half carry flag \tab\tab\tab\tab\tab\tab gesetzt.\par
+21AB\tab jr nz, 04\tab\tab Wenn a ungleich 0 ist wird nach 21B1 \tab\tab\tab\tab\tab\tab gesprungen.\par
+\par
+21AD\tab hl = C0AB\tab\tab Wenn nicht wird hl auf C0AB gesetzt...\par
+21B0\tab "hl" = "hl" + 1 ... und der Wert an "C0AB" (Internal RAM \tab\tab\tab\tab\tab Bank 0)um 1 erh\'f6ht.\tab\par
+\cf0\par
+\cf1 21B1 JUMPZIEL VON 21AB:\par
+\par
+\par
+\par
+\cf3\par
+\par
+21B1\tab b = 10\tab\tab b wird auf den Wert $10 gesetzt. (Beginn \tab\tab\tab\tab\tab einer For-Schleife)\par
+21B3\tab hl = C0B0\tab\tab hl wird auf den Wert $C0B0 gesetzt.\par
+21B6\tab a = 2C    \tab\tab a wird auf den Wert $2C gesetzt.\par
+\par
+21B8 JUMPZIEL VON 21BA:\par
+\par
+21B8\tab "hl" = a\tab\tab Der Wert in a ($2C) wird an die Position \tab\tab\tab\tab\tab "hl" ($C0B0 Internal Ram Bank 0) \tab\tab\tab\tab\tab\tab geschrieben.\par
+\tab inc hl\tab\tab hl wird um 1 increased.\par
+21B9\tab dec b\tab\tab\tab b wird um 1 decreased.\par
+21BA\tab jr nz, FC\tab ^\tab Wenn b nicht inzwischen 0 ist wird zu \tab\tab\tab\tab\tab $21B8 zur\'fcckgejumpt.\par
+\par
+\par
+\par
+21BC\tab a = "FFE6"\tab\tab a wird auf den Wert an Position "FFE6" \tab\tab\tab\tab\tab (Zeropage)gesetzt.\par
+21BE\tab a = a and a\tab a wird mit sich selbst verundet. Dadurch \tab\tab\tab\tab\tab\'e4ndert sich a zwar nicht, es wird aber das \tab\tab\tab\tab Zeroflag gesetzt sollte a = 00 sein. \tab\tab\tab\tab\tab\tab Ausserdem wird das half carry flag \tab\tab\tab\tab\tab\tab gesetzt.\par
+21BF\tab jr z, 21C9\tab\tab Wenn a = 00 ist wird nach $21C9 \tab\tab\tab\tab\tab\tab gesprungen.\par
+\par
+\par
+21C1\tab a = "FFE7"\tab\tab Wenn nicht wird a mit dem Wert an der \tab\tab\tab\tab\tab Position "FFE7" (Zeropage) geladen.\par
+21C3\tab h = a\tab\tab\tab Der in a abgelegte Wert in "FFE7" wird an \tab\tab\tab\tab\tab h \'fcbergeben.\par
+21C4\tab a = "FFE8"\tab\tab a wird mit dem Wert an der Position "FFE8" \tab\tab\tab\tab geladen.\par
+21C6\tab l = a\tab\tab\tab Der in a abgelegte Wert in "FFE8" wird an \tab\tab\tab\tab\tab l \'fcbergeben.\par
+21C7\tab jr 1F\tab\tab\tab Sprung nach 21E8\cf0\par
+\par
+\cf1 21C9\tab JUMPZIEL VON 21BF:\par
+\cf2\par
+\cf3 21C9\tab hl = 4000   \tab Die position der Levelliste f\'fcr W. 1 wird \tab\tab\tab\tab\tab geladen.\par
+21CC\tab a = "FFE4"\tab\tab Ein Wert aus der Zeropage wird A \'fcbergeben\par
+\tab\tab\tab\tab (im Falle des ersten Levels 00)\par
+21CE\tab a = a + a\tab\tab A wird mit A addiert. Vermutlich um das \tab\tab\tab\tab\tab Zeroflag zu setzen. Eventuell auch das N-\tab\tab\tab\tab\tab Flag\par
+21CF\tab e = a\tab\par
+21D0\tab d = 00\par
+21D2\tab hl = hl + de\tab de wird zu hl hinzuaddiert. Vermutlich \tab\tab\tab\tab\tab soll der an FFE4 in a eingelesene wert \tab\tab\tab\tab\tab angeben ob Level 1, 2 oder 3 der Welt \tab\tab\tab\tab\tab geladen wird.\par
+21D3\tab e = "hl"\tab\tab Der Wert an der Position "hl" wird in E \tab\tab\tab\tab\tab geladen.\par
+21D4\tab hl = hl + 1\tab hl wird um 1 increased.\par
+21D5\tab d = "hl"\tab\tab Der Wert an der Position "hl" wird in E \tab\tab\tab\tab\tab geladen.\par
+21D6\tab push de\tab\tab der Wert von de wird auf den stapel gelegt\par
+21D7\tab pop hl\tab\tab der Wert von de wird wieder vom Stapel 21D8\tab\tab\tab\tab\tab geholt und\tab in hl \'fcbertragen\par
+21D8\tab a = "FFE5"\tab\tab Ein Wert aus der Zeropage wird A \'fcbergeben\par
+\tab\tab\tab\tab (im Falle des ersten Levels 03)\par
+21DA\tab a = a + a\tab\tab A wird verdoppelt. (in diesem falle 6)\par
+21DB\tab e = a\par
+21DC\tab d = 00\par
+21DE\tab hl = hl + de\tab de wird zu hl hinzuaddiert. Im Falle des \tab\tab\tab\tab\tab 1. Levels befindet sich in hl nun die \tab\tab\tab\tab\tab screen order 1-1.\par
+\par
+\par
+\par
+21DF\tab a = "hl"\tab\tab Die erste Adresse des 1. \tab\tab\tab\tab\tab\tab Screens wird in a abgelegt.\par
+hl = hl + 1\tab\tab hl wird um 1 increased.\par
+\par
+\par
+\par
+\par
+\par
+\par
+21E0\tab cp ff\tab\tab\tab Es wird nachgesehen ob a = ff ist. Solle \tab\tab\tab\tab\tab es so sein wird das Z-Flag gesetzt.\par
+21E2\tab jr z,47\tab\tab Wenn Z wahr ist springt der program \tab\tab\tab\tab\tab\tab counter nach $222B. (Das Levelende wurde \tab\tab\tab\tab\tab Festgestellt)\par
+\par
+\par
+\par
+\par
+\par
+21E4\tab e = a\tab\tab\tab Der Wert in a (lsb der Sc. ord. 1 pos) wird \tab\tab\tab\tab an e \'fcbegeben.\par
+21E5\tab d = "hl"\tab\tab Der Wert an der Position "hl" (msb der Sc. \tab\tab\tab\tab Ord 1 Pos) wird an d \'fcbergeben.\par
+21E6\tab push de\tab\tab de wird auf den Stapel gelegt.\par
+21E7\tab pop hl\tab\tab de wird vom stapel geholt und in hl \tab\tab\tab\tab\tab\tab\'fcbertragen.\par
+\cf2\par
+\cf1 21E8 JUMPZIEL VON 216C, 2229 und 2255:\par
+\par
+\par
+\cf2\par
+\par
+\cf3 21E8\tab a = "hl"\tab\tab der wert an der Position "hl" (erstes byte \tab\tab\tab\tab des darzustellenden screens) wird in\tab a \tab\tab\tab\tab\tab\'fcbertragen.\par
+\tab hl = hl + 1\tab hl wird um 1 increased.\par
+\par
+\par
+\par
+21E9\tab cp FE\tab\tab\tab Es wird \'fcberpr\'fcft ob a den Wert FE \tab\tab\tab\tab\tab\tab enth\'e4lt. (Das ist das Letzte Tile einer \tab\tab\tab\tab\tab zeile. Es wird also \'fcberpr\'fcft ob die Zeile \tab\tab\tab\tab fertig ist)\par
+21EB\tab jr z,43\tab\tab Wenn z wahr ist (also wenn es sich \tab\tab\tab\tab\tab\tab tats\'e4chlich um das letzte Tile handelt) \tab\tab\tab\tab\tab wird nach $2230 gejumpt.\par
+\par
+\par
+\par
+\par
+21ED de = C0B0\tab\tab De wird auf $C0B0 gesetzt.\par
+21F0\tab b = a\tab\tab\tab Der Wert in a wird an b \'fcbergeben.\par
+21F1\tab a = a and $F0\tab a wird mit $F0 verundet. In unserem Fall:\par
+\tab\tab\tab\tab      a = $02 = 00000010\par
+\tab\tab\tab\tab and      $F0 = 11110000\par
+\tab\tab\tab\tab -----------------------\par
+\tab\tab\tab\tab          $0D = 00000000\par
+\tab\tab\tab\tab Es wird also das lsn von a auf 0 gesetzt.\tab\tab\tab\tab\tab (H\'e4ngt das mit der Hard-Mode-\'dcberpr\'fcfung \tab\tab\tab\tab\tab zusammen?)\par
+\tab\tab\tab\tab\par
+21F3 Swap a\tab\tab Die beiden Nibbels von a werden \tab\tab\tab\tab\tab\tab vertauscht.(in diesem Fall bleibt es bei \tab\tab\tab\tab\tab 0)\par
+21F5 a = a + e\tab\tab Der Wert in e wird zu a dazuaddiert. In \tab\tab\tab\tab\tab diesem Falle ist der Wert $B0\par
+21F6\tab e = a\tab\tab\tab Der Wert in a wird nach e \'fcbertragen.\par
+21F7 \tab a = b\tab\tab\tab Der wert der in b abgelegt wurde wird \tab\tab\tab\tab\tab wieder zur\'fcck nach a \'fcbertragen. (Erstes \tab\tab\tab\tab\tab Byte des darzustellenden Screens)\par
+21F8 a = a and $0F\tab a wird mit $0F verundet. In unserem Fall:\par
+\tab\tab\tab\tab\tab a = $02 = 00000010\par
+\tab\tab\tab\tab and\tab     $0F = 00001111\par
+\tab\tab\tab\tab -----------------------\par
+\tab\tab\tab\tab\tab     $02 = 00000010\par
+\tab\tab\tab\tab Es wird also das msn von a auf 0 gesetzt.\par
+21FA jr nz, 02\tab\tab Wenn bei der letzten Operation nicht 0 \tab\tab\tab\tab\tab rausgekommen ist, das msn von a also nicht \tab\tab\tab\tab wird nach $21FE gejumpt und die n\'e4chste \tab\tab\tab\tab\tab aktion \'fcbersprungen.\par
+21FC a = 10\tab\tab a wird auf 10 gesetzt. \par
+\par
+21FE JUMPZIEL VON 21FA:\par
+\par
+21FE\tab b = a\tab\tab\tab Der wert in a wird nach b \'fcbertragen. \cf2\par
+\par
+\cf1 21FF: JUMPZIEL VON 2227:\par
+\par
+\par
+\par
+\par
+\cf3\par
+\par
+21FF a = "hl"\tab\tab Der Wert an der Position "hl" wird an a \tab\tab\tab\tab\tab\'fcbergeben. (D\'fcrfte die Position des \tab\tab\tab\tab\tab\tab darzustellenden Tiles im VRAM sein.\par
+\tab hl = hl + 1\tab hl wird um 1 increased.\par
+\par
+\par
+\par
+2200\tab cp FD\tab\tab\tab a wird mit $FD (= 11111101) verglichen. (FD \tab\tab\tab\tab ist ein seltsames l Tile)\par
+2202 jr z,4A\tab\tab Falls es sich bei dem Tile auf das a \tab\tab\tab\tab\tab\tab verwei\'dft um besagtes Tile handelt \tab\tab\tab\tab\tab wird nach $224E gejumpt.\par
+\par
+\par
+\par
+2204 "de" = a\tab\tab Der Speicherpunkt "de" wird auf den in a \tab\tab\tab\tab\tab gespeicherten Wert gesetzt.\par
+\par
+\par
+\par
+2205 cp 70\tab\tab\tab Der wert in a wird mit 70 (linker oberer \tab\tab\tab\tab\tab teil einer R\'f6hre) verglichen.\par
+2207 jr nz 05\tab\tab Wenn es sich um keine R\'f6hre handelt wird \tab\tab\tab\tab\tab nach $220E gesprungen.\par
+2209 CALL 22A9\tab\tab Wenn doch ruf die Prozedur 22A9 auf! \tab\tab\tab\tab\tab\tab (Vermutlich die R\'f6hrenlogik!)\par
+220C jr 17\tab\tab\tab Es wird nach $2225 gesprungen.\par
+\par
+\par
+\par
+\cf2\par
+\par
+\cf1 220E JUMPZIEL VON 2207:\par
+\par
+\cf3\par
+\par
+220E\tab cp 80\tab\tab\tab Der wert in a wird mit 80 (zertr\'fcmmerbarer \tab\tab\tab\tab\tab Stein) verglichen.\par
+2210 jr nz 05\tab\tab\tab Wenn es sich um keinen zertr\'fcmmerbaren \tab\tab\tab\tab\tab Stein handelt wird nach $2217 gesprungen.\par
+2212 call 2321\tab\tab Wenn doch ruf die Prozedur 2321 auf! \tab\tab\tab\tab\tab\tab (Vermutlich die Logik f\'fcr zertr\'fcmmerbare \tab\tab\tab\tab\tab Steine!)\par
+2215 jr 0E\tab\tab\tab Es wird nach $2225 gesprungen.\par
+\par
+\cf1 2217 JUMPZIEL VON 2210:\par
+\par
+\cf2\par
+\par
+\cf3 2217 cp 5F\tab\tab\tab Der Wert in a wird mit 5F (komplett wei\'dfes \tab\tab\tab\tab\tab Tile) verglichen.\par
+2219 jr nz 05\tab\tab Wenn es sich nicht um ein komplett wei\'dfes \tab\tab\tab\tab\tab Tile handelt spring nach 2220.\par
+221B call 2321\tab\tab Wenn doch ruf die Prozedur 2321 auf.\par
+\par
+221E\tab jr 05\tab\tab\tab Spring nach 2225\cf1\par
+\par
+\cf3 2220 JUMPZIEL VON 2219:\par
+\par
+\par
+2220\tab cp 81\tab\tab\tab Der Wert in a wird mit 81 (?-Block) \tab\tab\tab\tab\tab\tab verglichen.\par
+2222 call z, 2321\tab Wenn es sich um den ?-Block handelt f\'fchr \tab\tab\tab\tab\tab die Prozedur 2321 aus.\par
+\cf1\par
+2225 JUMPZIEL VON 220C, 2215 und 221E:\par
+\cf0\par
+\par
+\par
+\par
+\par
+\par
+\cf3\par
+2225\tab e = e + 1\tab\tab e wird um 1 increased.\par
+2226 \tab b = b - 1\tab\tab b wird um 1 decreased.\par
+\par
+\cf0\par
+\cf3 2227 jr nz, D6 ^\tab Wenn bei der letzten Operation nicht 0 \tab\tab\tab\tab\tab rausgekommen ist (sprich wenn b nicht \tab\tab\tab\tab\tab gleich 01 war) wird nach $21FF zur\'fcck \tab\tab\tab\tab\tab gesprungen.\par
+2229\tab jr BD ^ \tab\tab Ansonsten wird nach $21E8 zur\'fcck \tab\tab\tab\tab\tab\tab gesprungen.\cf1\par
+\tab\tab\tab\par
+222B JUMPZIEL VON 21E2:\par
+\par
+\par
+\cf2\par
+\cf3\par
+222B hl = C0D2\tab\tab hl wird auf $C0D2 gesetzt.\par
+222E hl = hl + 1\tab hl wird um 1 increased.\par
+222F ret\tab\tab\tab PROZEDUR ENDE!!! (R\'fcckkehr nach z.B. 062A)\cf2\par
+\par
+\cf1 2230 JUMPZIEL VON 21EB:\par
+\par
+\par
+\cf2\par
+\cf3 2230 a = h\tab\tab\tab Der Wert in h wird nach a \'fcbertagen.\par
+2231 "FFE7" = a\tab\tab Der Wert an "FFE7" (Zeropage) wird auf a \tab\tab\tab\tab\tab gesetzt.\par
+2233 a = l\tab\tab\tab Der in l gespeicherte Wert wird nach a \tab\tab\tab\tab\tab\'fcbertragen.\par
+2234\tab "FFE8" = a\tab\tab Der Wert an "FFE9" (Zeropage) wird auf a \par
+\tab\tab\tab\tab gesetzt.\par
+\par
+\par
+\par
+\par
+2236\tab a = "FFE6"\tab\tab Der in "FFE6" gespeicherte Wert wird an a \tab\tab\tab\tab\tab\'fcbergeben.\par
+2238\tab a = a + 1\tab\tab a wird um 1 increased.\par
+2239\tab cp 14\tab\tab\tab es wird \'fcberpr\'fcft ob a = $14 ist.\par
+223B\tab jr nz, 05\tab\tab Wenn a nicht $14 ist wird nach $2242 \tab\tab\tab\tab\tab\tab gesprungen.\par
+\cf2\par
+ \par
+\cf3 223D hl = FFE5\tab\tab Wenn doch wird hl auf $FFE5 gesetzt.\par
+2240\tab "hl" = "hl" + 1\tab Der Wert an "hl" ("FFE5") wird increased.\par
+2241\tab xor a\tab\tab\tab a wird auf 0 gesetzt. (Zeroflag an)\par
+\par
+\cf1 2242 JUMPZIEL VON 223B:\par
+\cf3\par
+2242\tab "FFE6" = a\tab\tab Der Wert an "FFE6" (Zeropage) wird auf a \tab\tab\tab\tab\tab gesetzt.\par
+2244\tab a = "FFA4"\tab\tab Der Wert an "FFA4" (Zeropage) wird nach a \tab\tab\tab\tab\tab\'fcbertragen.\par
+2246\tab "C0AA" = a\tab\tab Der Wert in a (= "FFA4") wird nach "C0AA" \tab\tab\tab\tab\tab (Internal RAM Bank 0)\tab\'fcbertagen.\par
+2249\tab a = 01\tab\tab a wird auf 01 gesetzt.\par
+224B\tab "FFEA"\tab\tab "FFEA" (Zeropage) wird auf a (= 01) \tab\tab\tab\tab\tab\tab gesetzt.\par
+224D\tab ret\tab\tab\tab PROZEDUR ENDE!!! (Verm. Zeile Fertig!)\cf1\par
+\cf2\par
+\cf3 224E JUMPZIEL VON 2202:\par
+\par
+\par
+\par
+224E\tab a = "hl"\tab\tab Der an "hl" abgelegte Wert wird in a \tab\tab\par
+\tab\tab\tab\tab abgelegt.\par
+\par
+\cf1 224F: JUMPZIEL VON 2252:\par
+\par
+\par
+\cf3\par
+224F\tab "de" = a\tab\tab Der eben aus "hl" ausgelesene Wert wird \tab\tab\tab\tab\tab nach "de" \'fcbertragen.\par
+2250\tab e = e + 1\tab\tab e wird um 1 increased\par
+2251\tab b = b - 1\tab\tab b wird um 1 decreased (for Schleife)\cf0\par
+\cf3 2252\tab jr nz, FB ^\tab Wenn das Ergebnis der lezten Operation \tab\tab\tab\tab\tab nicht 0 war (b also vor dem decreasen \tab\tab\tab\tab\tab nicht\tab 1 war) spring nach $224F.\cf0\par
+2254\tab hl = hl + 1\tab Wenn doch increase hl um 1.\par
+\cf6 2255\tab jp 21E8 ^\cf0\tab\tab Spring zur\'fcck nach 21E8\cf1\par
+\pard\ri-1800\sa200\sl276\slmult1\cf0\lang7\b0\f1\tab\par
+}
+ 

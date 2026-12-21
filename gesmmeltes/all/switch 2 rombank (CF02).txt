@@ -1,0 +1,20 @@
+Switch_2_Rombank_(CF02)
+
+(CF02) = ROMbank
+
+
+xxxxxxxLOS GEHTSxxxxxxxxxxxxxx
+
+f5		Push af
+
+// Choose ROMbank (CF02):
+
+f0 fd		ld a,(FFFD)
+e0 e1		ld (FFE1),a
+fa 02 cf		ld a,(cf02)
+e0 fd		ld (FFFD), a
+ea 00 20		ld (2000),a
+
+f1		Pop af
+c9		ret		
+

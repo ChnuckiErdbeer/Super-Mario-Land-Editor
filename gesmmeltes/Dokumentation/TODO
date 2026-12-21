@@ -1,0 +1,31 @@
+WAS NOCH AM MARIO EDITOR GEMACHT WERDEN MUSS FÜR EIN ERSTES RELEASE:
+
+- Fertigkommentieren und Aufräumen!
+- Die item scrollwheel action macht auch was wenn über oder unter einem itemblock gewheelt wird.
+- Hotkeys
+- Bessere selektionsmethoden
+- markieren wo man am Anfang des Levels keine Gegner setzen kann.
+- items in Bonusräumen
+- der seltsame Bug mit der fehlenden column in der Pyramide im ersten level
+- die falsch positionierten sprites
+- level speichern und dann wieder laden.
+- der komische Fehler im letzten Level wo einfach nach screen 4 schluss ist.
+- Levels löschen
+- Leeres level hinzufügen
+- Level tauschen
+- screens einfügen
+- screens entfernen
+- komplexere Röhrensachen machen noch probleme
+- level 6 und 7 haben diese komischen palettenissues
+
+
+FEATURES FÜR SPÄTER:
+
+- Enemy-Editor
+- Palette-Editor
+- Eingebauter-Emulator
+- Musik import/export
+- Neue Items
+- Cutscenes
+- titelscreen
+- prefabs

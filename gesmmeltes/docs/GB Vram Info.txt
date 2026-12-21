@@ -1,0 +1,66 @@
+ ==========================================
+|Gameboy Color - Permantly Editing VRAM    |
+ ==========================================
+|By Lin					   |
+ ==========================================
+
+ ==========================================
+|Welcome!				   |
+ ==========================================================================
+|Welcome to my document on editing VRAM	for the GBC (Also the regular one).|
+| I'm gonna go ahead and get straight to the point, and not include all the|
+|complicated stuff that not even I know :)				   |
+ ==========================================================================
+
+ ==========================================
+|Requirements				   |
+ ==========================================================================
+|Visual Boy Advance							   |
+|A Hex Editor supporting searching					   |
+|The ability to understand what's needed (Idk)				   |
+ ==========================================================================
+
+ =================================================
+|Finding the Offset & Editing it (Detailed Way)	  |
+ ==========================================================================
+|This is probably the longest part, but it is very easy. In Visual Boy     |
+|Advance, open up your ROM and get to the screen you want to edit.	   |
+|Next, go to the Tools menu, and click on Memory Viewer. Go to the offset  |
+|0x9800 (Without the 0x) and you'll get a list of the tiles in bytes. Go   |
+|ahead and edit one, just make sure it's in the range of a room, and then  |
+|close the Memory Viewer and look at the map. The byte you edited was a    |
+|tile and now the tile is different. Now exit the room and go back in. See |
+|what happened? The tile got reset. That's cause you just simply edited the|
+|memory, meaning temporary data. Now, go back in the Memory Viewer at the  |
+|same address as before, 0x9800. Next, open up a hex editor and search for |
+|the next 8 bytes that are shown. If you copied them correctly, the hex    |
+|editor will find them with the bytes that you searched, along with the    |
+|bytes ahead of the bytes you searched for. A room has 20 bytes per row,   |
+|and the bytes go from left to right. I'm pretty sure there are 20 columns,|
+|meaning there are 400 bytes per room. I recommend you not going through   |
+|the whole game and changing each room's look, because it's not the actual |
+|tile editing you want (Like going in GoldMap and editing Pokemon Gold)    |
+|because the real tiles are actually 32x32 pixels, which are arranged in 1 |
+|byte I believe. If you don't believe me, in your Memory Viewer, replace   |
+|around 100 bytes with pure 00's. Now walk around, and nothing has changed |
+|but the graphics. What you DID change was the VRAM.			   |
+ ==========================================================================
+
+ ===========================================
+|Finding the Offset & Editing it (Brief Way)|
+ ==========================================================================
+|In VBA, load your rom and goto a room you wanna edit. Goto the memory	   |
+|viewer and goto address 9800. Goto a hex editor and load your rom and	   |
+|search for the 8 bytes shown in the memory editor. Each room will have a  |
+|different offset. The next 500 bytes consist of the room's VRAM. 20/row.  |
+|Also, this is not really making a level editor. It's JUST EDITING VRAM!   |
+ ==========================================================================
+
+ ==========================================
+|Credits				   |
+ ==========================================================================
+|Well, what can I say? I wrote this document and discovered how to do it   |
+|myself, so the document credits and discovery go to me. Oh ya, I can't    |
+|forget the creator(s) of VBA for making a memory editor. Without that,    |
+|I wouldn't have discovered this!					   |
+ ==========================================================================

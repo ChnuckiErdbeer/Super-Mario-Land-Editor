@@ -1,0 +1,536 @@
+{\rtf1\ansi\ansicpg1252\deff0{\fonttbl{\f0\fnil\fcharset0 Courier New;}}
+{\colortbl ;\red0\green0\blue255;\red0\green0\blue0;}
+{\*\generator Msftedit 5.41.21.2509;}\viewkind4\uc1\pard\lang1031\ul\b\f0\fs22 Programmers:\par
+\ulnone\par
+Masao Yamamoto\par
+Takahiro Harada\ul\par
+\par
+ROM CHANGES:\par
+\ulnone\par
+0053\tab Change nach 03\tab\tab Bei 04 Geht kein key input mehr!!\par
+005B\tab Change nach (FFFD)\tab Change Back\par
+\par
+020F\tab Change nach 03\tab\tab Bei 04: Unknown Opcode E4 @ ff47\par
+0221\tab Change nach 02\tab\tab Bei 04: Titelscreen Wei\'df, Erster ?Block macht spackies.\par
+0240\tab Change nach 03\tab\tab Bei 04: Unknown Opcode E4 @ ff47 \par
+024A\tab Change nach (FFE1)\tab Bei 03: Level ist anders,\tab Tiles sind\tab andere, Gegner sind andere!! Verm\'fcllt!!\par
+028A\tab Change nach 02\tab\tab Hat er bisher nichts gefunden!!\par
+054F\tab Change nach 03\tab\tab Bei 04: Nach Titelscreen: Unknown Opcode fd @ 8218\par
+0556\tab Change nach (FFFD)\tab Change back\par
+0635\tab Change nach 03\tab\tab Bei 04: Mario wird einfach nicht geladen.\par
+0681\tab Change nach (FFFD)\tab Change back\par
+0692\tab Change nach 02\tab\tab Bei 04: Mario wird einfach nicht geladen\par
+069C\tab Change nach (FFFD)\tab Change back\par
+07AA\tab Change nach 03\tab\tab Bei 04: Mario und Level werden einfach nicht geladen.\par
+07B2\tab Change nach (FFFD)\tab Change back\par
+0C9B\tab Change nach 02\tab\tab Bei 04: Zeit wird nicht verrechnet am Levelende. Spiel h\'e4ngt!\par
+0CA5 \tab Change nach (FFFD)\tab Change back\par
+0CF2\tab Change nach 02\tab\tab Bei 04: Bonusgame initialisiert keinen Mario und funzt nicht.\par
+0CFE\tab Change nach 03\tab\tab Bei 04: Bei Oh Daisy Raum garbled!!\par
+0D3B\tab Change nach c\tab\tab Break: Bei jedem neuen Level!!!!!\par
+0D88\tab Change nach c\tab\tab Break: Bei jeder neuen World!!!!!\par
+0E8B\tab Change nach 03\tab\tab Bei 04: Oh Daisy kommt nicht. Stattdessen Pilzsound und h\'e4ngt!\par
+1095\tab Change nach 02\tab\tab Bei 04: Bonusgame nach Daisy initialisiert keinen Mario und funzt nicht.\par
+1534\tab Change nach 02\tab\tab Bei 04: Startscreen nach Game Over ist verm\'fcllt!!!\par
+174D\tab Change nach 03\tab\tab Das Level wird geladen, der Mario aufblinker kommt, mario kommt nicht, der timer \tab\tab\tab\tab\tab startet nicht nix geht!\par
+1757\tab Change nach (FFE1)\tab Bei 04: Ab dem 2. Screen nur mist...Gegner stimmen auch nicht!\par
+22B9 Change nach 03\tab\tab Bei 04: R\'f6hren? Kannste vergessen!!!\par
+22F6 Change nach (FFE1)\tab Bei 04: Titelscreen ist verkackt. Level auch (Zumindest 1-1)\par
+232C Change nach 03\tab\tab Bl\'f6cke haben keine Items mehr!\par
+235C Change nach (FFE1)\tab Bei 04: Ab der 6. Zeile des 1. Levels nur noch mist! Verm. Back von 1. ?Block!\par
+2398\tab Change nach 03\tab\tab Bei 04: Im Uboot Level erscheint mario rechts unten und das scrolling geht nicht \tab\tab\tab\tab\tab los\par
+23CF\tab Change nach (FFE1)\tab Wieder eine von diesen superchanges.. vermutl. ende eines mount levels.\par
+23DD\tab Change nach 02\tab\tab Bei 04: Im Uboot Level erscheint mario an der richtigen Pos. aber nicht als \tab\tab\tab\tab\tab\tab Uboot\tab . Das Level l\'e4uft nicht an!\par
+23E7\tab Change nach (FFE1)\tab Eine weitere R\'fcckkehr!\ul\par
+\par
+EINGRIFFE:\par
+\ulnone\par
+ROM EXTENDEN:\par
+\par
+Das Original SML Rom ist mit 64kByte (= 4 ROMBanks) recht klein. F\'fcr ausufernde \'c4ndderungen sollte es also etwas vergr\'f6\'dfert werden. Um dies zu \'e4ndern wird die Rom-Size im entsprechenden Header-Offset 0148 von 01 auf 05 gesetzt. Der Gameboy erkennt das Rom nun als 1mByte Rom mit 64 ROMBanks. Der Entsprechende freie Speicheplatz wird in Form von 448KByte a 00 am Ende des Roms angef\'fcgt.\par
+\par
+0344:\par
+\par
+An 0344 wird das Laden der Titelscreen Tilegrafiken vorbereitet. Damit dies von der neuen Rombank (1F) aus l\'e4uft muss zuerst zu dieser gechanget werden. Daf\'fcr basteln wir uns eine ausweich-Subroutine an 0347.\par
+\par
+Die Urspr\'fcnglichen Daten an 0347 sind wie folgt:\par
+\par
+0347: 11 00 93\tab\tab de, 9300\par
+\par
+Stattdessen wird hier nun eine Subroutine aufgerufen, die an einer unbenutzten Stelle im Rom neu hinzugef\'fcgt wurde. Daf\'fcr bieten sich die 9 freien Bytes an 3288 an. Der neue Code an 0344 lautet jetzt also:\par
+\par
+0347: CD 88 32\tab\tab Call 3288\par
+\par
+Die vorherige Aktion an 0344 muss nat\'fcrlich trotzdem ausgef\'fchrt werden. Dies wird als erstes in der Ausweichsubroutine \'fcbernommen. Anschlie\'dfend wird (CF02) auf 02 gesetzt.\par
+\par
+3288: 11 00 93\tab\tab de, 9300\par
+328B: 3E 04 \tab\tab ld a, 04\par
+328D: EA 02 CF\tab\tab ld (CF02), a\par
+3290: C9\tab\tab\tab ret\par
+\par
+Kurz danach wird f\'fcnf mal (Push_Mem)05DE gecallt. Dies ersetzen wir durch unsere selbstgebackene Subroutine Push_Mem_Plus (3295). Push_Mem_Plus wechselt zur in (CF02) abgelegten ROMBank + 20h, f\'fchrt Push_Mem aus und wechselt anschlie\'dfend die Rombank zur\'fcck. \par
+\par
+Genau wie Push_Mem muss auch Push_Mem_Plus die Source-Adresse (hl) und die Zieladresse (de) sowie der Range (bc) \'fcbergeben werden. Da die Source Position der Neuen Tilemap nicht mit der alten identisch ist, m\'fcssen alle f\'fcnf (dank einer verzweigung letztendlich sogar 6) hl Werte angepasst werden.\par
+\par
+SONGS:\par
+\par
+07 07 03 08 08 05 07 03 03 06 06 05\par
+\par
+ALTE ROM BANKS:\par
+00:\tab 0000 - 3FFF\par
+01:\tab 4000 - 7FFF\tab (+ 0000)\tab World 2 & 4\par
+02:\tab 8000 - BFFF\tab (+ 4000)\tab World 1\par
+03:\tab C000 - FFFF\tab (+ 8000)\tab World 3\par
+X:\tab 4000 * X\par
+\par
+\par
+NEUE DATENSTRUKTUR:\par
+\par
+Jedes Level bekommt eine eigene ROM-Bank.\par
+Jede ROM-Bank ist 4000 Bytes gro\'df (4000 - 7FFF)\par
+\par
+Der Titelscreen benutzt ROM-Bank 04:\par
+\par
+\par
+010018 (4018):\tab Pointer zu Titelscreenorder\par
+\par
+0100C0 (40C0):\tab Pointerliste Theoretische Bonusscreens Titelscreen \par
+010100 (4100):\tab Screenorder Titelscreen (Pointerliste)\par
+\par
+Die Tiledaten sind f\'fcr jeden screen 32 (+20h) Rom B\'e4nke weiter hinten!\par
+\par
+\par
+\par
+\par
+Welt 1 benutzt ROM-Bank 05.\par
+\par
+014000 (4000):\tab Pointer zu Screenorder 1-1\par
+\par
+014040 (4040):\tab Level Header:\par
+\par
+\tab 4040:\tab\tab 00 = Normal Level\par
+\tab\tab\tab 0A = Scuba-Pop-Level\par
+\tab\tab\tab 0B = Sky-Pop-Level\par
+\tab 4041:\tab\tab Song number\par
+\tab 4042:\tab\tab Coin Room Music (00 = Keep playing level music)\par
+\tab 4043:\tab\tab Countdown Timer (Standart = 04 for 400)\par
+\par
+014018 (4018):\tab Pointer zu Titelscreen\par
+\par
+0140C0 (40C0):\tab Pointerliste Bonusscreens 1-1 (Platz f\'fcr 32 Screens) (letzter Screen muss 2x wenn nicht alle 32)\par
+014100 (4100):\tab Screenorder 1-1 (Pointerliste) (Platz f\'fcr 32 Screens)\par
+014160 (4160):\tab Checkpointliste (Platz f\'fcr 32 Checkpoints; MINDESTENS EINER (LEVELSTART = 20) MUSS SEIN)\par
+014400 (4400):\tab Enemylist 1-1 (900h byte. Platz f\'fcr 576 Gegner)\par
+014D00 (4D00):\tab Itemlist 1-1 (300h byte. Platz f\'fcr 300h = 768d Items)\par
+\par
+015000 (5000):\tab Screens 1-1 (3000 Bytes Platz f\'fcr Screendaten)\par
+\par
+\par
+\par
+\par
+Die Skurilen 3 Byte Monsterinfos die ich noch nicht raffe sind in Bank 23:\par
+Direkt am Anfang!\par
+\par
+\par
+\par
+hex workshop 6\par
+{\field{\*\fldinst{HYPERLINK "http://www.enliten.force9.co.uk/gameboy/memory.htm"}}{\fldrslt{\ul\cf1 http://www.enliten.force9.co.uk/gameboy/memory.htm}}}\cf2\f0\fs22\par
+\cf0{\field{\*\fldinst{HYPERLINK "http://rs145l32.rapidshare.com/files/322331794/dl/idapro55.zip"}}{\fldrslt{\ul\cf1 http://rs145l32.rapidshare.com/files/322331794/dl/idapro55.zip}}}\cf2\f0\fs22\par
+\cf0{\field{\*\fldinst{HYPERLINK "http://gbdev.gg8.se/wiki/articles/Main_Page"}}{\fldrslt{\ul\cf1 http://gbdev.gg8.se/wiki/articles/Main_Page}}}\cf2\f0\fs22\par
+\cf0{\field{\*\fldinst{HYPERLINK "http://gbdev.gg8.se/"}}{\fldrslt{\ul\cf1 http://gbdev.gg8.se/}}}\cf2\f0\fs22\par
+\par
+\par
+\ul Was will ich machen?\par
+\ulnone\par
+1. Mehr als zwei R\'f6hren pro Level.\par
+2. L\'e4ngere Level.\par
+\par
+\par
+\ul Mehr als zwei R\'f6hren pro Level:\par
+\ulnone\par
+\par
+Die Zahl der Bonus R\'e4ume muss erh\'f6ht werden.\par
+Daf\'fcr m\'fcssen alle Pointer verschoben werden.\par
+\par
+\par
+\par
+\par
+AN $21CA ist der Pointer der 1-1 l\'e4d!!!:\par
+\par
+\par
+PROZEDUR 22A9 (R\'f6hrenlogik?):\par
+\par
+PROZEDUR 2321 (Zertr\'fcmmerbarer Stein Logik?)\par
+\par
+PROZEDUR 2321 (Komplett wei\'dfes Tile)\par
+\par
+PROZEDUR 084E (Levelende??)\tab\tab\tab\tab\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+&8000 Verweis auf 1 - 1\par
+\par
+\par
+\par
+\par
+\par
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\par
+\par
+LEVEL DATA\par
+\par
+Welt 1:\par
+\par
+\pard\ri68\tx3550 $A200 - $B8D7\tab (L\'e4nge: $16D8)\par
+\pard\ri4472\tx3550\par
+\par
+Welt 2:\par
+\par
+\pard $56CD - $65D2\tab\tab\tab (L\'e4nge: $0F06)\par
+\par
+\par
+Welt 3:\par
+\par
+$D22C - $E416\tab\tab\tab (L\'e4nge: $11EB)\par
+\par
+\par
+Welt 4:\par
+\par
+$65D3 - $7FFD\tab\tab\tab (L\'e4nge: $1A2B)\par
+\par
+SCREEN ORDER\par
+\par
+1-1: $A198-$A1B5\tab\tab ($6198 - $61B5)\par
+1-2: $A1BD-$A1D8\par
+1-3: $A1E0-$A1FD\par
+2-1: $55C1-$55E0\par
+2-2: $55E8-$5603\par
+2-3: $560B-$562E\par
+3-1: $D045-$D072\par
+3-2: $D07A-$D099\par
+3-3: $D0A1-$D0BE\par
+4-1: $5636-$5663\par
+4-2: $566B-$5692\par
+4-3: $569A-$56C9\par
+\par
+\par
+\par
+Struktur:\par
+\par
+Die Level setzen sich aus x Screens a 16 x 20 Tiles zusammen.\par
+\par
+Die Reihenfolge der einzelnen Screens wird in der Screen Order angegeben.\par
+\par
+Die Screen Order ist eine Liste aus 2 Byte langen Pointern die jeweils auf die Position des Screeninhalts verweisen.\par
+\par
+Screens k\'f6nnen auch mehrfach verwendet und in beliebiger Reihenfolge aneinandergeh\'e4ngt werden.\par
+\par
+Dem Pointer zum letzten screen folgt ein FF.\par
+\par
+FF bedeutet, dass der Folgescreen leer dagestellt wird und dient vermutlich auch als Information f\'fcr das spiel, dass das Level zu Ende ist. Am rechten Rand des Screens werden automatisch die Levelausg\'e4nge positioniert.\par
+\par
+Die Screens werden in senkrechten Zeilen von links nach rechts aufgebaut.\par
+\par
+Jede Zeile besteht aus 16 Tiles.\par
+\par
+Das erste Nibble enth\'e4lt die Position des ersten darzustellenden Tiles von oben gez\'e4hlt.\par
+\par
+Um beispielsweise einen grauen Block an die Position 03 von oben zu setzen muss das erste Nibble $2 sein.\par
+\par
+Das zweite Nibble enth\'e4lt die information wie viele aufeinanderfolgende Tiles dargestellt werden sollen. F\'fcr einen einzelnen grauen Block muss hier eine 1 hin.\par
+\par
+Mit diesen Informationen versorgt lie\'dft der Gameboy das n\'e4chste Byte aus und l\'e4d das entsprechende Tile aus dem VRAM. F\'fcr den Grauen Block ist der ben\'f6tigte Wert die $62\par
+\par
+Ein weiteres Beispiel:\par
+\par
+Um von zweiten position von oben das Wort MARIO von oben nach unten zu schreiben ist folgendes n\'f6tig:\par
+\par
+Zuerst muss das erste Nibble auf $1 gesetzt werden um dem Gameboy klar zu machen, dass wir \par
+das ab dem 2. Tile Grafiken einf\'fcgen wollen. Als n\'e4chstes muss das 2. Nibble auf $5 gesetzt werden um dem Gameboy zu erkl\'e4ren, dass wir f\'fcnf aufeinanderfolgende Tiles darstellen wollen. Nun m\'fcssen nur noch die nachfolgenden 5 Bytes mit den Tilepositionen im VRAM gef\'fcttert werden. In diesem Falle w\'e4ren das:\par
+\par
+16 0A 1B 12 18\par
+\par
+Nachdem alle Eingriffe in eine Zeile gemacht wurden muss diese mit FE beendet werden.\par
+\par
+\par
+\par
+\par
+\par
+\par
+LEVEL DATA\par
+\par
+Level information for World 1 is from $A200-$B872, though it looks like there's free space from $A200-$B8D7, if needed.\par
+\par
+Level information for World 2 is from $56CD-$65D2, while level information for World 4 is from $65D3-$7DAD, though there's a decent amount of free space, up to $7FFD. The information for worlds 2 and 4 run together, and you could likely use more space for World 4 by using less for World 2, and vice versa.\par
+\par
+Level information in World 3 is from $D22C-$E416. No additional free space this time.\par
+\par
+And here is the data that determines the screen order: each "screen" is two bytes; specifically, the address of the start of the screen you want to use for that "screen" of the level. If desired, you can start the screen after any occurance of FE without trouble, though it's easiest to design levels by just working with individual screens of twenty FEs.\par
+\par
+The four bytes before the screen order for the levels is for the screen you would like to use for up to two bonus rooms. 1-2, 2-3, and 4-3 have this as well, even though you cannot add bonus rooms for those levels. Maybe with ASM, but that's above my level here.\par
+\par
+Note that the addresses, for some reason, are listed as 4000 lower than they truly are for World 1, and 8000 lower for World 3. No idea why, but they are.\par
+\par
+SCREEN ORDER\par
+\par
+1-1: $A198-$A1B5\par
+1-2: $A1BD-$A1D8\par
+1-3: $A1E0-$A1FD\par
+2-1: $55C1-$55E0\par
+2-2: $55E8-$5603\par
+2-3: $560B-$562E\par
+3-1: $D045-$D072\par
+3-2: $D07A-$D099\par
+3-3: $D0A1-$D0BE\par
+4-1: $5636-$5663\par
+4-2: $566B-$5692\par
+4-3: $569A-$56C9\par
+\par
+As for editing the levels--or screens themselves, each screen is made up of 20 vertical lines. The information for each vertical line ends in FE. A vertical line with no objects would simply have another FE after the previous FE. Objects you want to use require at least two bytes: one for the vertical location in that line, and another for the actual object.\par
+\par
+Let's see if I can word this better, 'cause that's confusing even for me to look at. For the first byte, you'd have to have something like, say, E2. The E is the vertical height for the object, and the 2 is the number of objects you're going to have. After the E2, you would have two more bytes, to indicate the two objects at the E and F heights. Probably ground tiles in this case. And of course, you'd put FE after you've put all the objects you want for that vertical line.\par
+------------------------------------------------------------------------------------------------------------------\par
+ENEMIES\par
+\par
+Each enemy is three bytes, looking enemy looks something like this:\par
+\par
+19 8F 04\par
+\par
+The first byte is for the horizontal position, by pixels. Each screen has 0A "spaces." The checkpoints at every level are at 00, 28, 50, 78, A0, and C8, for your convenience, if you have trouble keeping track of where in the level you're placing enemies: they're useful points of reference. It is important to place the enemies in the same horizontal order they appear in the level, or the spites can mess up.\par
+\par
+\par
+2. Byte: \par
+\par
+Bit 7 und 6:\tab Enthalten den Horizontalen Korrekturoffset: \par
+\par
+\tab 00 = keine Korrektur\par
+\tab 01 = 04 Pixel weiter Rechts\par
+\tab 10 = 08 Pixel weiter Rechts\par
+\tab 11 = 12 Pixel weiter Rechts\par
+\par
+Bit 5 und 4:\par
+\par
+\tab 00 = E_YPOS + 00\par
+\tab 01 = E_YPOS + 10\par
+\par
+High Nibble:\par
+\par
+\tab YPOS (0 = Auf der H\'f6he von "MARIOxXX WORLD TIME")\par
+\par
+\par
+The second byte is, mostly, the vertical position. 0F is actually ground level. 4F, 8F, and CF can also be used to fine-tune the horizontal positioning a little more. Also, 4x and Cx should be used for Piranha Plants and Bullet Bill cannons so that they appear correctly. Jumping fish start start at 13, 53, 93, or D3, depending on how you want it to be aligned horizontally.\par
+\par
+\par
+3.Byte:\par
+\par
+Bit 7:\par
+\tab 0 = Gegner erscheint immer\par
+\tab 1 = Gegner erscheint nur im hard mode\par
+bit 6 - 0:\par
+\tab Enth\'e4lt einen von 80h = 128d (00 - 7F) m\'f6glichen Gegnern.\par
+\par
+\par
+The third byte is the specific enemy. A list of common enemies is below.\par
+\par
+And below is the location for the enemies, and other non-power-up sprites for each level. Tempting as it is, you are not allowed to use fewer enemies in one level to add more to another. It's really annoying in 3-3, which uses way too few sprites.\par
+\par
+1-1: $A002-$A070\par
+1-2: $A073-$A0FC\par
+1-3: $A0FE-$A18D\par
+2-1: $5179-$5220\par
+2-2: $5222-$5299\par
+2-3: $529B-$530F\par
+3-1: $CE74-$CF1B\par
+3-2: $CF1D-$CFD6\par
+3-3: $CFD8-$D03D\par
+4-1: $5311-$5403\par
+4-2: $5405-$54D3\par
+4-3: $54D5-$55B8\par
+\par
+And the enemy list. Add 8 to the first digit to have an enemy appear in hard mode only. Like 80 would be a Goomba that only appears in hard mode, A4 would be a jumping seahorse that appears only in hard mode, etc. This also applies to the moving platforms, despite that the original game never had hard mode-only moving platforms.\par
+\par
+00: Goomba.\par
+01: Goomba dead.\par
+02: Piranha Plant.\par
+03: Infinite giant boulders.\par
+04: Bomb Koopa.\par
+05: Exploding bomb.\par
+06: Pipe fist.\par
+07: Elevator leicht erh\'f6ht.\par
+08: Sphinx boss.\par
+09: Bubble-spitting flower.\par
+\par
+0A: Vertically moving platform.\par
+0B: Horizontally moving platform.\par
+0C: Stone that falls after a few seconds, used in 1-3.\par
+0D: NICHTS\par
+0E: Fly (world 1) or \tab spider (world 3)--same enemy, different graphics for it.\par
+0F: Fly dead.\par
+10: Jumping skeleton fish.\par
+11:\par
+12:\par
+13: Elevator direkt am boden.\par
+14: Elevatro f\'e4hrt hoch\par
+15: Death sound 01\par
+16: Head-throwing robot.\par
+17: 2 Tiles gegner... beschreibt einen halbkreis und verschwindet.\tab\par
+18: Head throwing Robot.\par
+19: Death sound 02\par
+\par
+1A: Seahorse boss.\par
+1B: Lion Boss Fireball high\par
+1c: Death sound 03.\par
+1D: Swimming seahorse.\par
+1E: Lion Boss Fireball low\par
+1F: Seahorse Fireball high\par
+20: Floating fly\par
+21: Double Seahorse Fireball\par
+22: Seahorse Fireball low\par
+23: Diagonal Fireball up\par
+24: Jumping seahorse.\par
+25: Descending ceiling spider.\par
+26: \par
+27: \par
+28: Mushroom not collectable jumping\par
+29: Mushroom not collectable\par
+2A: Heart not collectable jumping\par
+2B: Heart not collectable\par
+2C: Star not collectable\par
+2D: Flower not collectable high\par
+2E: Flower not collectable low\par
+2F: Triple fish.\par
+30: Single fish\par
+31: Really really fast running stone head.\par
+32: Stone head boss.\par
+33: Boulder\par
+34: Star not collectble to the left\par
+35: Falling stalactite.\par
+36: Platform that falls when stepped on.\par
+37:\par
+38: Diagonally moving platform.\par
+39: Diagonally moving platform. Can't think which was which.\par
+3A: Skinny vertically moving platform.\par
+3B: Skinny horizontally moving platform.\par
+3C: Flying stone head.\par
+3F: Sphinx (world 1) or snake (world 4)--same enemy, different graphics for it.\par
+40: Dying something\par
+41: Death sound 04:\par
+42: Flying arrow-dropping bee.\par
+43: Bee dead.\par
+44: Death sound 05:\par
+45: \par
+46: Explosion\par
+47: Single giant boulder.\par
+48: Seahorse invincible fireball protector.\par
+49: Bullet Bill cannon.\par
+4A: Bullet Bill Bullet high\par
+4B: Bullet Bill Bullet low\par
+4C: Skip Level Platform\par
+4D: Skio Level Platform instantly moving\par
+4E: \par
+4F: Explosion Ball\par
+50: \par
+51: Bubble-Spitting Flower Bubble\par
+52: Airplane gunner.\par
+53: Flying chicken.\par
+54: Roto-Disc.\par
+55: Upside-down Piranha Plant.\par
+56: Jumping zombie ninja.\par
+57: Knocked out zombie ninja.\par
+58: Another Fireball\par
+59: \par
+5A: Bullet Bill Bullet diagonal\par
+5B: Tatanga\par
+5C: Tatanga Tripple Fireball\par
+5D: Up and Left Fireball\par
+5E: Another Fireball\par
+5F: Diagonally left down then left fireball\par
+60: Tatanga instandly Fighting\par
+61: Cloud boss.\par
+62: Cloud boss dead (Tatanga music)\par
+63: \par
+64:\par
+65: Gumba mutating to elevator on touch\par
+66: \par
+67: Irriating movement Goomba, starts Boss music\par
+68: Another Trash Goomba\par
+69: Another Trash Goomba\par
+6A: Another Trash Goomba\par
+6B: Another Trash Goomba\par
+6C: Another Trash Goomba\par
+6D: Boss Music\par
+6E: Another Trash Goomba\par
+6F: Another Trash Goomba\par
+70: Another Trash Goomba\par
+71: Another Trash Goomba\par
+72: Another Trash Goomba\par
+73: Another Trash Goomba\par
+74: Another Trash Goomba\par
+75: Another Trash Goomba\par
+76: Another Trash Goomba\par
+77: Another Trash Goomba\par
+78: Another Trash Goomba\par
+79: Another Trash Goomba, starts Boss music on jump\par
+7A: Another Trash Goomba \par
+7B: Another Trash Goomba\par
+7C: Another Trash Goomba\par
+7D: Another Trash Goomba\par
+7E: Another Trash Goomba\par
+7F: Another Trash Goomba\par
+------------------------------------------------------------------------------------------------------------------\par
+PIPES\par
+\par
+$D0CA starts pipe information. The pipe information has six bytes. Like for the first bonus pipe room in 1-1, the bytes are as follows:\par
+\par
+05 01 01 06 18 88\par
+\par
+The first byte is the screen number where you can enter the pipe. Keep in mind that the first screen of the level if 03, the second screen is 04, the third 05, et cetera.\par
+\par
+The second byte is the horizontal location for the left side of the pipe. There must be a pipe here: if there is no pipe at this location, Mario will not just enter whatever ground is there.\par
+\par
+The third pipe indicates where the pipe will lead. Only 01 or 02 shou2ld be used; these indicate two bonus rooms. If the third byte above were changed to 02, then the first bonus room in level 1-1 would be identical to the second. Values above 02 should not be used: these lead to either single screens of a level that cannot be completed, garbage screens, or other random stuff you don't want.\par
+\par
+The fourth byte indicates the screen you'll wind up at when you exit the bonus room. Notice that this does not have to be the same as the first byte: you can exit on a different screen that you entered from! However, if you exit the bonus room from a part of the level that comes before the bonus room, you will be able to re-enter, unlike when you exit the bonus room from the screen you entered.\par
+\par
+The fifth and sixth bytes are the horizontal and vertical positions that you'll appear on the screen when you exit the bonus room. It seems to go by pixels from the left for the first byte, and pixels from the top for the second byte.\par
+\par
+Pipes cannot be used in 1-2, 2-3, or 4-3: some sort of fancier hacking may be able to get usable bonus rooms for those levels, but those levels are skipped in the data. The other nine levels can have up to two bonus rooms each.\par
+------------------------------------------------------------------------------------------------------------------\par
+ITEMS\par
+\par
+$D13F starts the information for items! Each item has three bytes. The first mushroom in 1-1 has this:\par
+\par
+04 02 28\par
+\par
+The first byte indicates the screen number that the item is in. There can be more than one item on the same screen. Keep in mind that the screens, again, start with 03 at the very start of the level.\par
+\par
+The second byte indicates the horizontal position of the item on the screen. No vertical assignment necessary: the item will automatically put itself in the brick, ?-block, or invisible block object (?) on that vertical line. If there is more than one such block on the same vertical line, the item will always be in the top-most block. You cannot have two items on the same vertical line, even if there are two blocks on the vertical line.\par
+\par
+The third byte indicates the item inside the box. 28 is for a mushroom, 2A for a 1-up heart, 2C for a star, C0 for a multiple coin box, 07 for a rising platform, and F0 for a "blank" box: this is usually used to make invisible blocks appear, but it can be used for normal bricks and ?-blocks as well. There is probably a special invisible block object that must be used in the main layout of the screen itself for F0 to be used as a normal invisible block, though.\par
+\par
+Enemies can be placed inside bricks and ?-blocks, but they do not seem to harm Mario, and Mario cannot kill them, either.\par
+\par
+Any ?-block not assigned to an item will always have 1 coin. Any brick without an item assigned will always be a regular brick.\par
+}
+ 

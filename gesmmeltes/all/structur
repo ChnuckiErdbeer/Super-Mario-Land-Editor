@@ -1,0 +1,101 @@
+<= 27 Level
+
+	<= 32  Checkpoints
+	<= 32  Bonuspipes
+	<= 575 Enemies
+	<= 255 Items
+	== 1   Tilepalette
+	<= 32  Screens (+ 32 Bonusscreens)
+
+		== 16 * 20 Tiles
+
+
+God
+
+	Level
+	Tilepalette
+
+
+
+
+Tiles:
+
+Gruppen:
+
+Background 		00 - 5E
+	
+Solid 			60 - 67, 6B - 6F, 72 -7B, 7D - 7F, 83 - E0, E2 - EC, EF - F3, F5 - FC, FE - FF 		
+
+Downward Solid 	68 - 6A, 7C
+
+Special Tiles:
+				5F invisible block
+				(70 Pipe entry)
+				80 item block
+				81 ? block
+				82 destroiable block
+				
+				E1 level endswitch
+				ED Spike
+				F4 Coin
+
+
+
+Nur von oben solide
+
+Interaktiv:
+	
+	Röhreneingang
+	? block
+	zerstörbarer block
+	zerstörbarer block + item
+	invisible block + item
+	levelende switch
+	stachel
+	münze
+
+	FD DARF NICHT VERWENDET WERDEN!!!
+
+
+
+UI Blocktypen:
+
+Standard block
+Label (8 blocks)
+nach links
+nach rechts
+hintergrund
+
+
+IMPORTANCE LEVELS:
+
+0: Undoable
+1: Major subfunction
+2: Majos subfunction substep
+3: Minor subfunction
+4: All
+
+
+
+Entwurf:
+
+Level Switcher
+
+Palette window
+
+Level Window
+
+Level Minimap
+
+Console
+
+palette editor
+
+item palette
+
+enemy palette
+
+sml options
+
+level options
+

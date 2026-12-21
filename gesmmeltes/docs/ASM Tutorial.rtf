@@ -1,0 +1,3353 @@
+{\rtf1\ansi\ansicpg1252\deff0\deflang1031{\fonttbl{\f0\froman\fcharset0 Times New Roman;}{\f1\fswiss\fcharset0 Courier New;}{\f2\fswiss\fcharset0 Arial;}}
+{\*\generator Msftedit 5.41.21.2508;}\viewkind4\uc1\pard\keepn\sb100\sa100\kerning36\b\f0\fs48 Assembler Tutorial\par
+\pard\kerning0\b0\fs24 Assembler Howto von Ralph\par
+\pard\tx0\tx959\tx1918\tx2877\tx3836\tx4795\tx5754\tx6713\tx7672\tx8631\f1\fs20                          :::::::::   ::::::::  :::::::::  ::::::::::\par
+                         :+:    :+: :+:    :+: :+:    :+: :+:\par
+                         +:+    +:+ +:+        +:+    +:+ +:+\par
+                         +#++:++#+  +#++:++#++ +#++:++#:  :#::+::#\par
+                         +#+    +#+        +#+ +#+    +#+ +#+\par
+                         #+#    #+# #+#    #+# #+#    #+# #+#\par
+                         #########   ########  ###    ### ###\par
+\par
+                    \tab              http://blacksun.box.sk\par
+                                   ____________________\par
+           _______________________I      Topic:        I_____________________\par
+                                 I   Sk00l m3 ASM!!   I                    /\par
+                E-mail:          I                    I   Written by:     /\par
+            >                     I                    I                  <\par
+           /    fu@ckz.org        I____________________I      Ralph        \par
+          /___________________________>           <_________________________\par
+\par
+\par
+\par
+Sk00l m3 ASM!!#@$!@#\par
+\par
+by Ralph (fu@ckz.org)\par
+    -AWC (http://awc.rejects.net)\par
+Version: 0.841\par
+Date: 7/23/00\par
+\par
+NOTE:  This thing is almost done, just gotta finish of the Win32 section, however I\par
+       started working on other shit so finishing this is kinda 10th on my priority\par
+       list.  If you think you can convince me to finish it sooner, feel free to\par
+       contact me.\par
+\par
+\par
+TOC\par
+\par
+1.  Introduction\par
+    -What is it?\par
+    -Why learn it?\par
+    -What will this tutorial teach you?\par
+\par
+2.  Memory\par
+    -Number Systems\par
+      -Decimal\par
+      -Binary\par
+      -Hexadecimal\par
+    -Bits, Nybbles, Bytes, Words, Double Words\par
+    -The Stack\par
+    -Segment:Offset\par
+    -Registers\par
+\par
+3.  Getting started\par
+    -Getting an assembler\par
+    -Program layout\par
+     -.COM\par
+     -.EXE\par
+\par
+4.  Basic ASM\par
+    -Basic Register operations\par
+    -Stack operations\par
+    -Arithmetic operations\par
+    -Bit wise operation\par
+    -Interrupts\par
+\par
+5.  Tools\par
+    -Debug\par
+    -CodeView\par
+\par
+6.  More basics\par
+    -.COM file format\par
+    -Flow control operations\par
+    -Loops\par
+    -Variables\par
+    -Arrays\par
+    -String Operations\par
+    -Sub-Procedures\par
+    -User Input\par
+\par
+7.  Basics of Graphics\par
+    -Using interrupts\par
+    -Writing directly to the VRAM\par
+    -A line drawing program\par
+\par
+8.  Basics of File Operations\par
+    -File Handles\par
+    -Reading files\par
+    -Creating files\par
+    -Search operations\par
+\par
+9.  Basics of Win32\par
+    -Introduction\par
+    -Tools\par
+    -A Message Box\par
+    -A Window\par
+\par
+\par
+Appendix A\par
+    -Resources\par
+\par
+Appendix B\par
+    -Credits, Contact information, Other shit\par
+\par
+\par
+\par
+\par
+\par
+1.  Introduction\par
+================\par
+\par
+\par
+What is it?\par
+-----------\par
+Assembly language is a low-level programming language.  The syntax is nothing like\par
+C/C++, Pascal, Basic, or anything else you might be used to.\par
+\par
+\par
+Why learn it?\par
+-------------\par
+If you ask someone these days what the advantage of assembly is, they will tell you it's\par
+speed.  That might have been true in the days of BASIC or Pascal, but today a C/C++\par
+program compiled with an optimized compiler is as fast, or even faster than the same\par
+algorithm in assembly.  According to many people assembly is dead.  So why bother\par
+learning it?\par
+1.  Learning assembly will help you better understand just how a computer works.\par
+2.  If windows crashes, it usually returns the location/action that caused the error.\par
+    However, it doesn't return it in C/C++.  Knowing assembly is the only way to track\par
+    down bugs/exploits and fix them.\par
+3.  How often do you whish you could just get rid of that stupid nag screen in that\par
+    shareware app you use?  Knowing a high-level language wont get you very far when you\par
+    open the shit up in your decompiler and see something like CMP EAX, 7C0A\par
+4.  Certain low level and hardware situations still require assembly\par
+5.  If you need precise control over what your program is doing, a high level language\par
+    is seldom powerful enough.\par
+6.  Anyway you put it, even the most optimized high level language compiler is still\par
+    just a general compiler, thus the code it produces is also general/slow code.  If\par
+    you have a specific task, it will run faster in optimized assembly than in any other\par
+    language.\par
+7.  "Professional Assembly Programmer"  looks damn good on a resume.\par
+My personal reason why I think assembly is the best language is the fact that you're\par
+in control.  Yes all you C/C++/Pascal/Perl/etc coders out there, in all your fancy\par
+high level languages you're still the passenger.  The compiler and the language itself\par
+limit you.  In assembly you're only limited by the hardware you own.  You control the\par
+CPU and memory, not the otherway around.\par
+\par
+\par
+What will this tutorial teach you?\par
+----------------------------------\par
+I tryed to make this an introduction to assembly, so I'm starting from the beginning.\par
+After you've read this you should know enough about assembly to develop graphics\par
+routines, make something like a simple database application, accept user input,\par
+make Win32 GUIs, use organized and reuseable code, know about different data types\par
+and how to use them, some basic I/O shit, etc.\par
+\par
+\par
+2.  Memory\par
+==========\par
+In this chapter I will ask you to take a whole new look at computers.  To many they\par
+are just boxes that allow you to get on the net, play games, etc.  Forget all that\par
+today and think of them as what they really are, Big Calculators.  All a computer does\par
+is Bit Manipulation.  That is, it can turn certain bits on and off.  A computer can't\par
+even do all arithmetic operations.  All it can do is add.  Subtraction is achieved\par
+by adding negative numbers, multiplication is repeaded adding, and dividing is\par
+repeaded adding of negative numbers.\par
+\par
+\par
+Number systems\par
+--------------\par
+All of you are familiar with at least one number system, Decimal.  In this chapter I\par
+will introduce you to 2 more, Binary and Hexadecimal.\par
+\par
+\par
+Decimal\par
+Before we get into the other 2 systems, lets review the decimal system.  The decimal\par
+system is a base 10 system, meaning that it consists of 10 numbers that are used to make\par
+up all other number.  These 10 numbers are 0-9.  Lets use the number 125 as an example:\par
+               Hundreds     Tens     Units\par
+Digit             1          2         5\par
+Meaning         1x10^2     2x10^1    5x10^0\par
+Value            100         20        5\par
+NOTE: x^y means x to the power of y.  ex. 13^3  means 13 to the power of 3 (2197)\par
+Add the values up and you get 125.\par
+\par
+Make sure you understand all this before going on to the binary system!\par
+\par
+\par
+Binary\par
+The binary systems looks harder than decimal at first, but is infact quite a bit easier\par
+since it's only base 2 (0-1).  Remember that in decimal you go "value x 10^position" to\par
+get the real number, well in binary you go "value x 2^position" to get the answer.\par
+Sounds more complicated than it is.  To better understand this, lets to some converting.\par
+Take the binary number 10110:\par
+1 x 2^4 = 16\par
+0 x 2^3 = 0\par
+1 x 2^2 = 4\par
+1 x 2^1 = 2\par
+0 x 2^0 = 0\par
+Answer:  22\par
+\par
+\par
+NOTE: for the next example I already converted the Ax2^B stuff to the real value:\par
+      2^0 = 1\par
+      2^1 = 2\par
+      2^2 = 4\par
+      2^3 = 8\par
+      2^4 = 16\par
+      2^5 = 32\par
+      etc....\par
+\par
+Lets use 111101:\par
+1 x 32 = 32\par
+1 x 16 = 16\par
+1 x  8 =  8\par
+1 x  4 =  4\par
+0 x  2 =  0\par
+1 x  1 =  1\par
+Answer:  61\par
+\par
+Make up some binary numbers and convert them to decimal to practise this.  It is very\par
+important that you completely understand this concept.  If you don't, check Appendix B\par
+for links and read up on this topic BEFORE going on!\par
+\par
+Now lets convert decimal to binary, take a look at the example below:\par
+238 / 2  remainder: 0\par
+119 / 2  remainder: 1\par
+59  / 2  remainder: 1\par
+29  / 2  remainder: 1\par
+14  / 2  remainder: 0\par
+7   / 2  remainder: 1\par
+3   / 2  remainder: 1\par
+1   / 2  remainder: 1\par
+0   / 2  remainder: 0\par
+Answer: 11101110\par
+\par
+Lets go through this:\par
+1.  Divide the original number by 2, if it divides evenly the remainder is 0\par
+2.  Divide the answer from the previous calculation (119) by 2.  If it wont\par
+    divide evenly the remainder is 1.\par
+3.  Round the number from the previous calculation DOWN (59), and divide it by 2.\par
+    Answer: 29, remainder: 1\par
+4.  Repeat until you get to 0....\par
+The final answer should be 011101110, notice how the answer given is missing the 1st 0?\par
+That's because just like in decimal, they have no value and can be omitted (023 = 23).\par
+\par
+Practise this with some other decimal numbers, and check it by converting your answer\par
+back to binary.  Again make sure you get this before going on!\par
+\par
+A few additional things about binary:\par
+* Usually 1 represents TRUE, and 0 FALSE\par
+* When writing binary, keep the number in multiples of 4\par
+  ex.  DON'T write 11001, change it to 00011001, remember that the 0 in front\par
+  are not worth anything\par
+* Usually you add a b after the number to signal the fact that it is a binary number\par
+  ex. 00011001 = 00011001b\par
+\par
+\par
+Hexadecimal\par
+Some of you may have notice some consistency in things like RAM for example.  They seem\par
+to always be a multiple of 4.  For example, it is common to have 128 megs of RAM, but\par
+you wont find 127 anywhere.  That's because computer like to use multiples of 2, 4, 8,\par
+16, 32, 64 etc.  That's where hexadecimal comes in.  Since hexadecimal is base 16, it is\par
+perfect for computers.  If you understood the binary section earlier, you should have\par
+no problems with this one.  Look at the table below, and try to memorize it.  It's not\par
+as hard as it looks.\par
+Hexadecimal        Decimal        Binary\par
+0h                  0             0000b\par
+1h                  1             0001b\par
+2h                  2             0010b\par
+3h                  3             0011b\par
+4h                  4             0100b\par
+5h                  5             0101b\par
+6h                  6             0110b\par
+7h                  7             0111b\par
+8h                  8             1000b\par
+9h                  9             1001b\par
+Ah                 10             1010b\par
+Bh                 11             1011b\par
+Ch                 12             1100b\par
+Dh                 13             1101b\par
+Eh                 14             1110b\par
+Fh                 15             1111b\par
+\par
+NOTE:  the h after each hexadecimal number stands for \par
+\par
+Now lets do some converting:\par
+Hexadecimal to Decimal\par
+2A4F\par
+\par
+F x 16^0 = 15 x 1    = 15\par
+4 x 16^1 =  4 x 16   = 64\par
+A x 16^2 = 10 x 256  = 2560\par
+2 x 16^3 =  2 x 4096 = 8192\par
+Answer: 10831\par
+\par
+1.  Write down the hexadecimal number starting from the last digit\par
+2.  Change each hexadecimal number to decimal and times them by 16^postion\par
+3.  Add all final numbers up\par
+\par
+Confused?  Lets do another example: DEAD\par
+D x 1    = 13 x 1    = 13\par
+A x 16   = 10 x 16   = 160\par
+E x 256  = 14 x 256  = 3584\par
+D x 4096 = 13 x 4096 = 53248\par
+Answer: 57005\par
+\par
+Practise this method until you get it, then move on.\par
+\par
+Decimal to Hexadecimal\par
+Study the following example:\par
+1324\par
+\par
+1324 /   16 = 82.75\par
+  82 x   16 = 1312\par
+1324 - 1312 = 12, converted to Hexadecimal: C\par
+\par
+82 / 16 =  5.125\par
+ 5 x 16 = 80\par
+82 - 80 =  2, converted to Hexadecimal: 2\par
+\par
+5 / 16 = 0.3125\par
+0 x 16 = 0\par
+5 -  0 = 5, converted to Hexadecimal: 5\par
+\par
+Answer: 52C\par
+\par
+I'd do another example, but it's too much of a pain in the ass, maybe some other time.\par
+\par
+Learn this section you WILL need it!\par
+This was already one of the hardest parts, the next sections should be a bit easier\par
+\par
+Some additional things abot hexidecimal\par
+1.  It's not uncommon to say "hex" instead of "hexidecimal" even thechnicaly speaking\par
+    "hex" means 6, not 16.\par
+2.  Keep hexidecimal numbers in multiples of 4, adding zeros as necessary\par
+3.  Most assemblers can't handle numbers that start with a "letter" because they don't\par
+    know if you mean a label, instruction, etc.  In that case there are a number of\par
+    other ways you can express the number.  The most common are:\par
+    DEAD = 0DEADh  (Usually used for DOS/Win)\par
+    and\par
+    DEAD = 0xDEAD  (Usually used for *Nix based systems)\par
+    Consult your assembler's manual to see what it uses.\par
+\par
+\par
+By the way, does anyone think I should add Octal to this...?\par
+\par
+\par
+Bits, Nibbles, Bytes, Words, Double Words\par
+-----------------------------------------\par
+Bits are the smallest unit of data on a computer.  Each bit can only represent 2 numbers,\par
+1 and 0.  Bits are fairly useless because they're so damn small so we got the nibble.\par
+A nibble is a collection of 4 bits.  That might not seem very interesting, but remember\par
+how all 16 hexadecimal numbers can be represented with a set of 4 binary numbers?\par
+That's pretty much all a nibble is good for.\par
+\par
+The most important data structure used by your computer is a Byte.  A byte is the\par
+smallest unit that can be accessed by your processor.  It is made up of 8 bits, or\par
+2 nibbles.  Everything you store on your hard drive, send with your modem, etc is in\par
+bytes.  For example, lets say you store the number 170 on your hard drive, it would look\par
+like this:\par
+\par
++---+---+---+---+---+---+---+---+\par
+| 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 |\par
++---+---+---+---+---+---+---+---+\par
+  7   6   5   4   3   2   1   0\par
+  H.O Nibble    |   L.O Nibble\par
+\par
+10101010 is 170 in binary.  Since we can fit 2 nibbles in a byte, we can also refer\par
+to bits 0-3 as the Low Order Nibble, and 4-7 as the High Order Nibble\par
+Next we got Words.  A word is simply 2 bytes, or 16 bits.  Say you store 43690, it would\par
+look like this:\par
+\par
++---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+\par
+| 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 |\par
++---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+\par
+ 15  14  13  12  11  10   9   8   7   6   5   4   3   2   1   0\par
+       High Order Byte          |         Low Order Byte\par
+\par
+Again, we can refer to bits 0-7 as Low Order Byte, and 7-15 as High Order Byte.\par
+Lastly we have a Double Word, which is exactly what it says, 2 word, 4 bytes, 8 nibbles\par
+or 32 bits.\par
+\par
+NOTE:  Originally a Word was the size of the BUS from the CPU to the RAM.  Today most\par
+       computers have at least a 32bit bus, but most people were used to\par
+       1 word = 16 bits so they decided to keep it that way.\par
+\par
+\par
+\par
+The Stack\par
+---------\par
+You have probably heard about the stack very often.  If you still don't know what it\par
+means, read on.  The stack is a very useful Data Structure (anything that holds data).\par
+Think of it as a stack of books.  You put one on top of it, and that one will be the\par
+first one to come of next.  Putting stuff on the stack is called Pushing, getting stuff\par
+from the stack is called Poping.  For example, say you have 5 books called A, B, C, D,\par
+and E stack on top of each other like this:\par
+A\par
+B\par
+C\par
+D\par
+E\par
+Now you add (push) book F to the stack:\par
+F\par
+A\par
+B\par
+C\par
+D\par
+E\par
+If you pop the stack, you get book F back and the stack looks like this again:\par
+A\par
+B\par
+C\par
+D\par
+E\par
+This called LIFO, Last In, First Out.\par
+So what good is all this?  The stack is extremely useful as a "scratchpad" to\par
+temporarily hold data.\par
+\par
+\par
+Segment:Offset\par
+--------------\par
+Everything on your computer is connected through a series of wires called the BUS.  The\par
+BUS to the RAM is 16 bits.  So when the processor needs to write to the RAM, it does\par
+so by sending the 16 bit location through the bus.  In the old days this meant that\par
+computers could only have 65535 bytes of memory  (16 bits = 1111111111111111 = 65535).\par
+That was plenty back than, but today that's not quite enough.  So designers came up\par
+with a way to send 20 bits over the bus, thus allowing for a total of 1 MB of memory\par
+In this new design, memory is segmented into a collection of bytes called Segments,\par
+and can be access by specifying the Offset number within those segments.  So if the\par
+processor wants to access data it first sends the Segment number, followed by the\par
+Offset number.  For example, the processor sends a request of 1234:4321, the RAM would\par
+send back the 4321st byte in segment number 1234.\par
+This all might sound a bit complicated, but study it carefully and you should be able\par
+to master segment:offset.\par
+The best way to picture seg:off is with a 2 dimensional array.  Remember that X,Y shit\par
+you had to learn in grade 9 math?\par
+Look at the diagram below, the * is located at 4:3.  The Y-axis is equal to the segment,\par
+and the X-axis is the offset.\par
+\par
+\par
+         +--+--+--+--+--+\par
+       5 |  |  |  |  |  |\par
+         +--+--+--+--+--+\par
+       4 |  |  |* |  |  |\par
+Y axis   +--+--+--+--+--+\par
+       3 |  |  |  |  |  |\par
+         +--+--+--+--+--+\par
+       2 |  |  |  |  |  |\par
+         +--+--+--+--+--+\par
+       1 |  |  |  |  |  |\par
+         +--+--+--+--+--+\par
+          1  2  3  4  5\par
+              X axis\par
+\par
+To get the physical address do this calculation:\par
+Segment x 10h + Offset = physical address\par
+For example, say you have 1000:1234 to get the physical address you do:\par
+1000 X 10h = 10000\par
+\par
+ 10000\par
++ 1234\par
+------\par
+ 11234\par
+\par
+This method is fairly easy, but also fairly obsolete.  Starting from the 286 you can\par
+work in Protected Mode.  In this mode the CPU uses a Look Up Table to compute the\par
+seg:off location.  That doesn't mean that you cannot use seg x 10h + off though, you\par
+will only be limited to working in Real Mode and your programs can't access more than\par
+1 MB.  However by the time you know enough to write a program even close to this limit,\par
+you already know how to use other methods (for those comming from a 50 gig hard drive\par
+world, a program that's 1 MB is about 15x bigger than this text file is).\par
+\par
+Registers\par
+---------\par
+A processor contains small areas that can store data.  They are too small to store\par
+files, instead they are used to store information while the program is running.\par
+The most common ones are listed below:\par
+\par
+General Purpose:\par
+NOTE:  All general purpose registers are 16 bit and can be broken up into two 8 bit\par
+       registers.  For example, AX can be broken up into AL and AH.  L stands for Low\par
+       and H for High.  If you assign a value to AX, AH will contain the first part of\par
+       that value, and AL the last.  For example, if you assign the value DEAD to AX,\par
+       AH will contain DE and AL contains AD.  Likewise the other way around, if you\par
+       assign DE to AH and AD to AL, AX will contain DEAD\par
+AX - Accumulator.\par
+     Made up of: AH, AL\par
+     Common uses: Math operations, I/O operations, INT 21\par
+BX - Base\par
+     Made up of: BH, BL\par
+     Common uses: Base or Pointer\par
+CX - Counter\par
+     Made up of: CH, CL\par
+     Common uses: Loops and Repeats\par
+DX - Displacement\par
+     Made up of: DH, DL\par
+     Common uses: Various data, character output\par
+When the 386 came out it added 4 new registers to that category: EAX, EBX, ECX, and EDX.\par
+The E stands for Extended, and that's just what they are, 32bit extensions to the\par
+originals.  Take a look at this diagram to better understand how this works:\par
+\par
+|        EAX        |\par
+\par
++----+----+----+----+\par
+|    |    | AH | AL |\par
++----+----+----+----+\par
+\par
+          |   AX    |\par
+\par
+Each box represents 8 bits\par
+NOTE:  There is no EAH or EAL\par
+\par
+\par
+Segment Registers:\par
+NOTE:  It is dangerous to play around with these!\par
+CS - Code Segment.  The memory block that stores code\par
+DS - Data Segment.  The memory block that stores data\par
+ES - Extra Segment.  Commonly used for video stuff\par
+SS - Stack Segment.  Register used by the processor to store return addresses from\par
+     routines\par
+\par
+Index Registers:\par
+SI - Source Index.  Used to specify the source of a string/array\par
+DI - Destination Index.  Used to specify the destination of a string/array\par
+IP - Instruction Pointer.  Can't be changed directly as it stores the address of the\par
+     next instruction.\par
+\par
+Stack Registers:\par
+BP - Base pointer.  Used in conjunction with SP for stack operations\par
+SP - Stack Pointer.\par
+\par
+Special Purpose Registers:\par
+IP - Instruction Pointer.  Holds the offset of the instruction being executed\par
+Flags - These are a bit different from all other registers.  A flag register is only 1\par
+bit in size.  It's either 1 (true), or 0 (false).  There are a number of flag registers\par
+including the Carry flag, Overflow flag, Parity flag, Direction flag, and more.  You\par
+don't assign numbers to these manually.  The value automatically set depending on the\par
+previous instruction.  One common use for them is for branching.  For example, say you\par
+compare the value in BX with the value in CX, if it's the same the flag would be set to\par
+1 (true) and you could use that information to branch of into another area of your\par
+program.\par
+\par
+There are a few more registers, but you will most likely never use them anyway.\par
+\par
+\par
+Exercises:\par
+1.  Write down all general purpose registers and memorize them\par
+2.  Make up random numbers and manually convert them into Binary and hexadecimal\par
+3.  Make a 2D graph of the memory located at 0106:0100\par
+4.  Get the physical address of 107A:0100\par
+\par
+\par
+\par
+3.  Getting Started\par
+===================\par
+Now finally on to real assembler!  Believe me, I'm getting sick of all this background\par
+shit :)\par
+\par
+\par
+Getting an Assembler\par
+--------------------\par
+There are quite a few available these days.  All code in this tutorial has been tested\par
+with TASM, so you should have no problems if you have it.  A86 should also work with\par
+thise code, but I can't guarentee that.\par
+A86 - Available from: http://eji.com/a86/index.htm\par
+      License: Shareware\par
+      Price: A86 only - US$50+Tax/SH\par
+             A86 + Manual + D86 + 32bit version of each - US$80+Tax/SH\par
+             Manual - US$10+Tax/SH\par
+TASM - Available from: http://www.borland.com/borlandcpp/cppcomp/tasmfact.html\par
+       License: Gotta buy it\par
+       Price: US$129.95+Tax/SH\par
+There are tons more out there, check www.tucows.com, I know they have a few.  However as\par
+said before, all programs in this tutorial have only been tested with TASM.  If\par
+you are low on cash, just get A86 and evaluate for longer than you're supposed to.\par
+\par
+\par
+Program Layout\par
+--------------\par
+It is good programming practise to develop some sort of standard by which you write your\par
+programs.  In this chapter you will learn about a layout of .COM and .EXE files that is\par
+excepted by both, TASM and A86.\par
+\par
+\par
+.COM\par
+Lets look at the source code to a very simple program:\par
+\par
+MAIN  SEGMENT\par
+      ASSUME CS:MAIN,DS:MAIN,ES:MAIN,SS:MAIN\par
+\par
+      ORG 100h\par
+\par
+START:\par
+  INT 20\par
+MAIN ENDS\par
+END START\par
+\par
+This program does absolutely nothing, but it does it well and fast.  Lots of code for\par
+something that doesn't do shit.  Lets examine that more closely:\par
+\par
+MAIN SEGMENT - Declares a segment called MAIN.  A .COM file must fit into 1 segment of\par
+               memory (aka. 65535 bytes - stack - PSP)\par
+\par
+ASSUME CS:MAIN,DS:MAIN,ES:MAIN,SS:MAIN - This tells the assembler the initial values of\par
+                                         the CS,DS,ES, and SS register.  Since a .COM\par
+                                         must fit into one segment they all point to the\par
+                                         segment defined in the line above.\par
+ORG 100h - Since all .COM files start at XXXX:0100 you declare the entry point to be\par
+           100h.  More on this later.\par
+\par
+START: - A label\par
+\par
+INT 20 - Returns to DOS\par
+\par
+MAIN ENDS - Ends the MAIN segment\par
+\par
+END START - Ends the START label\par
+\par
+NOTE:  This is the kind of layout we will use most of the time.  Maybe later (Chapter 9+)\par
+       We get into the next one...\par
+\par
+Now how do you make this shit into an actual program?  First, type this program out in\par
+your favourite editor (notepad, dos edit, etc).  If you have A86, just get into DOS,\par
+than into the directory A86 is in and type "a86 filename.asm".  If you have TASM,\par
+get into DOS and into the tasm directory and type "tasm filename.asm", then type\par
+"tlink /t filename.obj".  In both cases you will get a file called Filename.com.  More\par
+on what .com is and does later.\par
+\par
+\par
+\par
+.EXE\par
+Take a look at the following code:\par
+\par
+    DOSSEG\par
+    .MODEL SMALL\par
+    .STACK 200h\par
+    .DATA\par
+    .CODE\par
+\par
+START:\par
+    INT 20\par
+END START\par
+\par
+Again, his program does absolutely nothing.  Lets examine each line in detail:\par
+\par
+DOSSEG - sorts the segments in the order:\par
+         Code\par
+         Data\par
+         Stack\par
+This is not required, but recommended while you're still learning\par
+\par
+.MODEL SMALL - selects the SMALL memory model, available models are:\par
+TINY:    All code and data combined into one single group called DGROUP.  Used for .COM\par
+         files.\par
+SMALL:   Code is in a single segment.  All data is combined in DGROUP.  Code and data\par
+         are both smaller than 64k.  This is the standard for standalone assembly\par
+         programs.\par
+MEDIUM:  Code uses multiple segments, one per module.  All data is combined in DGROUP\par
+         Code can be larger than 64k, but data has to be smaller than 64k\par
+COMPACT: Code is in a single segment.  All near data is in DGROUP.  Data can be more\par
+         than 64k, but code can't.\par
+LARGE:   Code uses multiple segments.  All near data is in DGROUP.  Data and code can be\par
+         more than 64k, but arrays can't.\par
+HUGE:    Code uses multiple segments.  All near data is in DGROUP.  Data, code and arrays\par
+         can be more than 64k\par
+Most of the time you want to use SMALL to keep the code efficient.\par
+\par
+.STACK 200h - sets up the stack size.  In this case 200h bytes\par
+\par
+.DATA - The data segment.  This is where all your data goes (variables for example).\par
+\par
+.CODE - The code segment.  This is where your actually program goes.\par
+\par
+START: - Just a label, more on that later\par
+\par
+INT 20 - exits the program, more on that later\par
+\par
+END START - Take a wild guess on what this does!  Not required for all assemblers, I\par
+            know TASM needs it, and A86 doesn't.\par
+\par
+NOTE:  For .EXE files, DON'T use the /t switch when linking!\par
+\par
+\par
+Exercises:\par
+1.  Make a program that uses the LARGE memory model, sets up a 100h long stack, and exits\par
+    to DOS.\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+4.  Basic ASM\par
+=============\par
+In this chapter we actually start making some working code\par
+\par
+\par
+Basic Register operations\par
+-------------------------\par
+You already know what registers are, but you have yet to learn how to modify them.\par
+To assign a value to a register:\par
+\par
+MOV DESTINATION, VALUE\par
+\par
+For example, say you want AX to equal 56h:\par
+MOV AX,56h\par
+You can also use another register as the value:\par
+MOV AX,BX\par
+Remember how all general purpose registers are made up of a H and a L register?  Now you\par
+can actually use that info:\par
+MOV AL,09\par
+Now AL equals 09 and AX equals 0009\par
+\par
+The next register operator is XCHG, which simply swaps 2 registers.  The syntax is:\par
+\par
+XCHG REGISTER1, REGISTER2\par
+\par
+For example, consider the following code:\par
+\par
+MOV  DX,56h\par
+MOV  AX,3Fh\par
+XCHG DX,AX\par
+\par
+1.  DX is equal to 3Fh\par
+2.  AX is equal to 56h\par
+3.  DX and AX get swapped and AX now equals 56h, and DX equals 3Fh\par
+\par
+NOTE:  NEVER try to exchange a 8 bit (h/l) register with a 16 bit (X)!!\par
+       The following code is invalid:\par
+       XCHG AH,BX\par
+\par
+Next we got 2 simple operations, INC and DEC.\par
+INC increment a register's value and DEC decrements it.\par
+\par
+Example:\par
+\par
+MOV DX,50h\par
+INC DX\par
+\par
+DX is now equal to 51h (50h + 1h = 51h).\par
+\par
+Example:\par
+\par
+MOV DX,50h\par
+DEC DX\par
+\par
+DX is now equal to 4F (50h - 1h = 4Fh).\par
+\par
+\par
+\par
+Stack operations\par
+----------------\par
+Now it's time to put that stack shit to some actual use.  And it's very easy to.  There\par
+are 6 stack operators, 2 of which you will use most of the time.  The syntax is:\par
+POP  REGISTER\par
+PUSH REGISTER\par
+Lets say you want to temporarily store the value in AX on the stack for later use,\par
+simply do:\par
+PUSH AX\par
+Now you played around with AX and want to restore the original value:\par
+POP  AX\par
+\par
+NOTE: The stack will only accept 16 bit registers!  That shouldn't be a problem though\par
+      since the 16 bit registers include the value of the 8 bit.\par
+\par
+This next bit of code does some poping and pushing, take a guess on what BX and AX are\par
+equal to at the end.\par
+\par
+MOV  AX,51h\par
+MOV  BX,4Fh\par
+\par
+XCHG AX,BX\par
+\par
+PUSH AX\par
+MOV  AX,34h\par
+\par
+POP  BX\par
+\par
+PUSH BX\par
+\par
+POP  AX\par
+\par
+First AX is equal to 51h and BX to 4Fh, than the 2 get exchanged.  Now we got\par
+AX = 4Fh and BX = 51h.  AX gets pushed on the stack, then set to 34h:\par
+AX = 34h and BX = 51h.  BX gets poped, than pushed:\par
+AX = 34h and BX = 4Fh.  Finally AX gets poped.  So the final result is:\par
+AX = 4Fh and BX = 4Fh.\par
+\par
+Next we got the two variations of the stacks registers, POPF and PUSHF.  These two\par
+place the flag register on the stack.  Sounds more complicated than POP and PUSH, but\par
+it's actually easier.  The syntax is:\par
+POPF\par
+PUSHF\par
+No operand is required.  For example, say you want AX to hold the current flag register\par
+value:\par
+\par
+PUSHF\par
+POP AX\par
+\par
+PUSHF puts it on the stack, POP AX places it into AX.\par
+\par
+The last two stack operators are PUSHA and POPA.\par
+PUSHA puts all general purpose registers on the stack\par
+POPA retrieves all general purpose registers from the stack\par
+NOTE:  These 2 are 32bit instructions, so they only work on a 386+ and will not\par
+       work with .COM files.\par
+\par
+Example:\par
+MOV AX,1h\par
+MOV BX,2h\par
+MOV CX,3h\par
+MOV DX,4h\par
+\par
+PUSHA\par
+\par
+MOV AX,5h\par
+MOV BX,6h\par
+MOV CX,7h\par
+MOV DX,8h\par
+\par
+POPA\par
+\par
+At the end of this program, all registers are restored to their initial value\par
+\par
+Practise some of these instructions!  If you make a program containing everything\par
+you've learned so far it won't do anything, but if it doesn't crash it most likely\par
+worked.  So code some simple programs and play around with the values and registers.\par
+\par
+\par
+\par
+\par
+Arithmetic operations\par
+---------------------\par
+Everyone loves arithmetic.  Especially if you do it in hex or binary.  For those who\par
+don't know what arithmetic is, it's just adding and subtracting.  Multiplying and\par
+dividing are really just repeated additions and subtractions.  So in short, it's a\par
+fancy name for grade 3 math.  In this chapter I will introduce you to the 4 basic\par
+arithmetic operators, ADD, SUB, MUL, DIV .  There are a few more that I will cover\par
+later.\par
+Lets start with ADD.  The syntax is:\par
+ADD REGISTER1, REGISTER2\par
+ADD REGISTER, VALUE\par
+\par
+Example 1:\par
+MOV AX,5h\par
+MOV BX,4Fh\par
+\par
+ADD AX,BX\par
+\par
+This adds AX and BX and stores the resulting value in AX.  So after running this\par
+program AX = 9h\par
+\par
+Example 2:\par
+MOV AX,5h\par
+\par
+ADD AX,4Fh\par
+\par
+The result is the same as in example 1.  AX is set to 5h, and 4Fh is added to it.\par
+\par
+Now lets go on to SUB.  The syntax is:\par
+SUB REGISTER1, REGISTER2\par
+SUB REGISTER, VALUE\par
+\par
+Example 1:\par
+z\par
+\par
+This will subtract the value of BX from the value of AX.  In this case the result would\par
+be 4A.\par
+\par
+NOTE:  If you still don't completely get hexadecimal, you can easily check this by\par
+       converting 5, 4F, and 4A to decimal.\par
+       4F = 79\par
+       4A = 74\par
+        5 =  5\par
+\par
+As with ADD you can also use a value:\par
+MOV BX,4Fh\par
+\par
+SUB BX,5h\par
+\par
+Which leaves you with BX = 4A\par
+\par
+Next in line is the MUL operator.  Syntax:\par
+MUL REGISTER\par
+\par
+Notice that only one operant is required.  That's because the processor assumes that you\par
+want to multiply the give register with AX or AH.\par
+\par
+Example:\par
+MOV AX,5h\par
+MOV BX,4Fh\par
+\par
+MUL BX\par
+\par
+This leaves AX equal to 18B (4Fh x 5h = 18B).  Notice that the result is stored in AX,\par
+or AH, depending on what was used for the operation.\par
+\par
+Finally we have the DIV operator.  Syntax:\par
+DIV REGISTER\par
+\par
+Just like the MUL operator, there is only one operand, and AX is assumed to be the\par
+second one.\par
+\par
+Example:\par
+MOV AX,5h\par
+MOV BX,4Fh\par
+\par
+DIV BX\par
+\par
+Now AX equals Fh since 4Fh / 5h  = Fh.\par
+NOTE:  The result is rounded to the next lowest number:\par
+       4Fh = 79\par
+        5h =  5\par
+       79 / 5 = 15.8\par
+\par
+        15 = Fh\par
+\par
+NOTE:  For now it's fine if you use MUL and DIV, but they are very slow operators.\par
+       That means if you need speed (in graphics for example), NEVER use MUL/DIV!\par
+       You can use Shifting combined with addition/subtraction to achieve code\par
+       that can sometimes be 3000% faster!  However shifting is a bit difficult to\par
+       understand if you don't know much about assembly yet, I will completly discuss\par
+       them in the graphics part of this tutorial.\par
+\par
+\par
+\par
+Bit wise operation\par
+-----------------\par
+Sounds hard but is very easy.  There are 4 bit wise operators:  AND, OR, XOR, and NOT.\par
+What these do is compare two values bit for bit.  This can be extremely useful!\par
+\par
+AND syntax:\par
+AND REGISTER1, REGISTER2\par
+AND REGISTER, VALUE\par
+\par
+AND returns 1 (TRUE) only if BOTH operands are 1 (TRUE)\par
+\par
+Example 1:\par
+MOV AX,5h\par
+MOV BX,6h\par
+\par
+AND AX,BX\par
+\par
+The result is stored in AX.  So for this example AX = 4.  Lets look at that result more\par
+closely:\par
+5h = 101b\par
+6h = 110b\par
+\par
+101b\par
+110b\par
+---\par
+100b\par
+\par
+100b = 4h\par
+\par
+Example 2:\par
+MOV AX,5h\par
+\par
+AND AX,6h\par
+\par
+The result is the same as in Example 1 (AX = 4h).\par
+\par
+AND truth table:\par
+0 AND 0 = 0\par
+1 AND 0 = 0\par
+0 AND 1 = 0\par
+1 AND 1 = 1\par
+\par
+\par
+OR syntax:\par
+OR REGISTER1, REGISTER2\par
+OR REGISTER, VALUE\par
+\par
+OR returns 1 (TRUE) if either operand is 1 (TRUE).\par
+\par
+Example 1:\par
+MOV AX,5h\par
+MOV BX,6h\par
+\par
+OR AX,BX\par
+\par
+AX is now equal to 7h\par
+\par
+5h = 101b\par
+6h = 110b\par
+\par
+101b\par
+110b\par
+----\par
+111b\par
+\par
+111b = 7h\par
+\par
+OR truth table:\par
+0 OR 0 = 0\par
+1 OR 0 = 1\par
+0 OR 1 = 1\par
+1 OR 1 = 1\par
+\par
+\par
+XOR syntax:\par
+XOR REGISTER1, REGISTER2\par
+XOR REGISTER, VALUE\par
+\par
+XOR returns 1 (TRUE) if one or the other operand is 1 (TRUE), but not both\par
+\par
+Example:\par
+MOV AX,5h\par
+MOV BX,6h\par
+\par
+XOR AX,BX\par
+\par
+AX is not equal to 3h\par
+\par
+5h = 101b\par
+6h = 110b\par
+\par
+101b\par
+110b\par
+----\par
+011b\par
+\par
+11b = 3h\par
+\par
+XOR truth table:\par
+0 XOR 0 = 0\par
+1 XOR 0 = 1\par
+0 XOR 1 = 1\par
+1 XOR 1 = 0\par
+\par
+\par
+And finally we have NOT.  NOT is the easiest one as it simply inverts each bit.\par
+\par
+NOT syntax:\par
+NOT REGISTER\par
+NOT VALUE\par
+\par
+Example:\par
+MOV AX,F0h\par
+\par
+NOT AX\par
+\par
+AX is now equal to F since\par
+\par
+F0h = 11110000\par
+Invert it:\par
+00001111\par
+which is:\par
+F\par
+\par
+NOTE:  The windows calculator won't work for this, do it by hand.\par
+\par
+NOT truth table:\par
+NOT 1 = 0\par
+NOT 0 = 1\par
+\par
+\par
+\par
+Interrupts\par
+---------\par
+Interrupts are one of the most useful things in assembly.  An interrupt is just what it\par
+says, a interruption to the normal execution of a program.  The best way to illustrate\par
+this is one of those "Press any key to continue" things.  The program is running but\par
+when you press a key it stops for a split second, check what key you pressed and\par
+continues.  This kind of interrupt is known as a Hardware Interrupt because it uses\par
+hardware (the keyboard).  The kind of interrupts you will use in your assembly programs\par
+are know as Software Interrupts because they are caused by software, not hardware.  An\par
+example of a software interrupt is reading and writing to a file.  This is a DOS\par
+interrupt because it is done by DOS, than there are other interrupts done by other\par
+things.  For example your BIOS or Video Card all have build in interrupts at your\par
+exposure.  So how does the computer know what interrupt is what?  Each interrupt is\par
+assigned a number and stored in the Interrupt Vector Table (IVT for short).  The IVT is\par
+located at 0000:0000 (remember the segment:offset shit.  This location would be the\par
+origin if plotted on a 2D graph).  All interrupt handlers are 1 DWORD in size\par
+(double word, 32bit, or 4 bytes).  So the handler for interrupt 1h can be found at\par
+0000:0004 (since it's a DWORD it goes up by 4 bytes).  The most common interrupt is\par
+21h and can be found at 0000:0084.\par
+\par
+So how do you use interrupts?\par
+Very simple:\par
+INT interrupt\par
+\par
+For example, in the Program Layout section earlier the program contain the line\par
+INT 20h\par
+The interrupt 20h returns to DOS.\par
+\par
+Some interrupts like this one only have one function, but other have many more.  So how\par
+does the operating system know what function you want?  You set the AX register up.\par
+\par
+Example:\par
+MOV AH,02\par
+MOV DL,41\par
+\par
+INT 21\par
+INT 20\par
+\par
+This program is quite amazing.  It prints the character A.  Lets make it even better\par
+by plugging it into our layout:\par
+\par
+MAIN SEGMENT\par
+     ASSUME DS:MAIN,ES:MAIN,CS:MAIN,SS:MAIN\par
+\par
+START:\par
+    MOV AH,02h\par
+    MOV DL,41h\par
+\par
+    INT 21h\par
+    INT 20h\par
+MAIN ENDS\par
+END START\par
+\par
+Save it and assemble it.  Refer back to chapter 2 if you forgot how to do that.\par
+So what is happening here?\par
+First it does the familiar set up, than it set AH to 02, which is the character output\par
+function of interrupt 21. Then it moves 41 into DL, 41 is the character A.  Finally\par
+it calls interrupt 21 which displays the A and quits with interrupt 20.\par
+How do you know what you have to set all those registers to?  You get a DOS interrupt\par
+list.  Check Appendix B for urls.\par
+Quite an accomplishment there, after reading 970 lines of boring text you can finally\par
+make a 11 line program that would take 1 line to do in Perl!  Pad yourself on that back\par
+and lets move on.\par
+\par
+\par
+Exercises:\par
+1.  Make a program that gets the value from AX, puts it into DX and BX, then multiplies\par
+    the values in DX and BX and stores the result in CX.\par
+    This sounds easier than it really is, use the stack to help you out.\par
+2.  Make a program that prints out the string ABC, than quits to DOS\par
+    Hint: A = 41, B = 42, C = 43\par
+3.  Make a program that performs ALL bit wise operations using the values 5h and 4Fh\par
+\par
+\par
+\par
+5.  Tools\par
+=========\par
+Throughout this tutorial you have been using no software other than your assembler.\par
+In this chapter you will learn how to master other software that can be of tremendous\par
+help to you.\par
+\par
+\par
+\par
+Debug\par
+-----\par
+Lets start with something that's not only very useful, but also free and already\par
+on your computer.\par
+Get into dos and type "debug", you will get a prompt like this:\par
+-\par
+now type "?", you should get the following response:\par
+          assemble     A [address]\par
+          compare      C range address\par
+          dump         D [range]\par
+          enter        E address [list]\par
+          fill         F range list\par
+          go           G [=address] [addresses]\par
+          hex          H value1 value2\par
+          input        I port\par
+          load         L [address] [drive] [firstsector] [number]\par
+          move         M range address\par
+          name         N [pathname] [arglist]\par
+          output       O port byte\par
+          proceed      P [=address] [number]\par
+          quit         Q\par
+          register     R [register]\par
+          search       S range list\par
+          trace        T [=address] [value]\par
+          unassemble   U [range]\par
+          write        W [address] [drive] [firstsector] [number]\par
+          allocate expanded memory        XA [#pages]\par
+          deallocate expanded memory      XD [handle]\par
+          map expanded memory pages       XM [Lpage] [Ppage] [handle]\par
+          display expanded memory status  XS\par
+\par
+Lets go through each of these commands:\par
+\par
+\par
+Assemble:\par
+-a\par
+107A:0100\par
+At this point you can start assembling some programs, just like using a assembler.\par
+However the debug assembler is very limited as you will probably notice.  Lets try\par
+to enter a simple program:\par
+-a\par
+107A:0100 MOV AH,02\par
+107A:0102 MOV DL,41\par
+107A:0104 INT 21\par
+107A:0106 INT 20\par
+-g\par
+A\par
+Program terminated normally\par
+\par
+That's the same program we did at the end of the previous chapter.  Notice how you\par
+run the program you just entered with "g", and also notice how the set-up part is not\par
+there?  That's because debug is just too limited to support that.\par
+Another thing you can do with assemble is specify the address at which you want to start,\par
+by default this is 0100 since that's where all .COM files start.\par
+\par
+\par
+Compare:\par
+Compare takes 2 block of memory and displays them side by side, byte for byte.  Lets do\par
+an example.  Quite out of debug if you haven't already using "q".\par
+Now type "debug c:command.com"\par
+-c 0100 l 8 0200\par
+10A3:0100  7A  06  10A3:0200\par
+This command compared offset 0100 with 0200 for a length of 8 bytes.  Debug responded\par
+with the location that was DIFFERENT.  If 2 locations were the same, debug would just\par
+omit them, if all are the same debug would simply return to the prompt without any\par
+response.\par
+\par
+\par
+Dump:\par
+Dump will dump a specified memory segment.  To test it, code that assembly program again:\par
+C:>debug\par
+-a\par
+107A:0100 MOV AH,02\par
+107A:0102 MOV DL,41\par
+107A:0104 INT 21\par
+107A:0106 INT 20\par
+-d 0100 l 8\par
+107A:0100  B4 02 B2 41 CD 21 CD 20                             ...A.!.\par
+\par
+The "B4 02 B2 41 CD 21 CD 20" is the program you just made in machine language.\par
+B4 02 = MOV AH,02\par
+B2 41 = MOV DL,41\par
+CD 21 = INT 21\par
+CD 20 = INT 20\par
+The "...A.!." part is your program in ASCII.  The "." represent non-printable characters.\par
+Notice the A in there.\par
+\par
+\par
+Enter:\par
+This is one of the hard commands.  With it you can enter/change certain memory areas.\par
+Lets change our program so that it prints a B instead of an A.\par
+-e 0103                          <-- edit program at segment 0103\par
+107A:0103  41.42                 <-- change 41 to 42\par
+-g\par
+B\par
+Program terminated normally\par
+-\par
+Wasn't that amazing?\par
+\par
+\par
+Fill:\par
+This command is fairly useless, but who knows....\par
+It fills the specified amount of memory with the specified data.  Lets for example clear\par
+out all memory from segment 0100 to 0108, which happens to be our program.\par
+-f 0100 l 8 0                    <-- file offset 0100 for a length of 8 bytes with 0\par
+-d 0100 l 8                      <-- verify that it worked\par
+107A:0100  00 00 00 00 00 00 00 00                             .......\par
+Yep, it worked.\par
+\par
+\par
+Go:\par
+So far we used go (g) to start the program we just created.  But Go can be used for much\par
+more.  For example, lets say we want to execute a program at 107B:0100:\par
+-r CS                             <-- set the CS register to point to 107B\par
+CS 107A\par
+:107B\par
+-g =100\par
+You can also set breakpoints.\par
+-a                                <-- enter our original program so we have something\par
+107A:0100 MOV AH,02                   to work with\par
+107A:0102 MOV DL,41\par
+107A:0104 INT 21\par
+107A:0106 INT 20\par
+-g 102                            <-- set up a break point at 107A:0102\par
+At this point the program will stop, display all registers and the current instruction.\par
+\par
+\par
+Hex:\par
+This can be very useful.  It subtracts and adds to hexadecimal values:\par
+-h 2 1\par
+0003  0001                        <-- 2h + 1+ = 3h and 2h - 1h = 1h\par
+This is very useful for calculating a programs length, as you will see later.\par
+\par
+\par
+Input:\par
+This is one of the more advanced commands, and I decided not to talk about it too much\par
+for now.  It will read a byte of data from any of your computers I/O ports (keyboard,\par
+mouse, printer, etc).\par
+-i 3FD\par
+60\par
+-\par
+Your data may be different.\par
+In case you want to know, 3FD is Com port 1, also known as First Asynchronous Adapter.\par
+\par
+\par
+Load:\par
+This command has 2 formats.  It can be used to load the filename specified with the\par
+name command (n), or it can load a specific sector.\par
+-n c:command.com\par
+-l\par
+This will load command.com into debug.  When a valid program is loaded all registers will\par
+be set up and ready to execute the program.\par
+The other method is a bit more complicated, but potential also more usefull.  The syntax\par
+is\par
+L \par
+   \par
+-l 100 2 10 20\par
+This will load starting at offset 0100 from drive C (0 = A, 1 = B, 2 = C, etc), sector\par
+10h for 20h sectors.  This can be useful for recovering files you deleted.\par
+\par
+\par
+Move:\par
+Move takes a byte from the starting address and moves it to the destination address.\par
+This is very good to temporary move data into a free area, than manipulate it without\par
+having to worry about affecting the original program.  It is especially useful if\par
+used in conjunction with the r command to which I will get later.  Lets try an example:\par
+-a                              <-- enter our original program so we have something\par
+107A:0100 MOV AH,02                 to work with\par
+107A:0102 MOV DL,41\par
+107A:0104 INT 21\par
+107A:0106 INT 20\par
+-m 107A:0100 L 8 107B:0100      <-- more 8 bytes starting from 107A:0100 into 107B:0100\par
+-e 107B:0103                    <-- edit 107B:0103\par
+107B:0103  41.42                <-- and change it 42 (B)\par
+-d 107A:0100 L 8                <-- make sure it worked\par
+107A:0100  B4 02 B2 41 CD 21 CD 20                             ...A.!.\par
+-d 107B:0100 L 8\par
+107A:0100  B4 02 B2 42 CD 21 CD 20                             ...B.!.\par
+-m 107B:0100 L 8 107A:0100      <-- restore the original program since we like the\par
+                                      changes.\par
+\par
+\par
+Name:\par
+This will set debug up with a filename to use for I/O commands.  You have to include\par
+the file extension, and you may use addition commands:\par
+-n c:command.com\par
+\par
+\par
+Output:\par
+Exactly what you think it is.  Output sends stuff to an I/O port.  If you have an\par
+external modem with those cool lights on it, you can test this out.  Find out what port\par
+your modem is on and use the corresponding hex number below:\par
+Com 1 = 3F8 - 3FF (3FD for mine)\par
+Com 2 = 2F8 - 2FF\par
+Com 3 = ??? - ??? (if someone knows, please let me know, I would assume though that it's\par
+0F8 - 0FF.)\par
+Now turn on the DTA (Data Terminal Ready) bit by sending 01h to it:\par
+-o XXX 1                           <-- XXX is the com port in hex\par
+As soon as you hit enter, take a look at your modem, you should see a light light up.\par
+You can have even more fun with the output command.  Say someone put one of those BIOS\par
+passwords on "your" computer.  Usually you'd have to take out the battery to get rid of\par
+it, but not anymore:\par
+AMI/AWARD BIOS\par
+-o 70 17\par
+-o 71 17\par
+\par
+QPHOENIX BIOS\par
+-o 70 FF\par
+-o 71 17\par
+\par
+QGENERIC\par
+-o 70 2E\par
+-o 71 FF\par
+\par
+These commands will clear the BIOS memory, thus disabling the password.  Please note\par
+however that these are fairly old numbers and BIOS makes constantly change them, so\par
+they might not work with your particular BIOS.\par
+\par
+\par
+Proceed:\par
+Proceeds in the execution of a program, usually used together withy trace, which I\par
+will cover later.  Like the go command, you can specify an address from which to start\par
+using =address\par
+-p 2\par
+Debug will respond with the registers and the current command to be executed.\par
+\par
+\par
+Quite:\par
+This has got to be the most advanced feature of debug, it exits debug!\par
+-q\par
+\par
+\par
+Register:\par
+This command can be used to display the current value of all registers, or to manually\par
+set them.  This is very useful for writing files as you will see later on.\par
+-r AX\par
+AX: 011B\par
+:5\par
+-\par
+\par
+\par
+Search:\par
+Another very useful command.  It is used to find the occurrence of a specific byte, or\par
+series of bytes in a segment.  The data to search for can by either characters, or a\par
+hex value.  Hex values are entered with a space or comma in between them, and characters\par
+are enclosed with quotes (single or double).  You can also search for hex and characters\par
+with the same string:\par
+-n c:command.com                 <-- load command.com so we have some data to search in\par
+-l\par
+-s 0 l 0 "MS-DOS"                 <-- search entire memory block for "MS-DOS"\par
+10A3:39E9                         <-- found the string in 10A3:39E9\par
+NOTE:  the search is case sensitive!\par
+\par
+\par
+Trace:\par
+This is a truly great feature of debug.  It will trace through a program one instruction\par
+at a time, displaying the instruction and registers after each.  Like the go command\par
+you can specify where to start executing from, and for how long.\par
+-a                                <-- yes, this thing again\par
+107A:0100 MOV AH,02\par
+107A:0102 MOV DL,41\par
+107A:0104 INT 21\par
+107A:0106 INT 20\par
+-t =0100 8\par
+If you leave out the amount of instructions that you want to trace, you can use the\par
+proceed (p) to continue the execution as long as you want.\par
+\par
+\par
+Unassemble:\par
+Unassembles a block of code.  Great for debugging (and cracking)\par
+-u 100 L 8                           <-- unassembles 8 bytes starting at offset 100\par
+107A:0100 MOV AH,02                  <-- debut's response\par
+107A:0102 MOV DL,41\par
+107A:0104 INT 21\par
+107A:0106 INT 20\par
+\par
+\par
+\par
+Write:\par
+This command works very similar to Load.  It also has 2 ways it can operate:  using name,\par
+and by specifying an exact location.  Refer to back to Load for more information.\par
+NOTE:  The register CX must be set the file size in order to write!\par
+NOTE:  Write will not write files with a .EXE or .HEX extension.\par
+\par
+\par
+Enough about debug, lets move on to CodeView.\par
+\par
+\par
+\par
+CodeView\par
+--------\par
+CodeView is another program that might come in handy sometimes.  However it is not free.\par
+There are many debuggers similar to CodeView out there, but it is enough for you to\par
+understand one.\par
+CodeView has a number of different windows, Help, Locals, Watch, Source 1, Source 2,\par
+Memory 1, Memory 2, Registers and a few more, depending on the version number.\par
+\par
+The Source Windows\par
+Source 1 and 2 let you view 2 different source code segments at the same time.  This is\par
+very useful for comparing.\par
+\par
+Memory Windows\par
+These windows let you view and edit different sections of memory.  On the left side\par
+you have the memory location in segment:offset form, in the middle the hex value of the\par
+instructions, and on the right side the ASCII value.  Again, non-printable characters\par
+are represented by a ".".  You can switch between multiple menus using F6.  You can\par
+also press Shift+F4 to switch between hexadecimal, ASCII, words, double words, signed\par
+integers, floating values, and more.\par
+\par
+Register\par
+This menu lets you view and change the value in each register.  The FL register near\par
+the bottom stands for Flags.  At the very bottom you should see 8 different values.\par
+They are the specific flag values.\par
+OV/NV = Overflow  \tab (OVerflow/No oVerflow)\par
+DN/UP = Direction \tab (DowN/UP)\par
+DI/EI = Interrupt       (????)\par
+PL/NG = Sign      \tab (????)\par
+NZ/ZR = Zero            (Not Zero/ZeRo)\par
+NA/AC = Auxiliary Carry (No Auxiliary carry/Auxiliary Carry)\par
+PO/PE = Parity          (????)\par
+NC/CY = Cary            (????)\par
+\par
+Command\par
+This window lets you pass commands to CodeView.  I will not explains these as they are\par
+almost identical to the ones Debug uses, however a bit more powerful.\par
+\par
+\par
+This chapter went through a lot of material.  Make sure you actually get it all, or at\par
+least most of it.  Debug will be insanely useful later on, so learn it now!  The key\par
+is practise, lots of practise!\par
+\par
+\par
+Exercises:\par
+1.  Make a program that prints an A on the screen using debug, save it to C drive as\par
+    cow.com.  Quite debug and delete it.  Now get back into debug and restore it again.\par
+    HINT:  If you delete a file in DOS, DOS simply changes the first character to E5\par
+\par
+    It's not as hard as it sounds, basically here's what you do:\par
+      I) Load as many sectors of your drive as you think you will need\par
+     II) Search those sectors for the hex value E5 and the string "ow"\par
+    III) Dumb the offset of the location the search returned\par
+     IV) Edit that offset and change the E5 instruction to a letter of your choice (41)\par
+      V) Write the sectors you loaded into RAM back to C drive\par
+2.  Use debug to get your modem into CS (Clear to Send) mode.  The hex value is 2.\par
+3.  Make a program called cursor.com using debug that will change the cursor size.\par
+      I) Move 01 into AH\par
+     II) Move 0007 into CX\par
+    III) Call interrupt 10\par
+     IV) Call interrupt 20\par
+\par
+\par
+\par
+\par
+6.  More basics\par
+===============\par
+Before reading this chapter, make sure you completely understood EVERYTHING I talked\par
+about so far.\par
+\par
+\par
+.COM File Format\par
+----------------\par
+COM stands for COre iMage, but it is much easier to memorize it as Copy Of Memory, as\par
+that description is even better.  A COM file is nothing more than a binary image of what\par
+should appear in the RAM.  It was originally used for the CP/M and even though CP/M were\par
+used in the Z80/8080 period, COM files have still the same features as they did back in\par
+the 70's.  Let's examine how a COM file is loaded into memory:\par
+1.  You type in the file name, DOS searches for filename + .com, if found that file gets\par
+    executed.  If not DOS will search for filename + .exe, if it can't find that it will\par
+    search for filename + .bat, and if that search fails it will display the familiar\par
+    "Bad command or filename" message.\par
+2.  If it found a .com file in step 1, DOS will check its records and make sure that a\par
+    64k block of memory is found.  This is necessary or else the new program could\par
+    overwrite existing memory.\par
+3.  Next DOS builds the Program Segment Prefix.  The PSP is a 256 byte long block of\par
+    memory which looks like the table below:\par
+    Address          Description\par
+    00h-01h          Instructions to terminate the program, usually interrupt 20h\par
+    02h-03h          Segment pointer to next available block\par
+    04h              Reserved, should be 0\par
+    05h-09h          Far call to DOS dispatcher\par
+    0Ah-0Dh          INT 22h vector (Terminate program)\par
+    0Eh-11h          INT 23h vector (Ctrl+C handler)\par
+    12h-15h          INT 24h vector (Critical Error)\par
+    16h-17h          PSP segment of parent process\par
+    18h-2Bh          Pointer to file handler\par
+    2Ch-2Dh          DOS environment segment\par
+    2Eh-31h          SS:SP save area\par
+    32h-33h          Number of file handles\par
+    34h-37h          Pointer to file handle table\par
+    40h-41h          DOS version\par
+    5Ch-6Bh          File control block 1\par
+    6Ch-7Bh          File control block 2\par
+    7Ch-7Fh          Reserved\par
+    80h              Length of parameter string\par
+    81h-FFh          Default DTA (Disk Transfer Area)\par
+4.  DS,ES, and SS are set to point to block of memory\par
+5.  SP is set to FFFFh\par
+6.  0000h is pushed on the stack (stack is cleared)\par
+7.  CS is set to point to memory (segment), IP is set to 0100h (offset, remember debug?)\par
+\par
+The PSP is exactly 255 bytes long, meaning that to fit into one segment (aka. to be a valid\par
+.com file your program cannot be larger than 65280 bytes).  However as I mentioned before, by\par
+the time you can code a program in assembly that is that large, you already know well\par
+more than enough to make a .EXE file.\par
+So what do you need this information for?  Well like all other memory, you can view\par
+and edit the PSP.  So you could play around with it.  For example, later when we get\par
+into file operations you will be working with the DTA.  Or maybe you need to know the\par
+DOS version, you can just check 40h-41h, etc.\par
+\par
+\par
+\par
+Flow control operations\par
+-----------------------\par
+Flow control operations are just what the name says, operations that control the flow\par
+of your program.  If you have worked with another language before, those are the if/then\par
+statements.  From what you've hear about assembly, you might think that this is fairly\par
+difficult, but it's not.  To do the equivalent of a if/then I will have to introduce you\par
+to 3 new things, labels, the compare command and jump instructions.  First things first,\par
+maybe you recall the simple program that prints A from the interrupts section.  Notice\par
+how our layout contains the line START:?  START: is a label.  If you come from\par
+C/C++/Pascal you can think of a label almost like a function/procedure.  Take a look at\par
+the following code, by now you should know what's happening here:\par
+\par
+MAIN  SEGMENT\par
+      ASSUME CS:MAIN,DS:MAIN,SS:NOTHING\par
+\par
+      ORG 100h\par
+\par
+START:\par
+  INT 20\par
+\par
+MAIN ENDS\par
+END START\par
+\par
+Notice the line that saying START:, that's a label.  So what's the point of putting\par
+labels in your code?  Simple, you can easily jump to any label in your program using the\par
+JMP operator.  For example, consider the following code:\par
+\par
+\par
+MAIN  SEGMENT\par
+      ASSUME CS:MAIN,DS:MAIN,ES:MAIN,SS:MAIN\par
+\par
+      ORG 100h\par
+\par
+START:\par
+  MOV AH,02h\par
+  MOV DL,41h\par
+  INT 21h\par
+\par
+  JMP EXIT\par
+\par
+  MOV AH,02h\par
+  MOV DL,42h\par
+  INT 21h\par
+\par
+EXIT:\par
+  INT 20h\par
+\par
+MAIN ENDS\par
+END START\par
+\par
+First the program prints an A using the familiar routine, but instead of using INT 20h\par
+to exit, it jumps to the label EXIT and calls INT 20h from there.  The result is that it\par
+completely skips everything after the JMP EXIT line, the B doesn't get printed at all.\par
+So by using a label you can easily close the program from any location.\par
+This is fairly useless so far though.  It gets interesting when you start using some of\par
+the other jump commands.  I will only explain a few here as there are just too many.\par
+Below is a alphabetical list of most of them:\par
+JA    - Jump if Above\par
+JAE   - Jump if Above or Equal\par
+JB    - Jump if Below\par
+JBE   - Jump if Below or Equal\par
+JC    - Jump on Carry\par
+JCXZ  - Jump if CX is Zero\par
+JE    - Jump if Equal\par
+JG    - Jump if Greater\par
+JGE   - Jump if Greater than or Equal\par
+JL    - Jump if Less than\par
+JLE   - Jump if Less than or Equal\par
+JMP   - Jump unconditionally\par
+JNA   - Jump if Not Above\par
+JNAE  - Jump if Not Above or Equal\par
+JNB   - Jump if Not Below\par
+JNE   - Jump if Not Equal\par
+JNG   - Jump if Not Greater\par
+JNGE  - Jump if Not Greater or Equal\par
+JNL   - Jump if Not Less\par
+JNLE  - Jump if Not Less or Equal\par
+JNO   - Jump if No Overflow\par
+JNP   - Jump on No Parity\par
+JNS   - Jump on No Sign\par
+JNZ   - Jump if Not Zero\par
+JO    - Jump on Overflow\par
+JP    - Jump on Parity\par
+JPE   - Jump on Parity Even\par
+JPO   - Jump on Parity Odd\par
+JS    - Jump on Sign\par
+JZ    - Jump on Zero\par
+\par
+Some of these are fairly self-explanatory (like JCXZ), but others require some more\par
+explanation.  What is being compared to what, and how does the jump know the result?\par
+Well almost anything can be compared to almost anything.  The result of that comparison\par
+is stored in the flags register.  The jump command simply checks there and response\par
+accordingly.  Let's make a simple if/then like structure:\par
+\par
+MAIN  SEGMENT\par
+      ASSUME CS:MAIN,DS:MAIN,ES:MAIN,SS:MAIN\par
+\par
+      ORG 100h\par
+\par
+START:\par
+  MOV DL,41h\par
+  MOV DH,41h\par
+  CMP DH,DL\par
+  JE  TheyAreTheSame\par
+  JMP TheyAreNotSame\par
+\par
+\par
+TheyAreNotSame:\par
+  MOV AH,02h\par
+  MOV DL,4Eh\par
+  INT 21h\par
+  INT 20h\par
+\par
+TheyAreTheSame:\par
+  MOV AH,02h\par
+  MOV DL,59h\par
+  INT 21h\par
+  INT 20h\par
+\par
+This code is fairly straight forward, it could be expressed in C++ as:\par
+void main () \{\par
+int DH,DL\par
+DL = 41\par
+DH = 41\par
+if (DH == DL) \{\par
+    cout << "Y";\par
+ \} else \{\par
+    cout << "N";\par
+\}\par
+\par
+In this case the program will return Y, but try changing either DH, or DL to some other\par
+value.  It should display N.\par
+\par
+\par
+HINT:  Tired of constantly typing "tasm blah.asm", "tlink /t blah.obj"?  Make a simple\par
+       batch file containing the following 3 lines and save it as a.bat in your tasm dir.\par
+\par
+       @ECHO OFF\par
+       TASM %1.ASM\par
+       TLINK /T %1.OBJ\par
+\par
+       Now you can just type "a blah", even without the file extension.\par
+       If you have A86 and are sick of typing "a86 blah.asm", just rename a86.exe to\par
+       something like a.exe.\par
+\par
+\par
+Loops\par
+-----\par
+Loops are a essential part of programming, in fact loops make the difference between\par
+being a programming language and being something like HTML.  If you don't know what\par
+loops are, they are just the repeaded execution of a block of code.  The 2 most common\par
+types of loops are For and While.\par
+A for loop repeads a block of code until a certain condition is met.  Look at the\par
+following C++ code:\par
+\par
+main()\par
+\{\par
+  for (int counter = 0; counter < 5; counter++)\par
+     \{\par
+      cout << "A";\par
+     \}\par
+return 0;\par
+\par
+This will produce the following output:\par
+AAAAA\par
+\par
+This code is fairly easy, it initializes a variable and sets it equal to zero.  It will\par
+loop until the varialbe is less than 5, and after each execution the variable gets\par
+incremented.  Now lets make an exact copy of that program in assembly:\par
+\par
+blah            segment\par
+assume          cs:blah, ds:blah, ss:blah, es:blah, ss:blah    ;do the usual setup\par
+org             0100h\par
+\par
+start:                                  ;label for start of program\par
+  MOV CX,5                              ;cx is always the counter\par
+\par
+LOOP_LABEL:                             ;label to loop\par
+  MOV AH,02h                            ;do the familiar A shit (this printed some wierd\par
+  MOV DL,41h                            ;character instead for me, anyone know why?)\par
+  INT 21h\par
+\par
+  LOOP LOOP_LABEL                       ;loop everything in between loop_label: and the\par
+                                        ;loop statement as many times as specified in CX\par
+  INT 20h\par
+                                        ;usual ending shit\par
+blah  ends\par
+end   Start\par
+\par
+Output should be:\par
+AAAAA\par
+C:>\par
+But as I said, it printed some other shit for me.  Well who cares, as long as it looped.\par
+This code is basicly doing this:\par
+1.  Set CX to 5\par
+2.  Print an A\par
+3.  Check of CX = 0, if not decrement CX\par
+4.  Go back to loop_label\par
+5.  Check if CX = 0, if not decrement CX\par
+6.  etc\par
+\par
+\par
+Next we have the While loop.  It also repeads a block of code as long as a condition is\par
+true, but the condition is not changed during in the loop declaration as with the For\par
+loop.  Take a look at a simple C++ While loop:\par
+\par
+main()\par
+\{\par
+  int counter = 0;\par
+  while(counter < 5)\par
+     \{\par
+      counter++\par
+      cout << "A";\par
+     \}\par
+return 0;\par
+\par
+Notice how the condition is being changed in the actual loop.  This is very important as\par
+you may already know.  Let's convert that piece of code to assembly:\par
+\par
+blah            segment\par
+assume          cs:blah, ds:blah, ss:blah, es:blah    ;do the usual setup\par
+org             0100h\par
+\par
+start:\par
+  MOV CX, 5                                 ;set CX equal to 5\par
+loop_label:\par
+  MOV AH,02h                                ;print the A\par
+  MOV DL,41h\par
+  INT 21h\par
+\par
+  DEC CX                                    ;decrement CX\par
+\par
+  CMP CX,0                                  ;check if CX is zero\par
+  JNZ loop_label                            ;no?  go back to loop_label\par
+\par
+  INT 20h                                   ;yes?  terminate program\par
+                                            ;usual ending shit\par
+blah  ends\par
+end   Start\par
+\par
+Output:\par
+AAAAA\par
+C:>\par
+\par
+They look almost identical, so what's different?  And why use em?  Well the For loop is\par
+good for loops that have a set number of repetitions, while the while loop can change\par
+the amount or repedition during the loop execution.  This is useful for user input for\par
+example.  It is also possible to make a for loop without using the loop statement,\par
+just like you would do a while loop.  That might not look as pretty, but it can\par
+potentially be a bit faster.\par
+\par
+Sometimes interrupts can modify the CX register, in which case your loop would loop an\par
+unpredictable number of times.  That's not good.  To stop that you can make use of the\par
+stack:\par
+\par
+MAIN SEGMENT\par
+     ASSUME CS:MAIN,DS:MAIN,ES:MAIN,SS:MAIN\par
+\par
+     ORG 100h\par
+\par
+START:\par
+  MOV CX,5\par
+\par
+Loop_Label:\par
+  PUSH CX                               ;store CX on the stack\par
+  MOV AH,02h\par
+  MOV DL,41h\par
+  INT 21h\par
+  POP CX                                ;restore it after the pass is completed\par
+\par
+  LOOP Loop_Label\par
+\par
+  INT 20h\par
+                                        ;usual ending shit\par
+MAIN ENDS\par
+END START\par
+\par
+\par
+\par
+Variables\par
+---------\par
+Yeah, yeah, yeah, I know there are no variables in assembly, but this is close enough\par
+for me.\par
+You may be familiar with variables if you've come from another language, if not\par
+variables are simply a name given to a memory area that contains data.  To access that\par
+data you don't have to specify that memory address, you can simply refer to that\par
+variable.  In this chapter I will introduce you to the 3 most common variables types:\par
+bytes, words, and double words.  You declare variables in this format:\par
+NAME TYPE CONTENTS\par
+Were type is either DB (Declare Byte), DW (Declare Word), or DD (Declare DoubleWord).\par
+Variables can consist of number, characters and underscores (_), but must begin with\par
+a character.\par
+\par
+Example 1:\par
+A_Number DB 1\par
+\par
+This creates a byte long variable called A_Number and sets it equal to 1\par
+\par
+Example 2:\par
+A_Letter DB "1"\par
+\par
+This creates a byte long variable called A_Letter and sets it equal to the ASCII value\par
+1.  Note that this is NOT a number.\par
+\par
+Example 3:\par
+Big_number DD 1234\par
+\par
+This declares a Double Word long variable and sets it equal to 1234.\par
+\par
+You can also create constants.  Constants are data types that like variables can be used\par
+in your program to access data stored at specific memory locations, but unlike variables\par
+they can not be changed during the execution of a program.  You declare constants almost\par
+exactly like variables, but instead of using D?, you use EQU.  Well actually EQU\par
+declares a Text Macro.  But since we haven't covert macros yet and the effect is\par
+basicly the same, we will just tread it as a constant.\par
+\par
+Example 4:\par
+constant EQU DEADh\par
+\par
+\par
+So how do you use variables and constants?  Just as if they were data.  Take a look at\par
+the next example:\par
+\par
+Example 5:\par
+constant EQU 100\par
+mov dx,constant\par
+mov ax,constant\par
+add dx,ax\par
+\par
+This declares a constant called constant and sets it equal to 100, then it assigns the\par
+value in constant to dx and ax and adds them.  This is the same as\par
+mov dx,100\par
+mov ax,100\par
+add dx,ax\par
+\par
+The EQU directive is a bit special though.  It's not really a standard assembly\par
+instruction.  It's assembler specific.  That means that we can for example do the\par
+following:\par
+\par
+bl0w EQU PUSH\par
+sUcK EQU POP\par
+\par
+bl0w CX\par
+sUcK CX\par
+\par
+When you assemble this, the assembler simply substitues PUSH and POP with every\par
+occurance of bl0w and sUcK respectivly.\par
+\par
+\par
+Arrays\par
+------\par
+Using this knowledge it is possible to create simple arrays.\par
+Example 1:\par
+A_String DB "Cheese$"\par
+\par
+This creates a 5 byte long array called A_String and sets it equal to the string Cheese.\par
+Notice the $ at the end.  This has to be there, otherwise your CPU will start\par
+executing instructions after the last character, which is whatever is in memory at\par
+that particular location.  There probably won't be any damage done, but who knows\par
+what's hidden in those dark corners...\par
+To use quotes (single or double) within a string you can use a little\par
+trick:\par
+\par
+Example 2:\par
+Cow  DB  'Ralph said "Cheese is good for you!"$'\par
+or\par
+Cow  DB  "Ralph said 'Cheese is good for you!'$"\par
+Use whichever you think looks better.  What if you have to use both types of quotes?\par
+\par
+Example 3:\par
+Cow  DD  'Ralph said "I say: ""GNAAAARF!""$'\par
+Use double double/single quotes.\par
+\par
+What if you don't know what the variable is going to equal?  Maybe it's user-inputed.\par
+\par
+Example 4:\par
+Uninitialized_variable DB ?\par
+\par
+Now lets use a variable in an actual program:\par
+\par
+MAIN  SEGMENT\par
+      ASSUME CS:MAIN,DS:MAIN,ES:MAIN,SS:MAIN\par
+\par
+      ORG 100h\par
+\par
+START:\par
+COW  DB  "Hello World!$"\par
+  MOV AH,09h\par
+  MOV DX,OFFSET COW\par
+  INT 21h\par
+  INT 20h\par
+MAIN ENDS\par
+END START\par
+\par
+Yes, even in assembly you finally get to make a Hello World program!\par
+Here we're using interrupt 21h, function 9h to print a string.  To use this interrupt\par
+you have to set AH to 9h and DX must point to the location of the string.\par
+\par
+NOTE:  VERY important!  ALWAYS declare unitialized arrays at the VERY END of your\par
+       program, or in a special UDATA segment!  That way they will take up no space\par
+       at all, regardless of how big you decide to make them.  For example say you have\par
+       this in a program:\par
+       Some_Data  DB 'Cheese'\par
+       Some_Array DB 500 DUP (?)\par
+       More_Data  DB 'More Cheese'\par
+       This will automaticly add 500 bytes of NULL characters to your program.  However\par
+       if you do this instead:\par
+       Some_Data  DB 'Cheese'\par
+       More_Data  DB 'More Cheese'\par
+       Some_Array DB 500 DUP (?)\par
+       Your program will become 500 bytes smaller.\par
+\par
+\par
+String Operations\par
+-----------------\par
+Now that you know some basics of strings, let's use that knowledge.  There are a\par
+number of string operations available to you.  Here I will discuss 4 of them.\par
+Lets start with MOVSB.  This command will move a byte from one location to another.\par
+The source destination is ES:SI and the destination is DS:DI.\par
+\par
+Example 1:\par
+MAIN SEGMENT\par
+     ASSUME CS:MAIN,DS:MAIN,ES:MAIN,SS:MAIN\par
+\par
+     ORG 100h\par
+\par
+START:\par
+      MOV AH,9\par
+\par
+      MOV DX,OFFSET NEWSTRING\par
+      INT 21h\par
+\par
+      MOV DX,OFFSET OLDSTRING\par
+      INT 21h\par
+\par
+      MOV CX,9\par
+      LEA SI,OLDSTRING\par
+      LEA DI,NEWSTRING\par
+\par
+      REP MOVSB\par
+\par
+      MOV DX,OFFSET NEWSTRING\par
+      INT 21h\par
+\par
+      MOV DX,OFFSET OLDSTRING\par
+      INT 21h\par
+\par
+      INT 20h\par
+OLDSTRING DB 'ABCDEFGHI $'\par
+NEWSTRING DB '123456789 $'\par
+MAIN ENDS\par
+END START\par
+\par
+Output:\par
+ABCDEFGHI 123456789 ABCDEFGHI ABCDEFGHI\par
+\par
+\par
+This little example has a few instructions that you haven't seen before, so lets\par
+go through this thing step by step.\par
+1.  We do the regular setup\par
+2.  We use the method from the previous section to print NEWSTRING (ABCDEFGHI)\par
+3.  We print OLDSTRING (123456789)\par
+4.  We set CX equal to 9.  Remeber that the CX register is the counter.\par
+5.  Here's a new instruction, LEA.  LEA stands for Load Effective Address.  This\par
+    instruction will load the contents of a "variable" into a register.  Since DI\par
+    contains the destination and SI the source, we assign the location of NEWSTRING\par
+    and OLDSTRING to them respectivly\par
+6.  MOVSB is the string operator that will move a byte from SI to DI.  Since we have\par
+    an array of 9 characters (well 10 if you count the space, but that is the same\par
+    in both anyway) we have to move 9 bytes.  To do that we use REP.  REP will REPeat\par
+    the given instruction for as many times as specified in CX.  So REP MOVSB will\par
+    perform the move instruction 9 times, ones for each character.\par
+7.  To see our result we simple print each string again using the same code we used\par
+    in step 2 and 3.\par
+\par
+\par
+The next string operator is not only very easy to use, but also very useful.  It\par
+will scan a string for a certain character and set the EQUAL flag bit if the search\par
+was successful.  The operator is SCASB, the location of the string is in DI, and\par
+the character is stored in AL.\par
+\par
+Example 2:\par
+MAIN SEGMENT\par
+     ASSUME CS:MAIN,DS:MAIN,ES:MAIN,SS:MAIN\par
+\par
+     ORG 100h\par
+\par
+START:\par
+     MOV CX,17h\par
+     LEA DI, STRING\par
+     MOV AL, SEARCH\par
+\par
+     REPNE SCASB\par
+\par
+     JE  FOUND\par
+     JNE NOTFOUND\par
+\par
+\par
+NOTFOUND:\par
+     MOV AH,09h\par
+     MOV DX,OFFSET NOTFOUND_S\par
+     INT 21h\par
+     INT 20h\par
+\par
+FOUND:\par
+     MOV AH,09h\par
+     MOV DX,OFFSET FOUND_S\par
+     INT 21h\par
+     INT 20h\par
+\par
+SEARCH     DB '!'\par
+STRING     DB  'Cheese is good for you!'\par
+FOUND_S    DB  'Found$'\par
+NOTFOUND_S DB  'Not Found$'\par
+\par
+MAIN ENDS\par
+END START\par
+\par
+This should be fairly easy to figure out for you.  If you can't, I'll explain it:\par
+1.  We do the usual setup\par
+2.  We set CX equal to 17h (23 in decimal), since our string is 17h characters long\par
+3.  We load the location of STRING into DI\par
+4.  And the value of the constant SEARCH into AL\par
+5.  Now we repeat the SCASB operation 23x\par
+6.  And use a jump to signal wether or not we found the string\par
+\par
+Finally we have the CMPS instruction.  This operator will compare the value of two\par
+strings with each other until they're equal.\par
+\par
+Example 3:\par
+MAIN SEGMENT\par
+     ASSUME CS:MAIN,DS:MAIN,ES:MAIN,SS:MAIN\par
+\par
+     ORG 100h\par
+\par
+START:\par
+     MOV CX,17h\par
+     LEA SI,STRING1\par
+     LEA DI,STRING\par
+\par
+     REP CMPSB\par
+\par
+     JE  EQUAL\par
+     JNE NOTEQUAL\par
+\par
+NOTEQUAL:\par
+     MOV AH,09h\par
+     MOV DX,OFFSET NOT_EQUAL\par
+     INT 21h\par
+     INT 20h\par
+\par
+EQUAL:\par
+     MOV AH,09h\par
+     MOV DX,OFFSET EQUAL1\par
+     INT 21h\par
+     INT 20h\par
+\par
+STRING1    DB 'Cheese is good for you!'\par
+STRING     DB 'Cheese is good for you!'\par
+EQUAL1     DB 'They''re equal$'\par
+NOT_EQUAL  DB 'They''re not equal$'\par
+\par
+MAIN ENDS\par
+END START\par
+\par
+By now you should know what's going on.  SI and DI contain the two strings to be\par
+compared, and REP CMPSB does the comparison 17h times, or until it comes across\par
+two bytes that are not equal (b and g in this case).  Then it does a jump command\par
+to display the appropriate message.\par
+\par
+The final string operations I will introduce you to are STOSB and and LODSB.  STOSB\par
+will store a byte from AL at the location that ES:DI points to.  STOSB will get a byte\par
+that ES:DI points into AL.  These two instructions are very very powerful as you will\par
+see if you continue learning assembly.  Take a look at the next example.\par
+\par
+MAIN SEGMENT\par
+     ASSUME CS:MAIN,DS:MAIN,ES:MAIN,SS:MAIN\par
+\par
+     ORG 100h\par
+\par
+START:\par
+     MOV AH,9\par
+     MOV DI,OFFSET STRING\par
+\par
+     MOV SI,DI\par
+\par
+     LODSB\par
+     INC AL\par
+     STOSB\par
+\par
+     MOV DX,DI\par
+     DEC DX\par
+\par
+     INT 21h\par
+     INT 20h\par
+\par
+STRING DB "oh33r! $"\par
+\par
+MAIN ENDS\par
+END START\par
+\par
+This code will return:\par
+ph33r!\par
+\par
+So what does it do?\par
+1.  It moves 9 into AH to set it up for interrupt 21's Print String function\par
+2.  Move the location of STRING into DI for the the LODSB instruction\par
+3.  Do the same with SI\par
+4.  Load ES:DI into AL\par
+5.  Increment AL, thus changing it from o to p\par
+6.  And put the contents of AL back to ES:DI\par
+7.  Put DI into DX for interrupt 21's Print String function\par
+8.  STOSB will increment DI after a successful operation, so decrement it\par
+9.  Call interrupt 21h\par
+10. And terminate the program\par
+\par
+And here's a final note that I should have mentioned earlier:  All these string\par
+instructions actually don't always end in B.  The B simply means Byte but could be\par
+replaced by a W for example.  That is, MOVSB will move a byte, and MOVSW will move a\par
+word.  If you're using a instruction that requires another register like AL for example,\par
+you use that registers 32 or 64 bit part.  For example, LODSW will move a word into AX.\par
+\par
+\par
+\par
+Sub-Procedures\par
+--------------\par
+This chapter should be fairly easy as I will only introduce one new operator, CALL.\par
+CALL does just that, it CALLs a sub-procedure.  Sub-Procedure are almost exactly like\par
+labels, but they don't end with a : and have to have a RET statement at the end of the\par
+code.  The purpose of sub-procedures is to make your life easier.  Since you can call\par
+them from anywhere in the program you don't need to write certain sections over and\par
+over again.\par
+\par
+MAIN SEGMENT\par
+     ASSUME CS:MAIN,DS:MAIN,ES:MAIN,SS:MAIN\par
+\par
+     ORG 100h\par
+\par
+START:\par
+       CALL CHEESE\par
+       CALL CHEESE\par
+       CALL CHEESE\par
+       CALL CHEESE\par
+       CALL CHEESE\par
+       CALL CHEESE\par
+       CALL CHEESE\par
+       INT 20h\par
+\par
+CHEESE PROC\par
+       MOV AH,09\par
+       LEA DX,MSG\par
+       INT 21h\par
+       RET\par
+CHEESE ENDP\par
+\par
+MSG DB 'Cheese is good for you! $'\par
+\par
+MAIN ENDS\par
+END START\par
+\par
+1.  We use the CALL command to call the sub-procedure CHEESE 7 times.\par
+2.  We set up a sub-procedure called CHEESE.  This is done in the following format:\par
+    LABEL PROC\par
+3.  We type in the code that we want the sub-procedure to do\par
+4.  And add a RET statement to the end.  This is necessary as it returns control to the\par
+    main function.  Without it the procedure wouldn't end and INT 20h would never get\par
+    executed.\par
+5.  We end the procedure using\par
+    LABEL ENDP\par
+6.  The usual...\par
+\par
+\par
+User Input\par
+----------\par
+Finally!  User Input has arrived.  This chapter will discuss simple user input using\par
+BIOS interrupts.  The main keyboard interrupt handler is 16h.  For the first part of this\par
+chapter we will be using the function 0h.\par
+Lets start with a simple program that waits for a keypress:\par
+\par
+Example 1:\par
+MAIN SEGMENT\par
+     ASSUME CS:MAIN,DS:MAIN,ES:MAIN,SS:MAIN\par
+\par
+     ORG 100h\par
+\par
+START:\par
+    MOV AH,0\par
+    INT 16h\par
+    INT 20h\par
+MAIN ENDS\par
+END START\par
+\par
+This program waits for you to press a key, and then just quits.  Expected more?  Of\par
+course.  We have the echo the key back.  Only than it will be truly 3|337.  Remember\par
+all those programs you did in the debug part of this tutorial that printed out an A?\par
+Remember how we did it?  No?  Like this:\par
+\par
+Example 2:\par
+MAIN SEGMENT\par
+     ASSUME CS:MAIN,DS:MAIN,ES:MAIN,SS:MAIN\par
+\par
+     ORG 100h\par
+\par
+START:\par
+    MOV AH,2h\par
+    MOV DL,41h\par
+    INT 21h\par
+    INT 20h\par
+MAIN ENDS\par
+END START\par
+\par
+Notice how the register DL contains the value that we want to print.  Well if we use\par
+interrupt 16h to get a key using function 0h, the ASCII scan code gets stored in AL, so\par
+all we have to do is move AL into DL, then call the old interrupt 21h, function 2h.\par
+\par
+Example 3:\par
+MAIN SEGMENT\par
+     ASSUME CS:MAIN,DS:MAIN,ES:MAIN,SS:MAIN\par
+\par
+     ORG 100h\par
+\par
+START:\par
+    MOV AH,0h\par
+    INT 16h\par
+\par
+    MOV AH,2h\par
+    MOV DL,AL\par
+    INT 21h\par
+    INT 20h\par
+MAIN ENDS\par
+END START\par
+\par
+Isn't this awesome?  Well that's not all INT 16 can do.  It can also check the status\par
+of the different keys like Ctrl, Alt, Caps Lock, etc.  Check Appendix A for links to\par
+interrupt listings and look them up.\par
+Let's use our new found t3kn33kz to create another truly 3|337 program:\par
+\par
+Example 4:\par
+MAIN SEGMENT\par
+     ASSUME CS:MAIN,DS:MAIN,ES:MAIN,SS:MAIN\par
+\par
+     ORG 100h\par
+\par
+START:\par
+    MOV AH,0h\par
+    INT 16h\par
+    MOV KEY,AL\par
+\par
+    CMP KEY,90h\par
+    JE ITS_A_Z\par
+    JNE NOT_A_Z\par
+\par
+ITS_A_Z:\par
+    MOV AH,9h\par
+    MOV DX,OFFSET NOTA\par
+    INT 21h\par
+\par
+    INT 20h\par
+\par
+NOT_A_Z:\par
+    MOV AH,2h\par
+    MOV DL,KEY\par
+    INT 21h\par
+\par
+    INT 20h\par
+\par
+KEY DB ?\par
+NOTA DB "You pressed Z!!!!!!!!",10,13,"Ph33r! $"\par
+MAIN ENDS\par
+END START\par
+\par
+Well you should be able to understand this program without any problems.  If you don't:\par
+1.  We set AX to 0h and call interrupt 16h, that waits for the user to press a key\par
+2.  We move the value of AL (which holds the ASCII value of the key pressed) into\par
+    a variable.  This way we can manipulate the registers without having to worry about\par
+    destroying it\par
+3.  We compare KEY with 90h, which is hex for Z (case sensitive)\par
+4.  If it is a Z we jump to ITS_A_Z which displays the message\par
+5.  If not, we jump to NOT_A_Z, which simply echos the key back.\par
+6.  We decalared 2 variables, one which is not initialized yet called KEY, and one\par
+    that holds the value "You pressed Z!!!!!!!!",10,13,"Ph33r! $"  Which looks like\par
+    this on a DOS computer:\par
+    You pressed Z!!!!!!!!\par
+    Ph33r!\par
+\par
+\par
+Exercises:\par
+1.  Make a program that will accept a series of keypresses, but when the user enters\par
+    the following characters, convert them to their real values as shown below:\par
+    S  = Z\par
+    F  = PH\par
+    PH = F\par
+    E  = 3\par
+    I  = 1\par
+    EA = 33\par
+    T  = 7\par
+    O  = 0\par
+    A  = 4\par
+    L  = |\par
+    NOTE:  This is NOT case sensitive.  In other words, you're going to either have to\par
+    convert lower case to upercase (or the otherway around) as soon as its entered by\par
+    for example subtracting 20 from the ASCII value, or by making a branch for either\par
+    case.\par
+    Also, try using procedures to do this.\par
+\par
+\par
+\par
+\par
+7.  Basics of Graphics\par
+======================\par
+Graphics are something we all love.  Today you will learn how to create some bad ass\par
+graphics in assembly!  Well actually I will tell you how to plot a pixel using various\par
+methods.  You can apply that knowledge to create some other graphics routines, like\par
+line drawing shit, or a circle maybe.  It's all just grade 11 math.\par
+\par
+\par
+Using interrupts\par
+----------------\par
+This is the easiest method.  We set up some registers and call an interrupt.  The\par
+interrupt we will be using is 10h, BIOS video.  Before we do anything, we have to\par
+get into graphics mode.  For the purpose of simplicity I will just cover 320x200x256\par
+resolution (that is 320 vertical pixels, 200 horizontal pixels, and 256 shades of\par
+colors).  So how do you get into this mode?  You set AH to 00h and AL to 13h.  00h\par
+tells interrupt 10h that we want to get into graphics mode, and 13h is the mode\par
+(320x200x256).\par
+\par
+Example 1:\par
+MAIN SEGMENT\par
+     ASSUME DS:MAIN,ES:MAIN,SS:MAIN,CS:MAIN\par
+\par
+     ORG 100h\par
+\par
+START:\par
+    MOV AH,00h\par
+    MOV AL,13h\par
+    INT 10h\par
+\par
+    INT 20h\par
+MAIN ENDS\par
+END START\par
+\par
+This ins't too exiting, just looks bigger.  Let's plot a pixel.\par
+\par
+Example 2:\par
+MAIN SEGMENT\par
+     ASSUME DS:MAIN,ES:MAIN,SS:MAIN,CS:MAIN\par
+\par
+     ORG 100h\par
+\par
+START:\par
+    MOV AH,00h\par
+    MOV AL,13h\par
+    INT 10h\par
+\par
+    MOV AH,0Ch\par
+    MOV AL,10\par
+    MOV CX,100\par
+    MOV DX,100\par
+    MOV BX,1h\par
+    INT 10h\par
+\par
+    INT 20h\par
+MAIN ENDS\par
+END START\par
+\par
+First we get into graphics mode, then we set AH to 0Ch which is the Draw Pixel function\par
+of interrupt 10h.  In order to use 0Ch we have to set up some other registers as well.\par
+AL contains the colors of the pixel, CX the location on the X axis and DX the location\par
+on the Y axis.  Finally BX tells interrupt 10h to use page one of the VGA card.  Don't\par
+worry about what pages are until you get into more advanced shit.\par
+Once in graphics mode you can switch back to text using\par
+    MOV AH,00h\par
+    MOV AL,03h\par
+    INT 10h\par
+So putting it all together, the following program will draw a green pixel at location\par
+100,100 on page 1, then switch back to text mode, clearing the pixel along the way.\par
+Notice that it sets the AL and AH registers using only 1 move by moving them into AX.\par
+This might save you a clock tick or two and makes the executable file a whooping 3\par
+bytes smaller!\par
+\par
+Example 3:\par
+MAIN SEGMENT\par
+     ASSUME DS:MAIN,ES:MAIN,SS:MAIN,CS:MAIN\par
+\par
+     ORG 100h\par
+\par
+START:\par
+    MOV AX,0013h\par
+    INT 10h\par
+\par
+    MOV AX,0C04h\par
+    MOV CX,100\par
+    MOV DX,100\par
+    MOV BX,1h\par
+    INT 10h\par
+\par
+    MOV AX,0003h\par
+    INT 10h\par
+\par
+    INT 20h\par
+MAIN ENDS\par
+END START\par
+\par
+Even though we did a bit of optimization there, it's still very slow.  Maybe with one\par
+pixel you won't notice a difference, but if you start drawing screen full after screen\par
+full using this method, even a fast computer will start to drag.  So lets move on to\par
+something quite a bit faster.\par
+By the way, if you're computer is faster than a 8086, you will see nothing at all\par
+because even though the routine is slow, a single pixel can still be drawn fast.  So\par
+the program will draw the pixel and earase is before your eye can comprehend its\par
+existance.\par
+\par
+Writing directly to the VRAM\par
+----------------------------\par
+This is quite a bit harder than using interrupts as it involves some math.  To make\par
+things even worse I will introduce you to some new operators that will make the pixels\par
+appear even faster.\par
+When you used interrupts to plot a pixel you were just giving the X,Y coordinates,\par
+when writing directly the the VRAM you can't do that.  Instead you have to find the\par
+offset of the X,Y location.  To do this you use the following equation:\par
+Offset = Y x 320 + X\par
+The segment is A000, which is were VRAM starts, so we get:\par
+A000:Y x 320 + X\par
+However computers hate multiplication as it is just repeated adding, which is slow.\par
+Let's break that equation down into different numers:\par
+A000:Y x 256 + Y x 64 + X\par
+or\par
+A000:Y x 2^8 + Y x 2^6 + X\par
+Notice how now we're working with base 2?  But how to we get the power of stuff?\par
+Using Shifts.  Shifting is a fairly simple concept.  There are two kinds of shifts,\par
+shift left and shift right.  When you shift a number, the CPU simply adds a zero to\par
+one end, depending on the shift that you used.  For example, say you want to shift\par
+256\par
+       256 = 100000000b\par
+Shift Left:  1000000000b\par
+       512 = 1000000000b\par
+Shift Right: 0100000000b\par
+       256 = 100000000b\par
+Shifts are equal to 2^n where N is the number shifted by.  So we can easily plug shifts\par
+into the previous equation.\par
+A000:Y SHL 8 + Y SHL 6 + X\par
+This is still analog.  Let's code that in assembly:\par
+\par
+SET_VSEGMENT:                       ;set up video segment\par
+    MOV AX,0A000h                   ;point ES to VGA segment\par
+    MOV ES,AX\par
+\par
+VALUES:                             ;various values used for plotting later on\par
+    MOV AX,100                      ;X location\par
+    MOV BX,100                      ;Y location\par
+\par
+GET_OFFSET:                         ;get offset of pixel location using X,Y\par
+    MOV DI,AX                       ;put X location into DI\par
+    MOV DX,BX                       ;and Y into DX\par
+    SHL BX,8                        ;Y * 2^8.  same as saying Y * 256\par
+    SHL DX,6                        ;Y * 2^8.  same as sayinh Y * 64\par
+    ADD DX,BX                       ;add the two together\par
+    ADD DI,BX                       ;and add the X location\par
+\par
+Now all we have to do is plot the pixel using the STOSB instruction.  The color of the\par
+pixel will be in AL.\par
+    MOV AL,4                        ;set color attributes\par
+    STOSB                           ;and store a byte\par
+\par
+So the whole code to plot a pixel by writing directly to the VRAM looks like this:\par
+\par
+MAIN SEGMENT\par
+     ASSUME CS:MAIN,ES:MAIN,DS:MAIN,SS:MAIN\par
+\par
+     ORG 100h\par
+\par
+START:\par
+    MOV AH,00h                      ;get into video mode.  00 = Set Video Mode\par
+    MOV AL,13h                      ;13h = 320x240x16\par
+    INT 10h\par
+\par
+SET_VSEGMENT:                       ;set up video segment\par
+    MOV AX,0A000h                   ;point ES to VGA segment\par
+    MOV ES,AX\par
+\par
+VALUES:                             ;various values used for plotting later on\par
+    MOV AX,100                      ;X location\par
+    MOV BX,100                      ;Y location\par
+\par
+GET_OFFSET:                         ;get offset of pixel location using X,Y\par
+    MOV DI,AX                       ;put X location into DI\par
+    MOV DX,BX                       ;and Y into DX\par
+    SHL BX,8                        ;Y * 2^8.  same as saying Y * 256\par
+    SHL DX,6                        ;Y * 2^8.  same as sayinh Y * 64\par
+    ADD DX,BX                       ;add the two together\par
+    ADD DI,BX                       ;and add the X location\par
+;this whole thing gives us the offset location of the pixel\par
+\par
+    MOV AL,4                        ;set color attributes\par
+    STOSB                           ;and store\par
+\par
+    XOR AX,AX                       ;wait for keypress\par
+    INT 16h\par
+\par
+    MOV AX,0003h                    ;switch to text mode\par
+    INT 10h\par
+\par
+    INT 20h                         ;and exit\par
+\par
+END START\par
+MAIN ENDS\par
+\par
+If you don't understand this yet, study the source code.  Remove all comments and add\par
+them yourself in your own words.  Know what each line does and why it does what it does.\par
+\par
+\par
+A line drawing program\par
+----------------------\par
+To finish up the graphics section I'm going to show you a little modification to the\par
+previous program to make it print a line instead of just a pixel.  All you have to do is\par
+repeat the pixel ploting procedure as many times as required.  It should be commented\par
+well enough, so I wont bother explaining it.\par
+\par
+MAIN SEGMENT\par
+     ASSUME CS:MAIN,ES:MAIN,DS:MAIN,SS:MAIN\par
+\par
+     ORG 100h\par
+\par
+START:\par
+    MOV AH,00h                      ;get into video mode.  00 = Set Video Mode\par
+    MOV AL,13h                      ;13h = 320x240x16\par
+    INT 10h\par
+\par
+SET_VSEGMENT:                       ;set up video segment\par
+    MOV AX,0A000h                   ;point ES to VGA segment\par
+    MOV ES,AX\par
+\par
+VALUES:                             ;various values used for plotting later on\par
+    MOV AX,100                      ;X location\par
+    MOV BX,100                      ;Y location\par
+    MOV CX,120                      ;length of line.  used for REP\par
+\par
+GET_OFFSET:                         ;get offset of pixel location using X,Y\par
+    MOV DI,AX                       ;put X location into DI\par
+    MOV DX,BX                       ;and Y into DX\par
+    SHL BX,8                        ;Y * 2^8.  same as saying Y * 256\par
+    SHL DX,6                        ;Y * 2^8.  same as sayinh Y * 64\par
+    ADD DX,BX                       ;add the two together\par
+    ADD DI,BX                       ;and add the X location\par
+;this whole thing gives us the offset location of the pixel\par
+\par
+    MOV AL,4                        ;set color attributes\par
+    REP STOSB                       ;and store 100 bytes, decrementing CX and\par
+                                    ;incrementing DI\par
+\par
+    XOR AX,AX                       ;wait for keypress\par
+    INT 16h\par
+\par
+    MOV AX,0003h                    ;switch to text mode\par
+    INT 10h\par
+\par
+    INT 20h                         ;and exit\par
+\par
+END START\par
+MAIN ENDS\par
+\par
+\par
+\par
+8.  Basics of File Operations\par
+=============================\par
+In the old days, DOS did not include interrupts that would handle file operations.  So\par
+programers had to use some complicated t3kn33kz to write/open files.  Today we don't\par
+have to do that anymore.  DOS includes quite a few interrupts to simplify this process.\par
+\par
+\par
+File Handles\par
+------------\par
+File handles are are numbers assigned to a file upon opening it.  Note that opening\par
+a file does not mean displaying it or reading it.  Take a look at the following code:\par
+\par
+MAIN SEGMENT\par
+     ASSUME CS:MAIN,DS:MAIN,SS:MAIN,ES:MAIN\par
+     ORG 100h\par
+\par
+START:\par
+     MOV AX,3D00h\par
+     LEA DX,FILENAME\par
+     INT 21h\par
+\par
+     JC ERROR\par
+\par
+     INT 20h\par
+\par
+ERROR:\par
+     MOV AH,09h\par
+     LEA DX,ERRORMSG\par
+     INT 21h\par
+\par
+     INT 20h\par
+\par
+FILENAME  DB 'TEST.TXT',0\par
+ERRORMSG  DB 'Unable to open [test.txt]$'\par
+MAIN ENDS\par
+END START\par
+\par
+If you have a file called test.txt in the current directory the program will simply\par
+quite.  If the file is missing it will display an error message.  So what's happening\par
+here?\par
+1.  We move 3D00h into AX.  This is a shorter way of saying:\par
+    MOV AH,3Dh\par
+    MOV AL,00h\par
+    3Dh is the interrupt 21h function for opening files.  The interrupt checks the AL\par
+    register to how it should open the file.  The value of AL is broken down into\par
+    the following:\par
+\par
+    Bit 0-2: Access mode\par
+    0 - Read\par
+    1 - Write\par
+    2 - Read/Write\par
+\par
+    Bit 3: Reserved (0)\par
+\par
+    Bit 4-6: Sharing Mode\par
+    0 - Compadibility\par
+    1 - Exclusiv\par
+    2 - Deny Write\par
+    3 - Deny Read\par
+    4 - Deny None\par
+\par
+    Bit 7: Inheritance Flag\par
+    0 - File is inherited by child processes\par
+    1 - Prive to current process\par
+\par
+    Don't worry too much about what all this means.  We will only use the Access mode\par
+    bit.\par
+2.  We load the address of the file name into DX.  Note that the filename has to be an\par
+    ASCIIZ string, meaning it is terminated with a NULL character (0).\par
+3.  We call interrupt 21h\par
+4.  If an error occured while opening the file, the carry flag is set and the error\par
+    code is returned in AX.  In this case we jump to the ERROR label.\par
+5.  If no error occured, the file handel is stored in AX.  Since we don't know what to\par
+    do with that yet, we terminate the program at this point.\par
+\par
+\par
+\par
+Reading files\par
+-------------\par
+Having optained the file handle of the file, we can now use the file.  For example\par
+read it.  When you use interrupt 21h's file read function, you have to set up the\par
+registers as follows:\par
+AH = 3Fh\par
+BX = File handle\par
+CX = Number of bytes to read\par
+DX = Pointer to buffer to put file contents in\par
+Than you simply print out that buffer using interrupt 21h's print string function.\par
+However notice how you have to specify the amount of data to read.  That's not good\par
+since most of the time we don't know how much data is in a file.  So we can use a\par
+little trick.  If an error occured, the error code is stored in AX.  The error code 0\par
+means that the program has encounter a EOF (End Of File).  So we can simply make a\par
+while loop that prints a single byte from the text as long as AX is not equal to zero.\par
+If it is, we know that the file ended and we can terminate the program.  Note that it\par
+is good coding practise to use interrupt 21h's function Close File to do just that.\par
+Here is the code for this thing:\par
+\par
+MAIN SEGMENT\par
+     ASSUME CS:MAIN,DS:MAIN,SS:MAIN,ES:MAIN\par
+     ORG 100h\par
+\par
+START:\par
+     MOV AX,3D00h\par
+     LEA DX,FILENAME\par
+     INT 21h\par
+\par
+     JC ERROR\par
+\par
+     MOV BX,AX\par
+\par
+READFILE:\par
+     MOV AH,3Fh\par
+     MOV CX,0001h\par
+     LEA DX,CHARACTER\par
+     INT 21h\par
+\par
+     CMP AX,000h\par
+     JE ENDPROGRAM\par
+\par
+     MOV AH,02h\par
+     MOV DL,CHARACTER\par
+     INT 21h\par
+\par
+     JMP READFILE\par
+\par
+ENDPROGRAM:\par
+     MOV AH,3Eh\par
+     INT 21h\par
+\par
+     INT 20h\par
+\par
+ERROR:\par
+     MOV AH,09h\par
+     LEA DX,ERRORMSG\par
+     INT 21h\par
+\par
+     INT 20h\par
+\par
+FILENAME  DB 'TEST.TXT',0\par
+ERRORMSG  DB 'Unable to open [test.txt]$'\par
+CHARACTER DB ?\par
+MAIN ENDS\par
+END START\par
+\par
+This is a fairly big piece of code, but you should be able to understand it.\par
+\par
+1.  We get the file handle using the method discussed in the previous chapter.\par
+2.  We move the file handle from AX into BX.  This is because interrupt 21h's\par
+    function to read a file requires the handle to be in BX.\par
+3.  We move 3Fh into AH, tells interrupt 21h that we want to read a file\par
+4.  CX contains the bytes to read, we only want one\par
+5.  The read byte is put into buffer that DX points to.  In this case its called\par
+    CHARACTER.  Notice how we set up CHARACTER is an unitialized variable.\par
+6.  We compare AX to 0, which it would be if a EOF is encountered.  If it is, we\par
+    end the program.\par
+7.  Otherwise we use interrupt 21h's function Print Character to print the character\par
+    in the buffer.  You should be familiar with that from previous chapters.\par
+8.  We return to the label READFILE to read another byte.\par
+9.  If EOF is encountered, we use function 3Eh to close the file and terminate the\par
+    program.\par
+\par
+\par
+\par
+Creating files\par
+--------------\par
+To create files you have to:\par
+1.  Create an empty file\par
+2.  Move a buffer into the file handle\par
+The following code will do that for us:\par
+\par
+MAIN SEGMENT\par
+     ASSUME CS:MAIN,DS:MAIN,ES:MAIN,SS:MAIN\par
+\par
+     ORG 100h\par
+\par
+START:\par
+     MOV AH,3Ch\par
+     XOR CX,CX\par
+     MOV DX,OFFSET FILE_NAME\par
+     INT 21h\par
+\par
+     JC ERROR1\par
+\par
+     MOV BX,AX\par
+     MOV AH,40h\par
+     MOV CX,9\par
+     MOV DX,OFFSET SHIT\par
+     INT 21h\par
+\par
+     JC ERROR\par
+\par
+     INT 20h\par
+\par
+ERROR:\par
+     MOV AH,09h\par
+     MOV DX,OFFSET ERROR_WRITING\par
+     INT 21h\par
+     INT 20h\par
+\par
+ERROR1:\par
+     MOV AH,09h\par
+     MOV DX,OFFSET ERROR_CREATING\par
+     INT 21h\par
+     INT 20h\par
+\par
+FILE_NAME       db "blow.me",0\par
+SHIT            db "123456789"\par
+ERROR_WRITING   db "error writing to file$"\par
+ERROR_CREATING  db "error creating file$"\par
+MAIN ENDS\par
+END START\par
+\par
+\par
+1.  We create the file using function 3Ch.  Register have to be set up like this:\par
+    CX - Type of file.  0 - normal, 1 - Read Only, 2 - Hidden\par
+    DX - Name of the file.  Has to be an ASCIIZ string.\par
+    This function returns the file handle of the new file in AX.\par
+2.  We check for an error, and jump of necessary\par
+3.  We move the file handle from AX into BX\par
+4.  And choose interrupt 21h's function Write File (40h).  For this function we need\par
+    the registers set up  like this:\par
+    BX - File Handle\par
+    CX - File size to write (9 in our case)\par
+    DX - Points to buffer to be written\par
+5.  We check for an error, if so we jump, otherwise we terminate the program.\par
+\par
+\par
+Search operations\par
+-----------------\par
+In assembly you have two search functions at your disposal, Search First and Search\par
+Next.  Out of those to search first is the more complicated one.  As the name implies,\par
+Search Next can only be done after a Search First function.  So first thing we do to\par
+search for a file is set up a Search First routine.  The register have to be setup as\par
+follows:\par
+AH - 4Eh\par
+CL - File Attributes\par
+DX - Pointer to ASCIIZ path/file name\par
+The file attributes are set up in a wierd way, and I will not get into those.  It's\par
+enough for you to know that we will be using 6h, which is a normal file.  Well actually\par
+DOS will read 6h as 00000110, and each bit has a different meaning.\par
+This function will return an error in AX.  If AX is zero the search was successful,\par
+otherwise we know it wasn't.  If it found the files to search for, DOS will setup\par
+a block of memory 43 bytes long in the DTA.  DTA stands for Disk Transfer Area and for\par
+now it's enough to think of it as a "scratch pad" for DOS.  In this tutorial I will\par
+not get into reading it, but it doesn't hurt telling you what these 43 byte contain:\par
+0  - 21: Reserved for the Find Next function.  This saves us from having to do the\par
+         setup again.\par
+21 - 22: Attributes of the file found\par
+22 - 24: Time the file found was created\par
+24 - 26: Date the file found was created\par
+26 - 30: Size of the file found (in bytes)\par
+30 - 43: File name of the file found.\par
+\par
+So our Search First function will look like this:\par
+SEARCH:\par
+    MOV DX,OFFSET FILE_NAME\par
+    MOV CL,6h\par
+    MOV AH,4Eh\par
+    INT 21h\par
+    OR  AL,AL\par
+    JNZ NOT_FOUND\par
+Notice how we use a bitwise operator instead of a CMP?  Bitwise operations are insanly\par
+fast, and CoMParing 2 values is bascily subtracting which is slower.  Remember how OR\par
+works?\par
+0 OR 0 = 0\par
+1 OR 0 = 1\par
+0 OR 1 = 1\par
+1 OR 1 = 1\par
+So OR AL,AL will only return 0 if every single bit in AL is 0.  So if it doesn't return\par
+0, we know that it contains an error code and the search failed.  We wont bother\par
+checking what the error code is, we just jump to a label that will display an error\par
+message.  If the search was successful we move on to the Search Next function to check\par
+if anymore files meet our describtion.  Search Next is a fairly easy function.  All we\par
+have to do is move 4Fh into AH and call int 21h.\par
+FOUND:\par
+    MOV Ah,4Fh\par
+    INT 21h\par
+    OR AL,AL\par
+    JNZ ONE_FILE\par
+This code will perform the Search Next function, and if it fails jump to the label\par
+ONE_FILE.  But what happens if it found another file?  Well we could do another\par
+Search Next function.\par
+MORE_FOUND:\par
+    MOV AH,4Fh\par
+    INT 21h\par
+    OR AL,AL\par
+    JNZ MORE_FILES_MSG\par
+This will check if yet another file is found.  Now we should implement a way of knowing\par
+how many files we found.  We can do so by setting a register to 1 after the Search First\par
+function was successful, and incremeant it each time it finds another file.  So lets\par
+put all this together and create a program that will search for a file, search again\par
+if it found it and start a loop that keeps searching for files and keeps track of how\par
+many it found:\par
+\par
+MAIN SEGMENT\par
+     ASSUME CS:MAIN,DS:MAIN,ES:MAIN,SS:MAIN\par
+\par
+     ORG 100h\par
+\par
+SEARCH:\par
+    MOV DX,OFFSET FILE_NAME\par
+    MOV CL,6h\par
+    MOV AH,4Eh\par
+    INT 21h\par
+    OR AL,AL\par
+    JNZ NOT_FOUND\par
+\par
+FOUND:\par
+    MOV CL,1                 ;the counter that keeps track of how many files we found\par
+    MOV Ah,4Fh\par
+    INT 21h\par
+    OR AL,AL\par
+    JNZ ONE_FILE\par
+\par
+MORE_FOUND:\par
+    INC CL                   ;here we increment it\par
+    MOV AH,4Fh\par
+    INT 21h\par
+    OR AL,AL\par
+    JNZ MORE_FILES_MSG\par
+    JMP MORE_FOUND\par
+\par
+MORE_FILES_MSG:\par
+    MOV AH,02h\par
+    OR  CL,30h               ;convert counter to number (see blow)\par
+    MOV DL,CL                ;and display it.\par
+    INT 21h\par
+\par
+    MOV AH,9h\par
+    MOV DX,OFFSET MORE_FILES\par
+    INT 21h\par
+    INT 20h\par
+\par
+ONE_FILE:\par
+    MOV AH,9h\par
+    MOV DX,OFFSET FILE_FOUND\par
+    INT 21h\par
+    INT 20h\par
+\par
+NOT_FOUND:\par
+    MOV AH,9h\par
+    MOV DX,OFFSET FILE_NOT_FOUND\par
+    INT 21h\par
+    INT 20h\par
+\par
+\par
+MORE_FILES     DB " FILES FOUND",10,13,'$'\par
+FILE_NOT_FOUND DB "FILE NOT FOUND",10,13,'$'\par
+FILE_FOUND     DB "1 FILE FOUND",10,13,'$'\par
+FILE_NAME      DB "*.AWC",0                   ;this is the file we search for\par
+\par
+MAIN ENDS\par
+END SEARCH\par
+\par
+\par
+Returns:\par
+FILE NOT FOUND\par
+If not files with extension .AWC are found\par
+1 FILE FOUND\par
+If the current directory contains 1 file with the extension .AWC\par
+X FILES FOUND\par
+If more than one file with extension .AWC was found.  X stands for the number of\par
+files found.  Remember how function 2h will print the ASCII value of a hex number?\par
+Well we don't really want that.  So to convert it to a number we OR it with 30h.\par
+That's because if you look at an ASCII chart you'll notice that the numeric value\par
+of a ASCII number is always 30h more than the hex number.  For example, The number\par
+5 is equal to 35h, 6 is 36h, etc.  So to convert it we OR it with 30h:\par
+ 5h = 000101\par
+30h = 000110\par
+35h = 110101     (ASCII Value: "5")\par
+\par
+ 6h = 000110\par
+30h = 110000\par
+36h = 110110     (ASCII Value: "6")\par
+\par
+etc.\par
+\par
+Exercises:\par
+1.  Create a program that will display how many files are in the current directory\par
+2.  Create a program that will create a new file, write something to it, close it,\par
+    open it, and read its contents.\par
+\par
+\par
+\par
+\par
+Basics of Win32\par
+===============\par
+\par
+\par
+Introduction\par
+------------\par
+I didn't want to include this as I absolutly HATE microsoft, but I guess I have to face\par
+the fact that it sadly took over all other good operating systems and people have\par
+started to switch to it.  This chapter will be quite a bit different from the previous\par
+ones as Win32 programing is not really low level.  Basicly all you're doing is making\par
+calls to internal windows .DLL files.  But the most signicant differance is the fact\par
+that you will be working in Protected Mode.  This is the mode a briefly mentioned where\par
+you have a 4 gig limit instead of the old 64k you've been working with so far.  I\par
+won't heavily get into what protected mode is and does as that is out of the scope of\par
+this tutorial (my next asm tutorial will though), but you will need to refer back to\par
+.EXE file layout I talked about in chapter 3.\par
+\par
+\par
+Tools\par
+-----\par
+Well first of all you will have to download a new assembler.  That's because my version\par
+of TASM is older and doesn't support Win32.  So for this chapter get yourself a copy of\par
+MASM.  That's an assembler by microsoft that has now become freeware.  Why didn't I\par
+mention MASM before since it's free?   Well the only thing MASM is now good for is Win32\par
+programing.  TASM uses something called IDEAL mode which is a much better way of\par
+programing in assembly.  MASM uses MASM mode which quite frankly blows.  Get MASM from:\par
+\par
+Download and install it, than move on to the next section\par
+\par
+\par
+\par
+A Message Box\par
+-------------\par
+First of all you have to get familiar with the program layout:\par
+\par
+386\par
+.MODEL Flat, STDCALL\par
+\par
+.DATA\par
+\par
+.DATA?\par
+\par
+.CONST\par
+\par
+.CODE\par
+\par
+LABEL:\par
+\par
+END LABEL\par
+\par
+This should look fairly familiar to you.  If it doesn't, let's go over it again:\par
+\par
+386  -  This declares the processor type to use.  You can also use 4 and 586, but\par
+        for the sake of backwards compadibility you should stick with 386 unless you\par
+        have to use something higher.\par
+\par
+.MODEL FLAT, STDCALL  -  This declares the memory model to use.  In Win32 program you\par
+                         don't have the choices you did before anymore, FLAT is the only\par
+                         one.  The STDCALL tells the assembler how to pass parameters.\par
+                         Don't worry about what that means just yet, you will most\par
+                         likely never use anything buy STDCALL in Win32 programming as\par
+                         there is only 1 instruction that needs a different one (C).\par
+\par
+.DATA  -  All your initialized data should go in here\par
+\par
+.DATA?  -  All your uninitialized data should go here\par
+\par
+.CONSTS  -  Constants go here\par
+\par
+.CODE  -  And your code goes here\par
+\par
+LABEL:  -  Just like before, you have to define a starting label\par
+\par
+END LABEL  -  And END it\par
+\par
+\par
+Now I'm gonna ask you to take a different look at this whole assembly thing.  So far you\par
+have been manipulating memory and the CPU, with Win32 you manipulate memory and Windows\par
+components.  I'm sure you know what Include files are, files that will be included with\par
+your program when you compile it.  Well in Win32 programing you're using windows include\par
+files in the form of DLLs.  These files are known as Application Programming Interface\par
+or API for short.  For example, Kernel32.dll, User32.dll, gdi32.dll are APIs.  Again,\par
+I won't bother getting into details on how APIs work.  Assuming you have included all\par
+the .DLL files you need, you call specific Win32 functions in the following format:\par
+\par
+INVOKE expression,arguments\par
+\par
+So for example, to exit a program by making a call to the exit function you do:\par
+\par
+INVOKE ExitProcess,0\par
+\par
+So let's make a program that does just that, exits:\par
+\par
+\par
+\par
+386\par
+.MODEL Flat, STDCALL\par
+option casemap:none                             ;turn case sensitivity on\par
+include masm32includewindows.inc             ;the include files that we need\par
+include masm32includekernel32.inc\par
+includelib masm32libkernel32.lib\par
+.DATA\par
+.CODE\par
+\par
+START:\par
+INVOKE ExitProcess,0\par
+END START\par
+\par
+To get an .EXE out of this, get into your MASM directory and then into BIN.  Then\par
+assemble with:\par
+ml  /c  /coff  /Cp filename.asm\par
+And link with:\par
+link /SUBSYSTEM:WINDOWS  /LIBPATH:c:masm32lib  filename.obj\par
+This will get you a file called filename.exe, run it and ph33r.\par
+Now lets make this into a message box.  We use the INVOKE command again, but instead\par
+of using the ExitProcess function, we use MessageBox.\par
+\par
+INVOKE MessageBox, 0, OFFSET MsgBoxText, OFFSET MsgBoxCaption, MB_OK\par
+\par
+Let's disect this thing:\par
+MessageBox tells windows what function we want, and add a 0, just like we did with\par
+ExitProcess.  This is done because all ANSI strings in windows must be terminated with a\par
+0.  Next we put the location of MsgBoxText in there.  This is done just like you would\par
+do it using INT 21h, OFFSET LOCATION.  We do the same with MsgBoxCaption and finally\par
+specify what kind of message box we want.  In this case MB_OK is a constant representing\par
+the familiar box where you can only press Ok.  Usually this would be a number, but we're\par
+including a file that contains defintions of them.  So how did I know what goes where?\par
+A Win32 refrence will tell you.  We also have to define MsgBoxText and MsgBoxCaption.\par
+We do this the way we always did:\par
+MsgBoxCaption DB "ph33r b1ll g473z!",0\par
+MsgBoxText    DB "Yes, I ph33r",0\par
+\par
+So throwing it all together, the code would look like this:\par
+\par
+.386\par
+.MODEL FLAT,stdcall\par
+option casemap:none\par
+include masm32includewindows.inc\par
+include masm32includekernel32.inc\par
+includelib masm32libkernel32.lib\par
+include masm32includeuser32.inc\par
+includelib masm32libuser32.lib\par
+\par
+.DATA\par
+MsgBoxCaption DB "ph33r b1ll g473z!",0\par
+MsgBoxText    DB "Yes, eYe ph33r",0\par
+\par
+.CODE\par
+START:\par
+INVOKE MessageBox, 0, OFFSET MsgBoxText, OFFSET MsgBoxCaption, MB_OK\par
+INVOKE ExitProcess, 0\par
+END START\par
+\par
+NOTE:  Instead of offset you could have use ADDR.  ADDR does basicly the same, but it\par
+       can handle forward refrences and OFFSET can't.  In other words, if you would have\par
+       declared MsgBoxCaption and MsgBoxText after you use them (INVOKE.....), using\par
+       OFFSET would return an error.  So you should get the habbit of using ADDR\par
+       instead of Win32.\par
+\par
+Now assemble and link with:\par
+ml  /c  /coff  /Cp filename.asm\par
+link /SUBSYSTEM:WINDOWS  /LIBPATH:c:masm32lib  filename.obj\par
+By the way, you should have made a .bat file by now that does this for you.  If you\par
+haven't, make a file containing the following lines and save it as whatever.bat:\par
+@echo off\par
+ml  /c  /coff  /Cp %1.asm\par
+link /SUBSYSTEM:WINDOWS  /LIBPATH:c:masm32lib  %1.obj\par
+\par
+\par
+\par
+A Window\par
+--------\par
+As I said, I hate Win32 programming, so I'm thinking of scratching this part as it's\par
+quite a bit more complex than a message box.  E-mail me with your opinion, if enough\par
+people think I should do it, I will.  So far I have recieved no E-mail of any kind.\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+Appendix A:\par
+Resources\par
+=========\par
+\par
+http://awc.rejects.net\par
+  My homepage, check the sk00lingz and k0d3 sections.  Also, this is where you will find\par
+  the newest version of this and other tutorials by myself.  So check it out as some of\par
+  the other sites that have this tutorial might not be updating it regularly.\par
+\par
+http://www.intel.com\par
+  Good selection of white papers on intel's CPUs\par
+\par
+http://www.borland.com\par
+  Homepage of the makers of TASM\par
+\par
+http://asmjournal.freeservers.com/\par
+  Assembly E-Zine.  Very good.  Also has a few links to other assembly sites, which\par
+  than link to even more, which link to still more....\par
+\par
+http://www.sandpile.org/\par
+  Good info on hardware programming\par
+\par
+http://webster.cs.ucr.edu/Page_asm/ArtofAssembly/ArtofAsm.html\par
+  Very good book on assembly, although it's MASM specific, most t3kn33kz apply to\par
+  TASM as well.\par
+\par
+http://grail.cba.csuohio.edu/~somos/asmx86.html\par
+  Assembly links\par
+\par
+http://www.cs.cmu.edu/afs/cs.cmu.edu/user/ralf/pub/WWW/\par
+  Ralph Brown's website.  He made a huge listing of interrupts, go there now!\par
+\par
+http://www.packetstorm.securify.com/papers.html\par
+  Has a few links to ASM related shit, mostly other shit though.  Kick ass site.\par
+\par
+http://www.crackstore.com\par
+  Has a shitload of tutorials on cracking and some on assembly.\par
+\par
+http://www.coderz.net\par
+  Very good site for virus related shit.  They also host tons of other good sites.\par
+  If you're into or planning on making viruses, check em out.\par
+\par
+htt://code.box.sk\par
+  Don't have too much on assembly, but some is better than nothing.  Great site for\par
+  other programming related resources though.\par
+\par
+http://sennaspy.8m.com/\par
+  Nice site with some cool source code on it.  Including DOS 6.22, Quake 1/2/3, and\par
+  various versions of the Award BIOS.\par
+\par
+http://www.fastsoftware.com/index.htm\par
+  Has some cool stuff, but is MASM specific.  Still worth checking out though\par
+\par
+http://www.ice-digga.com/programming/\par
+  A few tutorials, mainly on multimedia.  Including SoundBlaster programming and\par
+  2D/3D graphics\par
+\par
+http://www.text-files.org/\par
+  Kick ass site by RedPriest from #HackPhreak and Condemned.  Stilll under construction\par
+  but already has thousands of text files on everything computer.  I'll be uploading\par
+  all my assembly resources there as well.  ph33r it!\par
+\par
+http://www.coderz.net/29a/29a-home.html\par
+  One of the great sites hosted by Coderz.net.  29A is a virus coding group, and their\par
+  E-Zine is one of the best around, not just for virus writers.  To give you a hint,\par
+  issue 8 consists of 8 megs of tutorials.\par
+\par
+http://www.mandrag0re.net/\par
+  Great guy who has helped me alot.  His site has lots of source code on everything from\par
+  viruses in Linux and DOS to various exploits, all done in pure assembly.\par
+\par
+http://bobrich.lexitech.com/\par
+  More assembly shit.\par
+\par
+http://www.x86.org/\par
+  Great hardware site.  Has lots of shit on undocumented x86 shit, and even CPU exploits\par
+\par
+http://www.programmersheaven.com/\par
+  Also a nice site.  Their assembly section has lots of tutorials, sample source code,\par
+  and libraries.\par
+\par
+\par
+\par
+\par
+Appendix B:\par
+Credits, Contact information, Other shit\par
+========================================\par
+\par
+Credits\par
+-------\par
+First and foremost I would like to thank all assembly programmers out there who have\par
+helped people like me by sharing what they have discovered in form of books, text\par
+files, and sample source code.\par
+\par
+Special thanks to:\par
+cozgedal  -  For his occasional "kick ass"\par
+rpc       -  For always helping me with shit, ph33r him\par
+zcyl      -  See previous\par
+#unholy   -  It just 0wnz\par
+\par
+People who have "beta tested" this thing:\par
+snider\par
+cozgedal\par
+\par
+Other cool people who have helped me with various things (some without knowing it):\par
+skin_dot, moJoe, lindex, RedPriest\par
+\par
+\par
+Contact information\par
+-------------------\par
+E-Mail : fu@ckz.org\par
+Website: http://awc.rejects.net\par
+ICQ    : 42439352\par
+IRC    : irc.ckz.org in #Security/#Unholy/#Computers\par
+\par
+\par
+Other shit\par
+----------\par
+If you find a mistake (technical, speling, etc) contact me asap\par
+\par
+I need feedback!  If you have comments please direct them to the e-mail address above.\par
+Constructive negative comments are welcome, but if you just wanna bitch to me try\par
+e-mailing root@microsoft.com instead.  After all, that's what microsoft is there for.\par
+\par
+If you made use of this tutorial, please contact me as well.  I wanna see what people\par
+have done with this.\par
+\par
+If you plan to make commercial use of this tutorial (yeah right), contact me.\par
+\par
+If you fuck up your computer as a result of this tutorial, don't blame me.  All code\par
+has been tested and works great, but I cannot be held responsible for anything that\par
+happens to you as a result of using this information.\par
+\par
+You may freely distribute this text as long as you don't change anything.  If there's\par
+something you think should be changed, contact me first.\par
+\par
+And finally, I'm already working on the sequel to this tutorial.  If you didn't get\par
+enough of assembly, check it out.  Might take a while to get done though.  It will cover\par
+shit like:\par
+Multi-dimensional Arrays\par
+Structures\par
+Code optimization\par
+Macros\par
+Procedures and functions\par
+Reading and Writing directly to sectors\par
+Protected Mode\par
+Multi-Tasking in DOS (well kinda)\par
+OOP (Object Orientated Paradigm)\par
+\par
+\par
+Some final words:\par
+The key to mastering assembly is LOTS of practise!  Don't worry if you don't understand\par
+half of the stuff I talked about here.  Put this thing aside and just make lots and lots\par
+of little programs.  If they don't work, debug them, even if that takes you all night or\par
+longer.  Than come back to this.  And don't bother trying to find help.  There are only\par
+very few people who know assembly, and if you can figure it out yourself you learn more.\par
+By the way, 4 months after I first opened up a text file on assembly my tasm directory\par
+contains 93 working .asm files coded by myself.  On average that's almost 1 program\par
+a day.  Remember, you don't have to start coding something big, as long as you code\par
+_something_!\par
+Don't expect to learn everything in this tutorial within a few days, I would say that\par
+if you can do it in 4 months or so you are doing great.\par
+\par
+\par
+Quote of the month:\par
+The only good is knowledge and the only evil ignorance.\par
+                                        - Socrates\par
+\par
+EOF\par
+\pard\f2\par
+}
+ 

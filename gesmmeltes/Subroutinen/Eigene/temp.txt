@@ -1,0 +1,8 @@
+ausweichcode:
+
+
+3E 1F		ld a,1F
+EA 02 CF		ld (CF02),a
+21 00 40
+cd 5F 32
+c9		ret

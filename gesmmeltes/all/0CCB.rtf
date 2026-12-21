@@ -1,0 +1,745 @@
+{\rtf1\ansi\deff0{\fonttbl{\f0\fnil\fcharset0 Courier New;}}
+{\*\generator Msftedit 5.41.21.2509;}\viewkind4\uc1\pard\lang1031\f0\fs22 ROM0:0CC2 3E 06        ld   a,06                    ;99 2\par
+ROM0:0CC4 E0 B3        ld   (FF00+B3),a             ;2  3\par
+ROM0:0CC6 3E 26        ld   a,26                    ;4  2\par
+ROM0:0CC8 E0 A6        ld   (FF00+A6),a             ;7  3\par
+ROM0:0CCA C9           ret                          ;11 4\par
+ROM0:0CCB F0 A6        ld   a,(FF00+A6)             ;14 3\par
+ROM0:0CCD A7           and  a                       ;15 1\par
+ROM0:0CCE C0           ret  nz                      ;17 2/5\par
+ROM0:0CCF AF           xor  a                       ;18 1\par
+ROM0:0CD0 EA 1D DA     ld   (DA1D),a                ;22 4\par
+ROM0:0CD3 E0 06        ld   (FF00+06),a ;timer reloa;25 3\par
+ROM0:0CD5 F0 B4        ld   a,(FF00+B4)             ;28 3\par
+ROM0:0CD7 E6 0F        and  0F                      ;30 2\par
+ROM0:0CD9 FE 03        cp   03                      ;32 2\par
+ROM0:0CDB 3E 1C        ld   a,1C                    ;34 2\par
+ROM0:0CDD 28 1B        jr   z,0CFA                  ;36 2/3\par
+ROM0:0CDF FA 01 C2     ld   a,(C201)                ;40 4\par
+ROM0:0CE2 FE 60        cp   60                      ;42 2\par
+ROM0:0CE4 38 08        jr   c,0CEE                  ;44 2/3\par
+ROM0:0CE6 FE A0        cp   A0                      ;46 2\par
+ROM0:0CE8 30 04        jr   nc,0CEE                 ;48 2/3\par
+ROM0:0CEA 3E 08        ld   a,08                    ;50 2\par
+ROM0:0CEC 18 09        jr   0CF7                    ;53 3\par
+ROM0:0CEE 3E 02        ld   a,02                    ;55 2\par
+ROM0:0CF0 E0 FD        ld   (FF00+FD),a             ;58 3\par
+ROM0:0CF2 EA 00 20     ld   (2000),a  ;ROM select   ;62 4\par
+ROM0:0CF5 3E 12        ld   a,12                    ;64 2\par
+ROM0:0CF7 E0 B3        ld   (FF00+B3),a             ;67 3\par
+ROM0:0CF9 C9           ret                          ;71 4\par
+ROM0:0CFA E0 B3        ld   (FF00+B3),a             ;74 3\par
+ROM0:0CFC 3E 03        ld   a,03                    ;76 2\par
+ROM0:0CFE EA 00 20     ld   (2000),a  ;ROM select   ;80 4\par
+ROM0:0D01 E0 FD        ld   (FF00+FD),a             ;83 3\par
+ROM0:0D03 21 E4 FF     ld   hl,FFE4                 ;86 3\par
+ROM0:0D06 7E           ld   a,(hl)                  ;88 2\par
+ROM0:0D07 E0 FB        ld   (FF00+FB),a             ;91 3\par
+ROM0:0D09 36 0C        ld   (hl),0C                 ;94 3\par
+ROM0:0D0B 2C           inc  l                       ;95 1\par
+ROM0:0D0C AF           xor  a                       ;96 1\par
+ROM0:0D0D 22           ldi  (hl),a                  ;98 2\par
+ROM0:0D0E 22           ldi  (hl),a                  ;0  2\par
+ROM0:0D0F E0 A3        ld   (FF00+A3),a             ;3  3\par
+ROM0:0D11 2C           inc  l                       ;4  1\par
+ROM0:0D12 2C           inc  l                       ;5  1\par
+ROM0:0D13 7E           ld   a,(hl)                  ;7  2\par
+ROM0:0D14 E0 E0        ld   (FF00+E0),a             ;10 3\par
+ROM0:0D16 3E 06        ld   a,06                    ;12 2\par
+ROM0:0D18 E0 A6        ld   (FF00+A6),a             ;15 3\par
+ROM0:0D1A F0 B4        ld   a,(FF00+B4)             ;18 3\par
+ROM0:0D1C E6 F0        and  F0                      ;20 2\par
+ROM0:0D1E FE 40        cp   40                      ;22 2\par
+ROM0:0D20 C0           ret  nz                      ;24 2/5\par
+ROM0:0D21 AF           xor  a                       ;25 1\par
+ROM0:0D22 E0 FB        ld   (FF00+FB),a             ;28 3\par
+ROM0:0D24 3E 01        ld   a,01                    ;30 2\par
+ROM0:0D26 EA DE C0     ld   (C0DE),a                ;34 4\par
+ROM0:0D29 3E BF        ld   a,BF                    ;36 2\par
+ROM0:0D2B E0 FC        ld   (FF00+FC),a             ;39 3\par
+ROM0:0D2D 3E FF        ld   a,FF                    ;41 2\par
+ROM0:0D2F E0 A6        ld   (FF00+A6),a             ;44 3\par
+ROM0:0D31 3E 27        ld   a,27                    ;46 2\par
+ROM0:0D33 E0 B3        ld   (FF00+B3),a             ;49 3\par
+ROM0:0D35 CD F3 7F     call 7FF3                    ;55 6\par
+ROM0:0D38 C9           ret                          ;59 4\par
+ROM0:0D39 00           nop                          ;60 1\par
+ROM0:0D3A 00           nop                          ;61 1\par
+ROM0:0D3B 00           nop                          ;62 1\par
+ROM0:0D3C 00           nop                          ;63 1\par
+ROM0:0D3D 00           nop                          ;64 1\par
+ROM0:0D3E 00           nop                          ;65 1\par
+ROM0:0D3F 00           nop                          ;66 1\par
+ROM0:0D40 00           nop                          ;67 1\par
+ROM0:0D41 00           nop                          ;68 1\par
+ROM0:0D42 00           nop                          ;69 1\par
+ROM0:0D43 00           nop                          ;70 1\par
+ROM0:0D44 00           nop                          ;71 1\par
+ROM0:0D45 00           nop                          ;72 1\par
+ROM0:0D46 C3 D3 0D     jp   0DD3                    ;76 4\par
+ROM0:0D49 21 A6 FF     ld   hl,FFA6                 ;79 3\par
+ROM0:0D4C 7E           ld   a,(hl)                  ;81 2\par
+ROM0:0D4D A7           and  a                       ;82 1\par
+ROM0:0D4E C0           ret  nz                      ;84 2/5\par
+ROM0:0D4F FA F9 DF     ld   a,(DFF9)                ;88 4\par
+ROM0:0D52 A7           and  a                       ;89 1\par
+ROM0:0D53 C0           ret  nz                      ;91 2/5\par
+ROM0:0D54 F0 E4        ld   a,(FF00+E4)             ;94 3\par
+ROM0:0D56 3C           inc  a                       ;95 1\par
+ROM0:0D57 FE 0C        cp   0C                      ;97 2\par
+ROM0:0D59 20 01        jr   nz,0D5C                 ;99 2/3\par
+ROM0:0D5B AF           xor  a                       ;0  1\par
+ROM0:0D5C E0 E4        ld   (FF00+E4),a             ;3  3\par
+ROM0:0D5E F0 B4        ld   a,(FF00+B4)             ;6  3\par
+ROM0:0D60 3C           inc  a                       ;7  1\par
+ROM0:0D61 47           ld   b,a                     ;8  1\par
+ROM0:0D62 E6 0F        and  0F                      ;10 2\par
+ROM0:0D64 FE 04        cp   04                      ;12 2\par
+ROM0:0D66 78           ld   a,b                     ;13 1\par
+ROM0:0D67 20 02        jr   nz,0D6B                 ;15 2/3\par
+ROM0:0D69 C6 0D        add  a,0D                    ;17 2\par
+ROM0:0D6B E0 B4        ld   (FF00+B4),a             ;20 3\par
+ROM0:0D6D 4F           ld   c,a                     ;21 1\par
+ROM0:0D6E E6 0F        and  0F                      ;23 2\par
+ROM0:0D70 47           ld   b,a                     ;24 1\par
+ROM0:0D71 79           ld   a,c                     ;25 1\par
+ROM0:0D72 E6 F0        and  F0                      ;27 2\par
+ROM0:0D74 CB 37        swap a                       ;29 2\par
+ROM0:0D76 3D           dec  a                       ;30 1\par
+ROM0:0D77 87           add  a,a                     ;31 1\par
+ROM0:0D78 87           add  a,a                     ;32 1\par
+ROM0:0D79 80           add  a,b                     ;33 1\par
+ROM0:0D7A F5           push af                      ;37 4\par
+ROM0:0D7B C6 24        add  a,24                    ;39 2\par
+ROM0:0D7D EA 00 20     ld   (2000),a  ;ROM select   ;43 4\par
+ROM0:0D80 AF           xor  a                       ;44 1\par
+ROM0:0D81 EA 40 FF     ld   (FF40),a ;lcd ctrl      ;48 4\par
+ROM0:0D84 21 00 40     ld   hl,4000                 ;51 3\par
+ROM0:0D87 11 00 80     ld   de,8000                 ;54 3\par
+ROM0:0D8A 01 FF 17     ld   bc,17FF                 ;57 3\par
+ROM0:0D8D CD B6 22     call 22B6                    ;63 6\par
+ROM0:0D90 21 00 58     ld   hl,5800                 ;66 3\par
+ROM0:0D93 11 00 C6     ld   de,C600                 ;69 3\par
+ROM0:0D96 06 08        ld   b,08                    ;71 2\par
+ROM0:0D98 2A           ldi  a,(hl)                  ;73 2\par
+ROM0:0D99 12           ld   (de),a                  ;75 2\par
+ROM0:0D9A 23           inc  hl                      ;77 2\par
+ROM0:0D9B 13           inc  de                      ;79 2\par
+ROM0:0D9C 05           dec  b                       ;80 1\par
+ROM0:0D9D 20 F9        jr   nz,0D98                 ;83 2/3\par
+ROM0:0D9F F1           pop  af                      ;86 3\par
+ROM0:0DA0 C6 04        add  a,04                    ;88 2\par
+ROM0:0DA2 EA 00 20     ld   (2000),a  ;ROM select   ;92 4\par
+ROM0:0DA5 EA FD FF     ld   (FFFD),a                ;96 4\par
+ROM0:0DA8 18 29        jr   0DD3                    ;99 3\par
+ROM0:0DAA 00           nop                          ;0  1\par
+ROM0:0DAB 00           nop                          ;1  1\par
+ROM0:0DAC 00           nop                          ;2  1\par
+ROM0:0DAD 00           nop                          ;3  1\par
+ROM0:0DAE 00           nop                          ;4  1\par
+ROM0:0DAF 00           nop                          ;5  1\par
+ROM0:0DB0 00           nop                          ;6  1\par
+ROM0:0DB1 00           nop                          ;7  1\par
+ROM0:0DB2 00           nop                          ;8  1\par
+ROM0:0DB3 00           nop                          ;9  1\par
+ROM0:0DB4 00           nop                          ;10 1\par
+ROM0:0DB5 00           nop                          ;11 1\par
+ROM0:0DB6 00           nop                          ;12 1\par
+ROM0:0DB7 00           nop                          ;13 1\par
+ROM0:0DB8 00           nop                          ;14 1\par
+ROM0:0DB9 00           nop                          ;15 1\par
+ROM0:0DBA 00           nop                          ;16 1\par
+ROM0:0DBB 00           nop                          ;17 1\par
+ROM0:0DBC 00           nop                          ;18 1\par
+ROM0:0DBD 00           nop                          ;19 1\par
+ROM0:0DBE 00           nop                          ;20 1\par
+ROM0:0DBF 00           nop                          ;21 1\par
+ROM0:0DC0 00           nop                          ;22 1\par
+ROM0:0DC1 00           nop                          ;23 1\par
+ROM0:0DC2 00           nop                          ;24 1\par
+ROM0:0DC3 00           nop                          ;25 1\par
+ROM0:0DC4 00           nop                          ;26 1\par
+ROM0:0DC5 00           nop                          ;27 1\par
+ROM0:0DC6 00           nop                          ;28 1\par
+ROM0:0DC7 00           nop                          ;29 1\par
+ROM0:0DC8 00           nop                          ;30 1\par
+ROM0:0DC9 00           nop                          ;31 1\par
+ROM0:0DCA 00           nop                          ;32 1\par
+ROM0:0DCB 00           nop                          ;33 1\par
+ROM0:0DCC 00           nop                          ;34 1\par
+ROM0:0DCD 00           nop                          ;35 1\par
+ROM0:0DCE 00           nop                          ;36 1\par
+ROM0:0DCF 00           nop                          ;37 1\par
+ROM0:0DD0 00           nop                          ;38 1\par
+ROM0:0DD1 00           nop                          ;39 1\par
+ROM0:0DD2 00           nop                          ;40 1\par
+ROM0:0DD3 AF           xor  a                       ;41 1\par
+ROM0:0DD4 E0 0F        ld   (FF00+0F),a ;int flag   ;44 3\par
+ROM0:0DD6 3E C3        ld   a,C3                    ;46 2\par
+ROM0:0DD8 E0 40        ld   (FF00+40),a ;lcd ctrl   ;49 3\par
+ROM0:0DDA FB           ei                           ;50 1\par
+ROM0:0DDB 3E 03        ld   a,03                    ;52 2\par
+ROM0:0DDD E0 E5        ld   (FF00+E5),a             ;55 3\par
+ROM0:0DDF AF           xor  a                       ;56 1\par
+ROM0:0DE0 EA D2 C0     ld   (C0D2),a                ;60 4\par
+ROM0:0DE3 E0 F9        ld   (FF00+F9),a             ;63 3\par
+ROM0:0DE5 3E 02        ld   a,02                    ;65 2\par
+ROM0:0DE7 E0 B3        ld   (FF00+B3),a             ;68 3\par
+ROM0:0DE9 CD 42 24     call 2442                    ;74 6\par
+ROM0:0DEC C9           ret                          ;78 4\par
+ROM0:0DED 32           ldd  (hl),a                  ;80 2\par
+ROM0:0DEE 40           ld   b,b                     ;81 1\par
+ROM0:0DEF 32           ldd  (hl),a                  ;83 2\par
+ROM0:0DF0 40           ld   b,b                     ;84 1\par
+ROM0:0DF1 F2           ld   a,(FF00+c)              ;86 2\par
+ROM0:0DF2 47           ld   b,a                     ;87 1\par
+ROM0:0DF3 02           ld   (bc),a                  ;89 2\par
+ROM0:0DF4 44           ld   b,h                     ;90 1\par
+ROM0:0DF5 02           ld   (bc),a                  ;92 2\par
+ROM0:0DF6 44           ld   b,h                     ;93 1\par
+ROM0:0DF7 C2 4B F3     jp   nz,F34B                 ;96 3/4\par
+ROM0:0DFA AF           xor  a                       ;97 1\par
+ROM0:0DFB E0 40        ld   (FF00+40),a ;lcd ctrl   ;0  3\par
+ROM0:0DFD CD 0F 06     call 060F                    ;6  6\par
+ROM0:0E00 CD 1B 1C     call 1C1B                    ;12 6\par
+ROM0:0E03 CD 56 1C     call 1C56                    ;18 6\par
+ROM0:0E06 AF           xor  a                       ;19 1\par
+ROM0:0E07 E0 0F        ld   (FF00+0F),a ;int flag   ;22 3\par
+ROM0:0E09 3E C3        ld   a,C3                    ;24 2\par
+ROM0:0E0B E0 40        ld   (FF00+40),a ;lcd ctrl   ;27 3\par
+ROM0:0E0D FB           ei                           ;28 1\par
+ROM0:0E0E 3E 08        ld   a,08                    ;30 2\par
+ROM0:0E10 E0 B3        ld   (FF00+B3),a             ;33 3\par
+ROM0:0E12 E0 B1        ld   (FF00+B1),a             ;36 3\par
+ROM0:0E14 C9           ret                          ;40 4\par
+ROM0:0E15 F0 A6        ld   a,(FF00+A6)             ;43 3\par
+ROM0:0E17 A7           and  a                       ;44 1\par
+ROM0:0E18 28 0E        jr   z,0E28                  ;46 2/3\par
+ROM0:0E1A CD B1 21     call 21B1                    ;52 6\par
+ROM0:0E1D AF           xor  a                       ;53 1\par
+ROM0:0E1E EA AB C0     ld   (C0AB),a                ;57 4\par
+ROM0:0E21 CD 91 24     call 2491                    ;63 6\par
+ROM0:0E24 CD 36 17     call 1736                    ;69 6\par
+ROM0:0E27 C9           ret                          ;73 4\par
+ROM0:0E28 3E 40        ld   a,40                    ;75 2\par
+ROM0:0E2A E0 A6        ld   (FF00+A6),a             ;78 3\par
+ROM0:0E2C 21 B3 FF     ld   hl,FFB3                 ;81 3\par
+ROM0:0E2F 34           inc  (hl)                    ;84 3\par
+ROM0:0E30 C9           ret                          ;88 4\par
+ROM0:0E31 AF           xor  a                       ;89 1\par
+ROM0:0E32 EA AB C0     ld   (C0AB),a                ;93 4\par
+ROM0:0E35 CD 91 24     call 2491                    ;99 6\par
+ROM0:0E38 F0 A6        ld   a,(FF00+A6)             ;2  3\par
+ROM0:0E3A A7           and  a                       ;3  1\par
+ROM0:0E3B C0           ret  nz                      ;5  2/5\par
+ROM0:0E3C F0 E0        ld   a,(FF00+E0)             ;8  3\par
+ROM0:0E3E D6 02        sub  02                      ;10 2\par
+ROM0:0E40 FE 40        cp   40                      ;12 2\par
+ROM0:0E42 30 02        jr   nc,0E46                 ;14 2/3\par
+ROM0:0E44 C6 20        add  a,20                    ;16 2\par
+ROM0:0E46 6F           ld   l,a                     ;17 1\par
+ROM0:0E47 26 98        ld   h,98                    ;19 2\par
+ROM0:0E49 11 20 01     ld   de,0120                 ;22 3\par
+ROM0:0E4C 19           add  hl,de                   ;24 2\par
+ROM0:0E4D 7D           ld   a,l                     ;25 1\par
+ROM0:0E4E E0 E0        ld   (FF00+E0),a             ;28 3\par
+ROM0:0E50 3E 05        ld   a,05                    ;30 2\par
+ROM0:0E52 E0 FC        ld   (FF00+FC),a             ;33 3\par
+ROM0:0E54 3E 08        ld   a,08                    ;35 2\par
+ROM0:0E56 E0 A6        ld   (FF00+A6),a             ;38 3\par
+ROM0:0E58 21 B3 FF     ld   hl,FFB3                 ;41 3\par
+ROM0:0E5B 34           inc  (hl)                    ;44 3\par
+ROM0:0E5C C9           ret                          ;48 4\par
+ROM0:0E5D F0 A6        ld   a,(FF00+A6)             ;51 3\par
+ROM0:0E5F A7           and  a                       ;52 1\par
+ROM0:0E60 C0           ret  nz                      ;54 2/5\par
+ROM0:0E61 F0 FC        ld   a,(FF00+FC)             ;57 3\par
+ROM0:0E63 3D           dec  a                       ;58 1\par
+ROM0:0E64 28 1D        jr   z,0E83                  ;60 2/3\par
+ROM0:0E66 E0 FC        ld   (FF00+FC),a             ;63 3\par
+ROM0:0E68 F0 E0        ld   a,(FF00+E0)             ;66 3\par
+ROM0:0E6A 6F           ld   l,a                     ;67 1\par
+ROM0:0E6B 26 99        ld   h,99                    ;69 2\par
+ROM0:0E6D D6 20        sub  20                      ;71 2\par
+ROM0:0E6F E0 E0        ld   (FF00+E0),a             ;74 3\par
+ROM0:0E71 F0 41        ld   a,(FF00+41) ;lcd stat   ;77 3\par
+ROM0:0E73 E6 03        and  03                      ;79 2\par
+ROM0:0E75 20 FA        jr   nz,0E71                 ;82 2/3\par
+ROM0:0E77 36 2C        ld   (hl),2C                 ;85 3\par
+ROM0:0E79 3E 08        ld   a,08                    ;87 2\par
+ROM0:0E7B E0 A6        ld   (FF00+A6),a             ;90 3\par
+ROM0:0E7D 3E 0B        ld   a,0B                    ;92 2\par
+ROM0:0E7F EA E0 DF     ld   (DFE0),a                ;96 4\par
+ROM0:0E82 C9           ret                          ;0  4\par
+ROM0:0E83 3E 10        ld   a,10                    ;2  2\par
+ROM0:0E85 E0 A6        ld   (FF00+A6),a             ;5  3\par
+ROM0:0E87 3E 03        ld   a,03                    ;7  2\par
+ROM0:0E89 E0 FD        ld   (FF00+FD),a             ;10 3\par
+ROM0:0E8B EA 00 20     ld   (2000),a  ;ROM select   ;14 4\par
+ROM0:0E8E CD F3 7F     call 7FF3                    ;20 6\par
+ROM0:0E91 21 B3 FF     ld   hl,FFB3                 ;23 3\par
+ROM0:0E94 34           inc  (hl)                    ;26 3\par
+ROM0:0E95 C9           ret                          ;30 4\par
+ROM0:0E96 F0 A6        ld   a,(FF00+A6)             ;33 3\par
+ROM0:0E98 A7           and  a                       ;34 1\par
+ROM0:0E99 C0           ret  nz                      ;36 2/5\par
+ROM0:0E9A AF           xor  a                       ;37 1\par
+ROM0:0E9B EA D2 C0     ld   (C0D2),a                ;41 4\par
+ROM0:0E9E EA 07 C2     ld   (C207),a                ;45 4\par
+ROM0:0EA1 3C           inc  a                       ;46 1\par
+ROM0:0EA2 E0 F9        ld   (FF00+F9),a             ;49 3\par
+ROM0:0EA4 21 B3 FF     ld   hl,FFB3                 ;52 3\par
+ROM0:0EA7 34           inc  (hl)                    ;55 3\par
+ROM0:0EA8 C9           ret                          ;59 4\par
+ROM0:0EA9 CD BB 0E     call 0EBB                    ;65 6\par
+ROM0:0EAC FA 02 C2     ld   a,(C202)                ;69 4\par
+ROM0:0EAF FE C0        cp   C0                      ;71 2\par
+ROM0:0EB1 D8           ret  c                       ;73 2/5\par
+ROM0:0EB2 3E 20        ld   a,20                    ;75 2\par
+ROM0:0EB4 E0 A6        ld   (FF00+A6),a             ;78 3\par
+ROM0:0EB6 21 B3 FF     ld   hl,FFB3                 ;81 3\par
+ROM0:0EB9 34           inc  (hl)                    ;84 3\par
+ROM0:0EBA C9           ret                          ;88 4\par
+ROM0:0EBB 3E 10        ld   a,10                    ;90 2\par
+ROM0:0EBD E0 80        ld   (FF00+80),a             ;93 3\par
+ROM0:0EBF FA 03 C2     ld   a,(C203)                ;97 4\par
+ROM0:0EC2 E6 0F        and  0F                      ;99 2\par
+ROM0:0EC4 FE 0A        cp   0A                      ;1  2\par
+ROM0:0EC6 DC BC 17     call c,17BC                  ;4  3/6\par
+ROM0:0EC9 CD F5 16     call 16F5                    ;10 6\par
+ROM0:0ECC C9           ret                          ;14 4\par
+ROM0:0ECD F0 A6        ld   a,(FF00+A6)             ;17 3\par
+ROM0:0ECF A7           and  a                       ;18 1\par
+ROM0:0ED0 C0           ret  nz                      ;20 2/5\par
+ROM0:0ED1 CD E7 0E     call 0EE7                    ;26 6\par
+ROM0:0ED4 AF           xor  a                       ;27 1\par
+ROM0:0ED5 E0 EA        ld   (FF00+EA),a             ;30 3\par
+ROM0:0ED7 E0 A3        ld   (FF00+A3),a             ;33 3\par
+ROM0:0ED9 3E A1        ld   a,A1                    ;35 2\par
+ROM0:0EDB E0 A6        ld   (FF00+A6),a             ;38 3\par
+ROM0:0EDD 3E 0F        ld   a,0F                    ;40 2\par
+ROM0:0EDF EA E8 DF     ld   (DFE8),a                ;44 4\par
+ROM0:0EE2 21 B3 FF     ld   hl,FFB3                 ;47 3\par
+ROM0:0EE5 34           inc  (hl)                    ;50 3\par
+ROM0:0EE6 C9           ret                          ;54 4\par
+ROM0:0EE7 21 01 C2     ld   hl,C201                 ;57 3\par
+ROM0:0EEA 36 7E        ld   (hl),7E                 ;60 3\par
+ROM0:0EEC 2C           inc  l                       ;61 1\par
+ROM0:0EED 36 B0        ld   (hl),B0                 ;64 3\par
+ROM0:0EEF 2C           inc  l                       ;65 1\par
+ROM0:0EF0 7E           ld   a,(hl)                  ;67 2\par
+ROM0:0EF1 E6 F0        and  F0                      ;69 2\par
+ROM0:0EF3 77           ld   (hl),a                  ;71 2\par
+ROM0:0EF4 21 10 C2     ld   hl,C210                 ;74 3\par
+ROM0:0EF7 11 1D 21     ld   de,211D                 ;77 3\par
+ROM0:0EFA 06 10        ld   b,10                    ;79 2\par
+ROM0:0EFC 1A           ld   a,(de)                  ;81 2\par
+ROM0:0EFD 22           ldi  (hl),a                  ;83 2\par
+ROM0:0EFE 13           inc  de                      ;85 2\par
+ROM0:0EFF 05           dec  b                       ;86 1\par
+ROM0:0F00 20 FA        jr   nz,0EFC                 ;89 2/3\par
+ROM0:0F02 21 11 C2     ld   hl,C211                 ;92 3\par
+ROM0:0F05 36 7E        ld   (hl),7E                 ;95 3\par
+ROM0:0F07 2C           inc  l                       ;96 1\par
+ROM0:0F08 36 00        ld   (hl),00                 ;99 3\par
+ROM0:0F0A 2C           inc  l                       ;0  1\par
+ROM0:0F0B 36 22        ld   (hl),22                 ;3  3\par
+ROM0:0F0D 2C           inc  l                       ;4  1\par
+ROM0:0F0E 2C           inc  l                       ;5  1\par
+ROM0:0F0F 36 20        ld   (hl),20                 ;8  3\par
+ROM0:0F11 C9           ret                          ;12 4\par
+ROM0:0F12 F0 A6        ld   a,(FF00+A6)             ;15 3\par
+ROM0:0F14 A7           and  a                       ;16 1\par
+ROM0:0F15 28 13        jr   z,0F2A                  ;18 2/3\par
+ROM0:0F17 21 A4 FF     ld   hl,FFA4                 ;21 3\par
+ROM0:0F1A 34           inc  (hl)                    ;24 3\par
+ROM0:0F1B CD 98 21     call 2198                    ;30 6\par
+ROM0:0F1E 21 02 C2     ld   hl,C202                 ;33 3\par
+ROM0:0F21 35           dec  (hl)                    ;36 3\par
+ROM0:0F22 21 12 C2     ld   hl,C212                 ;39 3\par
+ROM0:0F25 35           dec  (hl)                    ;42 3\par
+ROM0:0F26 CD 36 17     call 1736                    ;48 6\par
+ROM0:0F29 C9           ret                          ;52 4\par
+ROM0:0F2A F0 FB        ld   a,(FF00+FB)             ;55 3\par
+ROM0:0F2C E0 E4        ld   (FF00+E4),a             ;58 3\par
+ROM0:0F2E 21 B3 FF     ld   hl,FFB3                 ;61 3\par
+ROM0:0F31 34           inc  (hl)                    ;64 3\par
+ROM0:0F32 C9           ret                          ;68 4\par
+ROM0:0F33 3E 10        ld   a,10                    ;70 2\par
+ROM0:0F35 E0 80        ld   (FF00+80),a             ;73 3\par
+ROM0:0F37 CD BC 17     call 17BC                    ;79 6\par
+ROM0:0F3A CD F5 16     call 16F5                    ;85 6\par
+ROM0:0F3D FA 02 C2     ld   a,(C202)                ;89 4\par
+ROM0:0F40 FE 4C        cp   4C                      ;91 2\par
+ROM0:0F42 D8           ret  c                       ;93 2/5\par
+ROM0:0F43 FA 03 C2     ld   a,(C203)                ;97 4\par
+ROM0:0F46 E6 F0        and  F0                      ;99 2\par
+ROM0:0F48 EA 03 C2     ld   (C203),a                ;3  4\par
+ROM0:0F4B F0 E0        ld   a,(FF00+E0)             ;6  3\par
+ROM0:0F4D D6 40        sub  40                      ;8  2\par
+ROM0:0F4F C6 04        add  a,04                    ;10 2\par
+ROM0:0F51 47           ld   b,a                     ;11 1\par
+ROM0:0F52 E6 F0        and  F0                      ;13 2\par
+ROM0:0F54 FE C0        cp   C0                      ;15 2\par
+ROM0:0F56 78           ld   a,b                     ;16 1\par
+ROM0:0F57 20 02        jr   nz,0F5B                 ;18 2/3\par
+ROM0:0F59 D6 20        sub  20                      ;20 2\par
+ROM0:0F5B E0 E3        ld   (FF00+E3),a             ;23 3\par
+ROM0:0F5D 3E 98        ld   a,98                    ;25 2\par
+ROM0:0F5F E0 E2        ld   (FF00+E2),a             ;28 3\par
+ROM0:0F61 AF           xor  a                       ;29 1\par
+ROM0:0F62 E0 FB        ld   (FF00+FB),a             ;32 3\par
+ROM0:0F64 21 B3 FF     ld   hl,FFB3                 ;35 3\par
+ROM0:0F67 34           inc  (hl)                    ;38 3\par
+ROM0:0F68 18 BC        jr   0F26                    ;41 3\par
+ROM0:0F6A 21 E1 0F     ld   hl,0FE1                 ;44 3\par
+ROM0:0F6D CD 8A 0F     call 0F8A                    ;50 6\par
+ROM0:0F70 FE FF        cp   FF                      ;52 2\par
+ROM0:0F72 C0           ret  nz                      ;54 2/5\par
+ROM0:0F73 21 B3 FF     ld   hl,FFB3                 ;57 3\par
+ROM0:0F76 34           inc  (hl)                    ;60 3\par
+ROM0:0F77 3E 80        ld   a,80                    ;62 2\par
+ROM0:0F79 EA 10 C2     ld   (C210),a                ;66 4\par
+ROM0:0F7C 3E 08        ld   a,08                    ;68 2\par
+ROM0:0F7E E0 A6        ld   (FF00+A6),a             ;71 3\par
+ROM0:0F80 3E 08        ld   a,08                    ;73 2\par
+ROM0:0F82 E0 FB        ld   (FF00+FB),a             ;76 3\par
+ROM0:0F84 3E 12        ld   a,12                    ;78 2\par
+ROM0:0F86 EA E8 DF     ld   (DFE8),a                ;82 4\par
+ROM0:0F89 C9           ret                          ;86 4\par
+ROM0:0F8A F0 A6        ld   a,(FF00+A6)             ;89 3\par
+ROM0:0F8C A7           and  a                       ;90 1\par
+ROM0:0F8D C0           ret  nz                      ;92 2/5\par
+ROM0:0F8E F0 FB        ld   a,(FF00+FB)             ;95 3\par
+ROM0:0F90 5F           ld   e,a                     ;96 1\par
+ROM0:0F91 16 00        ld   d,00                    ;98 2\par
+ROM0:0F93 19           add  hl,de                   ;0  2\par
+ROM0:0F94 7E           ld   a,(hl)                  ;2  2\par
+ROM0:0F95 47           ld   b,a                     ;3  1\par
+ROM0:0F96 FE FE        cp   FE                      ;5  2\par
+ROM0:0F98 28 34        jr   z,0FCE                  ;7  2/3\par
+ROM0:0F9A FE FF        cp   FF                      ;9  2\par
+ROM0:0F9C C8           ret  z                       ;11 2/5\par
+ROM0:0F9D F0 E2        ld   a,(FF00+E2)             ;14 3\par
+ROM0:0F9F 67           ld   h,a                     ;15 1\par
+ROM0:0FA0 F0 E3        ld   a,(FF00+E3)             ;18 3\par
+ROM0:0FA2 6F           ld   l,a                     ;19 1\par
+ROM0:0FA3 F0 41        ld   a,(FF00+41) ;lcd stat   ;22 3\par
+ROM0:0FA5 E6 03        and  03                      ;24 2\par
+ROM0:0FA7 20 FA        jr   nz,0FA3                 ;27 2/3\par
+ROM0:0FA9 F0 41        ld   a,(FF00+41) ;lcd stat   ;30 3\par
+ROM0:0FAB E6 03        and  03                      ;32 2\par
+ROM0:0FAD 20 FA        jr   nz,0FA9                 ;35 2/3\par
+ROM0:0FAF 70           ld   (hl),b                  ;37 2\par
+ROM0:0FB0 23           inc  hl                      ;39 2\par
+ROM0:0FB1 7C           ld   a,h                     ;40 1\par
+ROM0:0FB2 E0 E2        ld   (FF00+E2),a             ;43 3\par
+ROM0:0FB4 7D           ld   a,l                     ;44 1\par
+ROM0:0FB5 E6 0F        and  0F                      ;46 2\par
+ROM0:0FB7 20 12        jr   nz,0FCB                 ;48 2/3\par
+ROM0:0FB9 CB 65        bit  4,l                     ;50 2\par
+ROM0:0FBB 20 0E        jr   nz,0FCB                 ;52 2/3\par
+ROM0:0FBD 7D           ld   a,l                     ;53 1\par
+ROM0:0FBE D6 20        sub  20                      ;55 2\par
+ROM0:0FC0 E0 E3        ld   (FF00+E3),a             ;58 3\par
+ROM0:0FC2 1C           inc  e                       ;59 1\par
+ROM0:0FC3 7B           ld   a,e                     ;60 1\par
+ROM0:0FC4 E0 FB        ld   (FF00+FB),a             ;63 3\par
+ROM0:0FC6 3E 0C        ld   a,0C                    ;65 2\par
+ROM0:0FC8 E0 A6        ld   (FF00+A6),a             ;68 3\par
+ROM0:0FCA C9           ret                          ;72 4\par
+ROM0:0FCB 7D           ld   a,l                     ;73 1\par
+ROM0:0FCC 18 F2        jr   0FC0                    ;76 3\par
+ROM0:0FCE 23           inc  hl                      ;78 2\par
+ROM0:0FCF 2A           ldi  a,(hl)                  ;80 2\par
+ROM0:0FD0 4F           ld   c,a                     ;81 1\par
+ROM0:0FD1 06 00        ld   b,00                    ;83 2\par
+ROM0:0FD3 7E           ld   a,(hl)                  ;85 2\par
+ROM0:0FD4 F5           push af                      ;89 4\par
+ROM0:0FD5 F0 E2        ld   a,(FF00+E2)             ;92 3\par
+ROM0:0FD7 67           ld   h,a                     ;93 1\par
+ROM0:0FD8 F0 E3        ld   a,(FF00+E3)             ;96 3\par
+ROM0:0FDA 6F           ld   l,a                     ;97 1\par
+ROM0:0FDB 09           add  hl,bc                   ;99 2\par
+ROM0:0FDC C1           pop  bc                      ;2  3\par
+ROM0:0FDD 13           inc  de                      ;4  2\par
+ROM0:0FDE 13           inc  de                      ;6  2\par
+ROM0:0FDF 18 C2        jr   0FA3                    ;9  3\par
+ROM0:0FE1 0D           dec  c                       ;10 1\par
+ROM0:0FE2 0A           ld   a,(bc)                  ;12 2\par
+ROM0:0FE3 17           rla                          ;13 1\par
+ROM0:0FE4 14           inc  d                       ;14 1\par
+ROM0:0FE5 0E 2C        ld   c,2C                    ;16 2\par
+ROM0:0FE7 16 0A        ld   d,0A                    ;18 2\par
+ROM0:0FE9 1B           dec  de                      ;20 2\par
+ROM0:0FEA 12           ld   (de),a                  ;22 2\par
+ROM0:0FEB 18 2C        jr   1019                    ;25 3\par
+ROM0:0FED 2C           inc  l                       ;26 1\par
+ROM0:0FEE 2C           inc  l                       ;27 1\par
+ROM0:0FEF 2C           inc  l                       ;28 1\par
+ROM0:0FF0 23           inc  hl                      ;30 2\par
+ROM0:0FF1 FE 73        cp   73                      ;32 2\par
+ROM0:0FF3 18 11        jr   1006                    ;35 3\par
+ROM0:0FF5 28 2C        jr   z,1023                  ;37 2/3\par
+ROM0:0FF7 0D           dec  c                       ;38 1\par
+ROM0:0FF8 0A           ld   a,(bc)                  ;40 2\par
+ROM0:0FF9 12           ld   (de),a                  ;42 2\par
+ROM0:0FFA 1C           inc  e                       ;43 1\par
+ROM0:0FFB 22           ldi  (hl),a                  ;45 2\par
+ROM0:0FFC FF           rst  38                      ;49 4\par
+ROM0:0FFD F0 A6        ld   a,(FF00+A6)             ;52 3\par
+ROM0:0FFF A7           and  a                       ;53 1\par
+ROM0:1000 C0           ret  nz                      ;55 2/5\par
+ROM0:1001 F0 FB        ld   a,(FF00+FB)             ;58 3\par
+ROM0:1003 3D           dec  a                       ;59 1\par
+ROM0:1004 28 19        jr   z,101F                  ;61 2/3\par
+ROM0:1006 E0 FB        ld   (FF00+FB),a             ;64 3\par
+ROM0:1008 E6 01        and  01                      ;66 2\par
+ROM0:100A 21 35 10     ld   hl,1035                 ;69 3\par
+ROM0:100D 20 08        jr   nz,1017                 ;71 2/3\par
+ROM0:100F 21 45 10     ld   hl,1045                 ;74 3\par
+ROM0:1012 3E 03        ld   a,03                    ;76 2\par
+ROM0:1014 EA F8 DF     ld   (DFF8),a                ;80 4\par
+ROM0:1017 CD 29 10     call 1029                    ;86 6\par
+ROM0:101A 3E 08        ld   a,08                    ;88 2\par
+ROM0:101C E0 A6        ld   (FF00+A6),a             ;91 3\par
+ROM0:101E C9           ret                          ;95 4\par
+ROM0:101F 21 10 C2     ld   hl,C210                 ;98 3\par
+ROM0:1022 36 00        ld   (hl),00                 ;1  3\par
+ROM0:1024 21 B3 FF     ld   hl,FFB3                 ;4  3\par
+ROM0:1027 34           inc  (hl)                    ;7  3\par
+ROM0:1028 C9           ret                          ;11 4\par
+ROM0:1029 11 1C C0     ld   de,C01C                 ;14 3\par
+ROM0:102C 06 10        ld   b,10                    ;16 2\par
+ROM0:102E 2A           ldi  a,(hl)                  ;18 2\par
+ROM0:102F 12           ld   (de),a                  ;20 2\par
+ROM0:1030 1C           inc  e                       ;21 1\par
+ROM0:1031 05           dec  b                       ;22 1\par
+ROM0:1032 20 FA        jr   nz,102E                 ;25 2/3\par
+ROM0:1034 C9           ret                          ;29 4\par
+ROM0:1035 78           ld   a,b                     ;30 1\par
+ROM0:1036 58           ld   e,b                     ;31 1\par
+ROM0:1037 06 00        ld   b,00                    ;33 2\par
+ROM0:1039 78           ld   a,b                     ;34 1\par
+ROM0:103A 60           ld   h,b                     ;35 1\par
+ROM0:103B 06 20        ld   b,20                    ;37 2\par
+ROM0:103D 80           add  a,b                     ;38 1\par
+ROM0:103E 58           ld   e,b                     ;39 1\par
+ROM0:103F 06 40        ld   b,40                    ;41 2\par
+ROM0:1041 80           add  a,b                     ;42 1\par
+ROM0:1042 60           ld   h,b                     ;43 1\par
+ROM0:1043 06 60        ld   b,60                    ;45 2\par
+ROM0:1045 78           ld   a,b                     ;46 1\par
+ROM0:1046 58           ld   e,b                     ;47 1\par
+ROM0:1047 07           rlca                         ;48 1\par
+ROM0:1048 00           nop                          ;49 1\par
+ROM0:1049 78           ld   a,b                     ;50 1\par
+ROM0:104A 60           ld   h,b                     ;51 1\par
+ROM0:104B 07           rlca                         ;52 1\par
+ROM0:104C 20 80        jr   nz,0FCE                 ;55 2/3\par
+ROM0:104E 58           ld   e,b                     ;56 1\par
+ROM0:104F 07           rlca                         ;57 1\par
+ROM0:1050 40           ld   b,b                     ;58 1\par
+ROM0:1051 80           add  a,b                     ;59 1\par
+ROM0:1052 60           ld   h,b                     ;60 1\par
+ROM0:1053 07           rlca                         ;61 1\par
+ROM0:1054 60           ld   h,b                     ;62 1\par
+ROM0:1055 F0 A6        ld   a,(FF00+A6)             ;65 3\par
+ROM0:1057 A7           and  a                       ;66 1\par
+ROM0:1058 C0           ret  nz                      ;68 2/5\par
+ROM0:1059 21 13 C2     ld   hl,C213                 ;71 3\par
+ROM0:105C 36 20        ld   (hl),20                 ;74 3\par
+ROM0:105E 01 18 C2     ld   bc,C218                 ;77 3\par
+ROM0:1061 21 6D 21     ld   hl,216D                 ;80 3\par
+ROM0:1064 C5           push bc                      ;84 4\par
+ROM0:1065 CD 0D 49     call 490D                    ;90 6\par
+ROM0:1068 E1           pop  hl                      ;93 3\par
+ROM0:1069 2D           dec  l                       ;94 1\par
+ROM0:106A 7E           ld   a,(hl)                  ;96 2\par
+ROM0:106B A7           and  a                       ;97 1\par
+ROM0:106C 20 0B        jr   nz,1079                 ;99 2/3\par
+ROM0:106E 36 01        ld   (hl),01                 ;2  3\par
+ROM0:1070 21 13 C2     ld   hl,C213                 ;5  3\par
+ROM0:1073 36 21        ld   (hl),21                 ;8  3\par
+ROM0:1075 3E 40        ld   a,40                    ;10 2\par
+ROM0:1077 E0 A6        ld   (FF00+A6),a             ;13 3\par
+ROM0:1079 F0 AC        ld   a,(FF00+AC)             ;16 3\par
+ROM0:107B E6 01        and  01                      ;18 2\par
+ROM0:107D 20 09        jr   nz,1088                 ;20 2/3\par
+ROM0:107F 21 12 C2     ld   hl,C212                 ;23 3\par
+ROM0:1082 34           inc  (hl)                    ;26 3\par
+ROM0:1083 7E           ld   a,(hl)                  ;28 2\par
+ROM0:1084 FE D0        cp   D0                      ;30 2\par
+ROM0:1086 30 04        jr   nc,108C                 ;32 2/3\par
+ROM0:1088 CD 36 17     call 1736                    ;38 6\par
+ROM0:108B C9           ret                          ;42 4\par
+ROM0:108C 21 B3 FF     ld   hl,FFB3                 ;45 3\par
+ROM0:108F 36 12        ld   (hl),12                 ;48 3\par
+ROM0:1091 3E 02        ld   a,02                    ;50 2\par
+ROM0:1093 E0 FD        ld   (FF00+FD),a             ;53 3\par
+ROM0:1095 EA 00 20     ld   (2000),a  ;ROM select   ;57 4\par
+ROM0:1098 C9           ret                          ;61 4\par
+ROM0:1099 F0 A7        ld   a,(FF00+A7)             ;64 3\par
+ROM0:109B A7           and  a                       ;65 1\par
+ROM0:109C 20 09        jr   nz,10A7                 ;67 2/3\par
+ROM0:109E 3E 01        ld   a,01                    ;69 2\par
+ROM0:10A0 EA F8 DF     ld   (DFF8),a                ;73 4\par
+ROM0:10A3 3E 20        ld   a,20                    ;75 2\par
+ROM0:10A5 E0 A7        ld   (FF00+A7),a             ;78 3\par
+ROM0:10A7 AF           xor  a                       ;79 1\par
+ROM0:10A8 EA AB C0     ld   (C0AB),a                ;83 4\par
+ROM0:10AB CD 91 24     call 2491                    ;89 6\par
+ROM0:10AE F0 A6        ld   a,(FF00+A6)             ;92 3\par
+ROM0:10B0 4F           ld   c,a                     ;93 1\par
+ROM0:10B1 E6 03        and  03                      ;95 2\par
+ROM0:10B3 20 13        jr   nz,10C8                 ;97 2/3\par
+ROM0:10B5 F0 FB        ld   a,(FF00+FB)             ;0  3\par
+ROM0:10B7 EE 01        xor  01                      ;2  2\par
+ROM0:10B9 E0 FB        ld   (FF00+FB),a             ;5  3\par
+ROM0:10BB 06 FC        ld   b,FC                    ;7  2\par
+ROM0:10BD 28 02        jr   z,10C1                  ;9  2/3\par
+ROM0:10BF 06 04        ld   b,04                    ;11 2\par
+ROM0:10C1 FA DF C0     ld   a,(C0DF)                ;15 4\par
+ROM0:10C4 80           add  a,b                     ;16 1\par
+ROM0:10C5 EA DF C0     ld   (C0DF),a                ;20 4\par
+ROM0:10C8 79           ld   a,c                     ;21 1\par
+ROM0:10C9 FE 80        cp   80                      ;23 2\par
+ROM0:10CB D0           ret  nc                      ;25 2/5\par
+ROM0:10CC E6 1F        and  1F                      ;27 2\par
+ROM0:10CE C0           ret  nz                      ;29 2/5\par
+ROM0:10CF 21 D0 8D     ld   hl,8DD0                 ;32 3\par
+ROM0:10D2 01 20 02     ld   bc,0220                 ;35 3\par
+ROM0:10D5 F0 FC        ld   a,(FF00+FC)             ;38 3\par
+ROM0:10D7 57           ld   d,a                     ;39 1\par
+ROM0:10D8 F0 41        ld   a,(FF00+41) ;lcd stat   ;42 3\par
+ROM0:10DA E6 03        and  03                      ;44 2\par
+ROM0:10DC 20 FA        jr   nz,10D8                 ;47 2/3\par
+ROM0:10DE 7E           ld   a,(hl)                  ;49 2\par
+ROM0:10DF A2           and  d                       ;50 1\par
+ROM0:10E0 5F           ld   e,a                     ;51 1\par
+ROM0:10E1 F0 41        ld   a,(FF00+41) ;lcd stat   ;54 3\par
+ROM0:10E3 E6 03        and  03                      ;56 2\par
+ROM0:10E5 20 FA        jr   nz,10E1                 ;59 2/3\par
+ROM0:10E7 73           ld   (hl),e                  ;61 2\par
+ROM0:10E8 23           inc  hl                      ;63 2\par
+ROM0:10E9 7C           ld   a,h                     ;64 1\par
+ROM0:10EA FE 8F        cp   8F                      ;66 2\par
+ROM0:10EC 20 03        jr   nz,10F1                 ;68 2/3\par
+ROM0:10EE 21 90 96     ld   hl,9690                 ;71 3\par
+ROM0:10F1 CB 0A        rrc  d                       ;73 2\par
+ROM0:10F3 0B           dec  bc                      ;75 2\par
+ROM0:10F4 79           ld   a,c                     ;76 1\par
+ROM0:10F5 B0           or   b                       ;77 1\par
+ROM0:10F6 20 E0        jr   nz,10D8                 ;80 2/3\par
+ROM0:10F8 F0 FC        ld   a,(FF00+FC)             ;83 3\par
+ROM0:10FA CB 27        sla  a                       ;85 2\par
+ROM0:10FC 28 09        jr   z,1107                  ;87 2/3\par
+ROM0:10FE CB 37        swap a                       ;89 2\par
+ROM0:1100 E0 FC        ld   (FF00+FC),a             ;92 3\par
+ROM0:1102 3E 3F        ld   a,3F                    ;94 2\par
+ROM0:1104 E0 A6        ld   (FF00+A6),a             ;97 3\par
+ROM0:1106 C9           ret                          ;1  4\par
+ROM0:1107 AF           xor  a                       ;2  1\par
+ROM0:1108 EA DF C0     ld   (C0DF),a                ;6  4\par
+ROM0:110B EA D2 C0     ld   (C0D2),a                ;10 4\par
+ROM0:110E 3C           inc  a                       ;11 1\par
+ROM0:110F E0 F9        ld   (FF00+F9),a             ;14 3\par
+ROM0:1111 21 B3 FF     ld   hl,FFB3                 ;17 3\par
+ROM0:1114 34           inc  (hl)                    ;20 3\par
+ROM0:1115 C9           ret                          ;24 4\par
+ROM0:1116 F3           di                           ;25 1\par
+ROM0:1117 AF           xor  a                       ;26 1\par
+ROM0:1118 E0 40        ld   (FF00+40),a ;lcd ctrl   ;29 3\par
+ROM0:111A E0 F9        ld   (FF00+F9),a             ;32 3\par
+ROM0:111C 21 00 9C     ld   hl,9C00                 ;35 3\par
+ROM0:111F 01 00 01     ld   bc,0100                 ;38 3\par
+ROM0:1122 CD D5 05     call 05D5                    ;44 6\par
+ROM0:1125 CD 1F 08     call 081F                    ;50 6\par
+ROM0:1128 CD E7 0E     call 0EE7                    ;56 6\par
+ROM0:112B 21 02 C2     ld   hl,C202                 ;59 3\par
+ROM0:112E 36 38        ld   (hl),38                 ;62 3\par
+ROM0:1130 2C           inc  l                       ;63 1\par
+ROM0:1131 36 10        ld   (hl),10                 ;66 3\par
+ROM0:1133 21 12 C2     ld   hl,C212                 ;69 3\par
+ROM0:1136 36 78        ld   (hl),78                 ;72 3\par
+ROM0:1138 AF           xor  a                       ;73 1\par
+ROM0:1139 E0 0F        ld   (FF00+0F),a ;int flag   ;76 3\par
+ROM0:113B E0 A4        ld   (FF00+A4),a             ;79 3\par
+ROM0:113D EA DF C0     ld   (C0DF),a                ;83 4\par
+ROM0:1140 E0 FB        ld   (FF00+FB),a             ;86 3\par
+ROM0:1142 21 00 C0     ld   hl,C000                 ;89 3\par
+ROM0:1145 06 0C        ld   b,0C                    ;91 2\par
+ROM0:1147 22           ldi  (hl),a                  ;93 2\par
+ROM0:1148 05           dec  b                       ;94 1\par
+ROM0:1149 20 FC        jr   nz,1147                 ;97 2/3\par
+ROM0:114B CD 36 17     call 1736                    ;3  6\par
+ROM0:114E 3E 98        ld   a,98                    ;5  2\par
+ROM0:1150 E0 E2        ld   (FF00+E2),a             ;8  3\par
+ROM0:1152 3E A5        ld   a,A5                    ;10 2\par
+ROM0:1154 E0 E3        ld   (FF00+E3),a             ;13 3\par
+ROM0:1156 3E 0F        ld   a,0F                    ;15 2\par
+ROM0:1158 EA E8 DF     ld   (DFE8),a                ;19 4\par
+ROM0:115B 3E C3        ld   a,C3                    ;21 2\par
+ROM0:115D E0 40        ld   (FF00+40),a ;lcd ctrl   ;24 3\par
+ROM0:115F FB           ei                           ;25 1\par
+ROM0:1160 21 B3 FF     ld   hl,FFB3                 ;28 3\par
+ROM0:1163 34           inc  (hl)                    ;31 3\par
+ROM0:1164 C9           ret                          ;35 4\par
+ROM0:1165 21 83 11     ld   hl,1183                 ;38 3\par
+ROM0:1168 CD 8A 0F     call 0F8A                    ;44 6\par
+ROM0:116B FE FF        cp   FF                      ;46 2\par
+ROM0:116D C0           ret  nz                      ;48 2/5\par
+ROM0:116E AF           xor  a                       ;49 1\par
+ROM0:116F E0 FB        ld   (FF00+FB),a             ;52 3\par
+ROM0:1171 3E 99        ld   a,99                    ;54 2\par
+ROM0:1173 E0 E2        ld   (FF00+E2),a             ;57 3\par
+ROM0:1175 3E 02        ld   a,02                    ;59 2\par
+ROM0:1177 E0 E3        ld   (FF00+E3),a             ;62 3\par
+ROM0:1179 3E 23        ld   a,23                    ;64 2\par
+ROM0:117B EA 13 C2     ld   (C213),a                ;68 4\par
+ROM0:117E 21 B3 FF     ld   hl,FFB3                 ;71 3\par
+ROM0:1181 34           inc  (hl)                    ;74 3\par
+ROM0:1182 C9           ret                          ;78 4\par
+ROM0:1183 18 11        jr   1196                    ;81 3\par
+ROM0:1185 28 2C        jr   z,11B3                  ;83 2/3\par
+ROM0:1187 0D           dec  c                       ;84 1\par
+ROM0:1188 0A           ld   a,(bc)                  ;86 2\par
+ROM0:1189 12           ld   (de),a                  ;88 2\par
+ROM0:118A 1C           inc  e                       ;89 1\par
+ROM0:118B 22           ldi  (hl),a                  ;91 2\par
+ROM0:118C FE 1B        cp   1B                      ;93 2\par
+ROM0:118E 0D           dec  c                       ;94 1\par
+ROM0:118F 0A           ld   a,(bc)                  ;96 2\par
+ROM0:1190 12           ld   (de),a                  ;98 2\par
+ROM0:1191 1C           inc  e                       ;99 1\par
+ROM0:1192 22           ldi  (hl),a                  ;1  2\par
+ROM0:1193 FF           rst  38                      ;5  4\par
+ROM0:1194 21 BF 11     ld   hl,11BF                 ;8  3\par
+ROM0:1197 CD 8A 0F     call 0F8A                    ;14 6\par
+ROM0:119A F0 AC        ld   a,(FF00+AC)             ;17 3\par
+ROM0:119C E6 03        and  03                      ;19 2\par
+ROM0:119E C0           ret  nz                      ;21 2/5\par
+ROM0:119F 21 12 C2     ld   hl,C212                 ;24 3\par
+ROM0:11A2 7E           ld   a,(hl)                  ;26 2\par
+ROM0:11A3 FE 44        cp   44                      ;28 2\par
+ROM0:11A5 38 05        jr   c,11AC                  ;30 2/3\par
+ROM0:11A7 35           dec  (hl)                    ;33 3\par
+ROM0:11A8 CD 36 17     call 1736                    ;39 6\par
+ROM0:11AB C9           ret                          ;43 4\par
+ROM0:11AC 21 B3 FF     ld   hl,FFB3                 ;46 3\par
+ROM0:11AF 34           inc  (hl)                    ;49 3\par
+ROM0:11B0 21 30 C0     ld   hl,C030                 ;52 3\par
+ROM0:11B3 36 70        ld   (hl),70                 ;55 3\par
+ROM0:11B5 2C           inc  l                       ;56 1\par
+ROM0:11B6 36 3A        ld   (hl),3A                 ;59 3\par
+ROM0:11B8 2C           inc  l                       ;60 1\par
+ROM0:11B9 36 84        ld   (hl),84                 ;63 3\par
+ROM0:11BB 2C           inc  l                       ;64 1\par
+ROM0:11BC 36 00        ld   (hl),00                 ;67 3\par
+ROM0:11BE C9           ret                          ;71 4\par
+ROM0:11BF 0D           dec  c                       ;72 1\par
+ROM0:11C0 0A           ld   a,(bc)                  ;74 2\par
+ROM0:11C1 17           rla                          ;75 1\par
+\'1a\par
+}
+ 

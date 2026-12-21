@@ -1,0 +1,777 @@
+Level übersicht laden:
+
+Tiles als einzel bmps laden:
+
+	aus level als einzeltiles catchen
+	in project arrangieren
+
+bmp aus screendata erstellen
+
+	in project
+
+fertig (erstmal)
+
+
+
+Umrechnen der Tilepalette:
+
+	Die YAchse zählt 8-F und dann erst 0-7.
+
+	x := € {0 - F};
+
+	y = (x + 8) % 16?
+
+	
+
+	Ich will das das Fenster immer das gesammte geöffnete level zeigt. Dafür muss ich das level in ein Graphic umwandeln.
+
+	Dies geschieht im Projekt selbst als methode.
+
+
+
+	jede änderung wird erst im project und dann im graphic ausgeführt.
+
+	Cool Klappt!
+
+	Next:
+
+	wenn ich auf das bild klicke muss er raffen in welchem screen ich bin und den dann ins fokusfenster laden.
+
+	Klappt auch alles. 
+
+	Ich habe jetzt über dem Screen einen Rechteckigen, gerasterten cursor, doch der ist etwas träge.
+	Vermutlich weil ich bei jeder änderung das ganze level neu reinlade.
+
+	Vorschlag:
+
+	Wenn ich über einem Tile bin ersetzt er nur dieses durch ein anderes und wieder zurück wenn ich über nem anderen bin oder draußen. 
+
+	Dafür muss ich zuerst das alte tile zwischenbuffern, das neue drüberschreiben und am ende wieder tauschen. Machen wir das.
+	
+	RÖHREN:
+
+	Bonus Screens müssen angezeigt werden können. 
+
+	Klappt!
+
+	Wenn ich im ScreenView vor den letzten 2 tiles auf eine Röhre klicke (0x70 oder tile rechts daneben) soll im screen viev ein fenster aufgehen mit folgendem inhalt:
+
+	Eine Mikrovorschau des screens inklusive rot markierter röhre 
+
+	ein fenster in dem man die bonusscreens durchskippen kann
+
+	ein drei screen strip in dem man die levelscreens durchskippen kann das beim current screen startet.
+
+
+You want to edit the red marked pipe in the entry-screen to the left? 
+Just choose a bonus room for it to lead to and a return-screen to return to from the bonus-room!
+
+
+Ok ... ich muss nochmal ordnen wie das Pipeedit ding zu funzen hat:
+
+Wenn ich auf eine Röhre im Screenwindow klicke wird automatisch ermittelt die wievielte röhre im level das ist und der pipeedit für genau diese röhre gestartet.
+
+Jede instanz von pipeedit erstellt zu anfang eine liste aller röhren im level und fokussiert auf die übergebene.
+
+An jeder röhre kann man ein und ausschalten ob sie bonus ist oder nicht.
+
+die genaue returnpos muss auch noch rein.
+
+und der entryscreenswitcher.
+
+Kleine overmap mit solid black, pipe red, rest white?
+
+
+Tiles:
+
+00 - 5F: BG
+
+60 - FF: Solid
+
+Ausnahmen und Sondertiles:
+
+5F: unsichtbarer ? block Nur von unten aktivierbar und nur wenn was drinn ist!!!
+62: Block nicht zerstörbar!!
+
+68, 69, 6A: Von unten nicht solid
+70: Röhre links
+71: röhre rechts
+7C: von uten nicht solid
+80: block zerstörbar // Kann Items nehmen!!
+81: ? block
+82: block zerstörbar
+E1: Levelende switch
+ED: Stachel
+F4: Münze
+FD: RESERVED!!! CANT BE USED!!!!
+
+
+Ok.... rollen wir das nochmal auf:
+
+Ich denke ich sollte am besten beim importieren des levels eine liste von allen Pipe tiles (0x70) erstellen die jeweils deren x und y pos enthält. Ausserdem soll noch gekennzeichnet sein ob die röhre begehbar ist oder nicht. Das wird dann beim röhrenimportieren vorgenommen.
+
+Nächstes Mal:
+
+EXIT BUTTON		DONE!
+
+return x y picker rein 		DONE!
+
+Nummer der verbleibenden röhren anzeigen	
+Levelscreen Nummer anzeigen		DONE!
+Bonusscreen Nummer anzeigen		DONE!
+Returnscreen Nummer anzeigen	DONE!
+Returnscreen XY anzeigen
+
+Dummyscreens machen mit "Pipe not set! Click SET to set it" oder so.	DONE!
+Dummyscreen machen mit "Pipe not set and you cant make any more!"		DONE!
+
+(evtl Standard kein-screen-drinn-background mit text drüber?)			DONE!
+
+SET / UNSET Reinbauen		DONE!
+
+Pipes nicht mehr der größe nach ordnen.		DONE!
+
+Panorama minimenü
+
+
+
+
+PipereturnXY: 
+	
+	x = 00: Mario X = -12
+	x = 08:	Mario X = -4
+
+
+	22.12.15:
+
+	Sprites!
+
+	Ok ich will die gegner rein. Möchte aber dafür doch gern wissen wo die im Rom gespeichert sind. Wie fang ich da am besten an?
+
+	Ich les erstma was ich über sprites im logbuch geschrieben habe. 
+
+
+	Also im logbuch spreche ich von der "seltsamen gegnerliste". Die habe ich gefunden. Der eintrag für den Chibibo ist bei 
+	08C247 gekennzeichnet als:
+
+	lebendig:	F8 00 F4 02 01 E2 F8 01 E3 FF
+	tod:		F8 02 00 EF EF EF F3 FF
+
+	Idee: Laut Logbuch sind die FX bytes header und danach wird der rest ausgelesen bis zum nächsten FX-byte.
+
+	hmmm ich pack mal mehr aus der liste hier hin. Hier ist übersichtlicher:
+
+	chibibo:		F8 00 F4 02 01 E2 F8 01 E1 FF
+	chibibo dead:	F8 02 00 EF EF EF F3 FF
+
+	Pakkun:			F0 20 F8 04 00 EF F6 00 10 EF 00 EF F8 05 EF F8 04 EF F8 05 EF F8 04 EF F8 05 EF F8 04 EF F0 22 10 EF 00 EF EF EF FF
+	Boulder:		F8 1F F4 02 00 EF EF F1 47 EF EF EF FF				
+
+	Nokobon:		F4 02 F8 06 01 E2 F8 07 E3 FF
+
+
+	F8 F0 F1 F2 F3 F4 F5 F6 F7 F9 FA FB FC FD 
+
+
+	EX-Bytes sind wartezeiten, das X wartet länger je größer es ist. Zwei hinternader warten dann doppelt so lange. Deshalb sieht man so oft EF!
+
+	F0:			Pakkun blume taucht damit auf und ab.....
+	F1: 		Spawnt die nachfolgenden entitys mittles entitynr.
+	F2:			//
+	F3:			change to.... byte after
+	F4:			Sichtbar bewegen B1 LN: Up speed; RN: Left speed; B2 LN pixels up (not EF); RN: pixels left 
+	F5:			spawnt entity mit nummer im folgenden byte
+	F6:			stoppt wenn mario extrem nah ist
+	F7:			Explode all enemies!!! ??? Acts as FF i think....
+	F8:			Change sprite
+	F9:			play noise sound: next byte = sound 1 - 4.
+	FA:			play mario sound: next byte = sound 1 - B.
+	FB:			
+	FC:			Entity floats down from hud and starts again at hud + the x value mario stepped forward.
+	FD:			play music:	next byte = sound 1-13.
+
+	Chibibo Ausformuliert:	
+
+		F8 00 F4 02 01 E2 F8 01 E1 FF
+
+		F8 00: 		Spritegrafik nr. 00
+		F4 02 01:	Bewege 1 Tile nach links mit tempo 2.
+		E2:			Warte 2.
+		F8 01:		Spritegrafik nr. 01
+		E1:			Warte 1.
+
+	Chibibo Dead:
+
+		F8 02 00 EF EF EF F3 FF
+
+		F8 02 00:	Spritegrafik nr. 02 gleiche position
+
+		EF EF EF:	Warte 3x F
+
+		F3:			Dispose
+
+
+	Pakkun:
+
+		F0 20 F8 04 00 EF F6 00 10 EF 00 EF F8 05 EF F8 04 EF F8 05 EF F8 04 EF F8 05 EF F8 04 EF F0 22 10 EF 00 EF EF EF FF
+
+		F0 20:	 	Abtauchen? Nur wen solid? 2 tiles runter?
+
+		F8 04 00:	Spritegrafik nr. 04 gleiche position
+
+		EF:			Warte F
+
+		F6:			Stop wenn mario beinahe horizontal kollidiert
+
+		00:			gleiche position 
+
+		01:			1 nach links??
+
+		EF:			Warte F
+
+		00:			gleiche position
+
+		EF:			Warte F
+
+		F8 05		Spritegrafik nr. 05 
+
+		EF:			Warte F
+
+		F8 04:		Spritegrafik nr. 04
+
+		EF:			Warte F
+
+		F8 05: 		Spritegrafik nr. 05
+
+		EF:			Warte F
+
+		F8 04:		Spritegrafik nr. 04
+
+		EF:			Warte F
+
+		F0 22 10:	Auftauchen??
+
+		EF:			Warte F
+
+		00:			gleiche Position
+
+		EF EF EF:	warte 3x EF
+	
+
+
+	Mit F7 drinn: 
+
+		F8 49 00 EF F9 04 F1 1B E8 10 EF E4 F9 04 F1 1B F0 22 10 EF E4 FF
+
+		F8 49		Sprite 49
+
+		00 			stay
+
+		EF 			wait
+
+		F9			
+
+		04 			
+
+		F1 			1B
+
+		E8
+
+		10
+
+		EF
+
+		E4
+
+		F9
+
+		04
+
+		F1
+		1B
+		F0
+
+		24.12.2015
+
+		Frohe Weihnachten!
+
+		Ich habe nach dieser übertriebenen Nacht vorgestern inklusive um 12 plötzlich arbeiten müssen den großteil des Gegnersystems entschlüsselt:
+
+		Des Gegner-Type-Byte eines Enemylist-Eintrages dient als Index der zu den Listen 1 und 2:
+
+			1. Die Enemy-Atribute-List. @ 8C000
+
+				Enthält in je 3 Bytes daten über Schwerkraftverhalten, umgang mit Kollisionen usw. für den jeweiligen Gegner.
+			
+			2. Die Enymy-Behaviour-Pointerlist. @ 8C180
+
+				Eine weitere Liste mit Pointern die auf jeweils eine FF-terminierte Liste zeigen, welche die verschiedenen Animationssequenzen der Enemys codieren. 
+
+			3.	Enemy-Behaviour-List @8C247
+
+				In jeder Animationssequenz taucht das Steuerbyte F8 auf, gefolgt von der nummer der verwendeten Tilegruppe. Diese Nummer ist Index einer weiteren Liste die derzeit noch in Rombank 1 steckt:
+
+			5.	Sprite-Tilegroup-Pointerlist @2FE2
+
+				Enthält pointer die zu den einzelnen Tilegroups führen:
+
+			6. 	Sprite-Tilegroup-List: @2D09
+
+				alle tiles die zu einem einzigen entity gehören. Also 1 bei chibibo, 2 bei pakkun und 4 bei der Spinne.
+
+
+
+commandbyte Bits in Sprite-Tielgroup-List:
+
+	0 	1 tile weiter rechts
+	1 	1 tile weiter links
+	2   1 tile weiter unten
+	3   1 tile weiter oben
+	4 	X-Flip
+	5 	Y-Flip
+	6 	behind solid
+	7   0 = this is command byte
+
+
+
+Ok... ich weis jetzt genug! 
+
+
+
+26.12.2015:
+
+Weis ich nicht! Ich verstehe die attribute-list ja noch nicht! Schau ich mir jetzt noch an.
+
+Byte 1:
+
+Bit
+
+	0 	1 flip x on gaps
+	1 	1 has weight
+	2 	1 horizontal noclip	
+	3 	1 stop on horizontal clip
+	4 	falls through floor after first jump
+	5 	slides with no animation after first jump
+	6 	
+	7 
+
+.... Ja reicht jetzt... bit 4 - 7 krieg ich noch raus aber das hat zeit.
+
+Erstmal muss ich jetzt auch den Tilegroupkrempel in rombank 23 packen. .. also muss nich aber ordnung ist ordnung. Dann hab ich richtig platz für code im ROM, Män!
+
+
+(//STIMMT NOCH NICHT! WIRD ETWAS WEITER UNTEN NOCHMAL VERÄNDERT!!!)
+8C000 - 8C15F Attribute Liste
+8C180 - 8C37F Tilegroup pointerlist
+
+8C380 - 8D37F Tilegroup list
+8D380 - 8D57F Behaviour pointerlist
+8D580 - 8FFFF Behaviour list
+
+So gemacht! 
+
+Jetzt muss ich aber auch alle pointer umleiten usw....
+
+Die einzige liste die noch am platz ist ist die attribute list. Die restlichen müssen umgeleitet werden.
+Fangen wir mit der tilegroup pointerlist an:
+
+Sie befindet sich im original bei 2FE2. Ich schau mal nach hl=2FE2
+
+Gefunden passiert genau einmal bei 25D2. Ich hoffe das wars dann auch schon dafür. Dann werd ich ma schauen in welcher rombank wir uns da befinden.
+
+Ok wie ich mir schon gedacht habe ist bank 5 offen wenn 25D2 ausgeführt wird. (Im ersten Level.) Ich muss also einen Bankchange machen. Das werd ich auch tun aber ich schau erstmal nach den ganzen anderen ob man da nicht vielleicht einen einzigen für alle machen kann.
+
+Das wird vermutlich klappen aber erstmal suchen wir uns wo die EnemyGroupPointerliste adressiert ist. 
+
+Nämlich bei 25D2. Setzen wir sie auf den neuen wert. (4180)
+
+Jetzt müssen die pointer selber geändert werden:
+
+... Ok! Es gibt ein Problem: Die Tilegrouplist sind leider 2 tilegrouplisten! In der Mitte fängt die einfach nochmal an.... mit kleinen veränderungen. Ich muss jetzt rausfinden was es damit auf sich hat.
+
+Gut, das hatte ich mir schon gedacht! Die erste liste ist für Sprites die nach rechts gucken und die zweite für sprites die nach links gucken. Dröseln wir den scheiß also auseinander.... soifz!
+
+8C000 - 8C15F Attribute Liste
+8C180 - 8C37F Tilegroup pointerlist 1
+8C480 - 8C57F Tilegroup pointerlist 2
+8C580 - 8D57F Tilegroup list
+8D580 - 8D77F Behaviour pointerlist
+8D780 - 8FFFF Behaviour list
+
+So passts! Allerdings habe ich eine leichte Sorge:
+
+Die liste folgt im original zwar 2x aufeinander, aber nur die 2. wird mit einem FF terminiert. So weit ich das im Rom sehe wird vorher entschieden welche liste gebrowst wird. Ich mach da mal n FF hin für den Fall... Wenn was spackt muss ich mich dann halt drann erinnern, dass es vielleicht daran liegt.
+
+Noch etwas was aufmerksamkeit verdient: Bei der 2. Liste sind am ende vor dem FF noch die werte 01 11. Ich weis nicht was das soll .. es ergibt keinen sinn. Möglicherweise gehören die garnicht zu der liste.
+
+Wenn man es im originalrom mit dem chibibo-pointer austauscht passiert nur scheiße. Ich lasse es raus inklusive FF.
+
+
+So jetzt die Behaviour pointerlist. Das hatten wir ja schonmal. Wo wurde die nochmal gelesen?
+
+Ok das passiert an 2653. Da steht jetzt 4181, ich mache 4580 draus.
+
+Huch! Den Rombankchange hatte ich ja ganz vergessen... Also gehen wir das mal durch:
+
+ Das sind die subroutinen in denen die daten gelesen werden:
+
+2648 	Behav
+24EF 	Group
+24EF	Attr
+
+Ok cewl! Beide Subs werden ausschließlich von Sub_2491 aufgerufen. Wenn ich hier am anfang und am Ende die romchanges mache könnte es klappern! Dann muss ich wohl die alten changes erstma wieder wech machen.
+
+Also wenn ich das richtig sehe brauche ich einen Romchange am Anfang von 2491 und zurück am ende und ausserdem einen in sub 2cBB vor call 3348 und danach wieder zurück.
+
+0K 2491 ist nur ein paar bytes lang und entählt ausschließlich aufrufe weiterer Subs. Ich werde sie neu schreiben und irgendwo hinpacken.
+
+Die alte sieht so aus:
+
+sub_2491:
+call    sub_249B
+call    sub_2648
+call    sub_2568
+ret
+
+Die neue so:
+
+sub_2D09:
+CD 75 33    call 	sub_3375
+CD 9B 24 	call    sub_249B
+CD 48 26  	call    sub_2648
+CD 68 25    call    sub_2568
+CD 53 17    call    sub_1753
+C9			
+
+So und jetzt muss ich alle verweise auf 2491 zu verweisen auf 2D09 machen.
+
+Done!
+
+Und jetzt die:
+
+sub_2CBB:
+push    hl
+ld      a, [hl]
+ld      d, 0
+ld      e, a
+rlca
+add     a, e
+rl      d
+ld      e, a
+ld      hl, $4000
+add     hl, de
+call    sub_33F8
+nop
+nop
+pop     hl
+inc     hl
+inc     hl
+inc     hl
+inc     hl
+ld      [hl], 0
+inc     hl
+inc     hl
+inc     hl
+ld      [hl], b
+inc     hl
+ld      [hl], 0
+inc     hl
+ld      [hl], 0
+inc     hl
+ld      [hl], d
+inc     hl
+inc     hl
+ld      [hl], a
+ret
+
+Da hab ich offensichtlich schonmal was gemacht. Die 2 nops deuten zumindest darauf hin. Und die kommen mir hart gelegen!
+
+Meine Variante:
+
+sub_2CBB:
+push    hl
+ld      a, [hl]
+ld      d, 0
+ld      e, a
+rlca
+add     a, e
+rl      d
+ld      e, a
+ld      hl, $4000
+add     hl, de
+call 	sub_3375
+call    sub_33F8
+call    sub_1753
+pop     hl
+inc     hl
+inc     hl
+inc     hl
+inc     hl
+ld      [hl], 0
+inc     hl
+inc     hl
+inc     hl
+ld      [hl], b
+inc     hl
+ld      [hl], 0
+inc     hl
+ld      [hl], 0
+inc     hl
+ld      [hl], d
+inc     hl
+inc     hl
+ld      [hl], a
+ret
+
+Ach mist ich doofie! Da hab ich doch glatt übersehen dass ich ja 6 und nicht 2 nops bräuchte. Aber: Glück im Unglück! Die Sub endet genau da wo meine eben eingebaute anfängt. Also am rande der neu geschaffenen freien fläche. Ich muss also nur Sub_2D09 nach 2D0D schieben und hab meinen Platz. Supi!
+
+So alles drinn... ich probier mal. Ok es verkackt auf ganzer länge. Scheiße!
+
+Möglicherweise muss ich nur die bankrückchanges rausnehmen aber es wird auch viel in der leveldarstellung rumgeeimert. Das könnte bedeuten, dass die neue sub_2D09 doch nicht nur für die gegnerdaten zuständig ist.
+
+ich werde sub_2D09 einfach mal überspringen und schauen ob nur der gegnerkrempel wegfällt!
+
+UND ES IST SO! Das ist ja schonmal ne gute Nachricht. 2D09 mit nops vollgeballert und alles funktioniert prima bis auf die Gegner. Jetzt müssen also alle romchanges raus bis auf die beiden eben reingemachten.
+
+Und die changes zurück sind natürlich noch wichtiger!!!
+
+TOLL!! Jetz sind alle entitys weg. Inklusive Mario!! Was machichn jez?
+
+Ich geh ne runde debuggern... das mit mario könnte daran liegen, dass dessen sprite sachen noch nicht in der neuen Rombank sind! Und möglicherweise werden die gegnerpositionen jetzt auch aus der neuen bank gelesen.  Oh mann... da klappt mal garnix... ich glaub ich hab mir das rom verzockt.... naja... ich werd nochmal ein funktionierendes nehmen und dann erstmal nur den kram aus rombank 23 rüberkopieren und den zum laufen kriegen versuchen. Und dann schauen wir weiter.
+
+2D09:
+
+CD 75 33
+CD C0 25
+CD 17 53
+
+...... OK! Ich hab das nochmal neu gemacht. Jetzt siehts zumindest machbar aus. Ich hab dann doch nur lokal geromchanged am anfang und ende von 25C0. Das meiste klappt, aber der chibibo lässt sich nicht töten und die items spinnen. Ersteres ist mir rätselhaft aber zweiteres kommt vermutlich daher, dass wir beim laden der items in der falschen rombank unterwegs sind. Naja. Nächstes mal. Es ist 9:18! Es wird zeit!
+
+
+28.12.2015
+
+So! Ich kümmer mich erstmal um die Item-sache. Eigentlich spinnt auf den ersten Blick nur die Blume. Sie kommt raus und wannder dann ein stückchen nach rechts oben. Einsammeln kann man sie. Ich werde mal schauen ob die Behavior-List da richtig gelesen wird. 
+
+Ok! Das Chibibo-Problem ist gelöst: Die seltsame 0110FF gehörte garnicht mehr zur Tilegrouplist. Stattdessen wird hier - so scheint es mir zumindest - gesammelt, was passiert wenn man auf einen gegner springt. (@3186) Da ich den bereich mit nullen gefüllt hatte fehlten diese drei werte. Wieder reingemacht und das Chibibo-Problem ist geschichte. Die Blume und n paar Items spacken aber immer noch.
+
+
+Seahorse boss
+Hüpfestatue
+rocket
+
+29.12.2015:
+
+Ich habe beschlossen den bestehenden kram erstmal in den Editor einzubauen. Dann kann ich mit dessen hilfe sehr viel effektiver testen um die bestehenden bugs im Rom einzukreisen.
+
+Zuerst einmal die Rom-Funktionen um Behaviour und tilegroup-list rein und raus zu schicken. .... sind drinne!
+
+Als nächstes müssen die listen vom projekt importiert und exportiert werden können. 
+
+... und hier wirds kompliziert! Die behaviourlist ist drinne aber bei den Tilegroups wirds kompliziert:
+
+Die tiles haben ja einen centerpoint der auch ihre position in den leveldaten darstellt. Ich brauche also die info über den centerpoint sowie die maße des gesammten tiles. Doch garnicht so mega kompliziert. Ich muss also erstmal alle controlbytes durchgehen und dabei die variablen xmax, xmin, ymax, ymin setzen.
+
+Ok ich bin da an was drann... aber ich hab mich ein wenig verrant. ImportEnemyTilegroups ist halbfertig und stimmt nicht ganz. Ich les die Pointer nur für links aus, mach aber dann für beide. Das krieg ich hin. Aber nächstes mal. So: 05:04h! Schlafi!
+
+01.01.2016:
+
+Frohes Neues! Habe die importEnemyTilegroups soweit fertig und bin beim Ausprobieren möglicherweise über das Problem gestolpert. Hatte ich vorher auch schonmal wahrgenommen aber dann nicht weiter beachtet: Durch das Umrechnen der Pointerlist sind manche Werte 0xFF und die Liste wird dann einfach dort beendet.... obwohl: nee... die wird ja per index angesteuert. Im Rom wird also garnicht das FF inspiziert. Aber in meinem Programm. Also: Checken ob auch noch n 00 nach dem FF kommt. 
+
+
+03.01.2016:
+
+Ok! Es startet und scheint zu klappen. Jetzt gehts um die Darstellung. Ich brauche zuerst eine Funktion mit der ich die Tilegroups in Bitmaps umwandeln kann. 
+
+Hab ich jetzt! Funktioniert prima! Next: Eine Funktion die die Behaviour-list durchgeht und immer den Wert nach dem ersten F8 benutzt um die passende Tilegroup zu identifizieren.
+
+Ok! Auch das sitzt. Jetzt muss ich mir Gedanken machen wie ich mit Entitys die keine Gegner sind usw umgehe. Ich spiele mit dem Gedanken irgendwo im Rom Beschreibungen für die Gegner zu speichern. Ist irgendwo platz?
+
+Klar! Und zwar nach der jeweiligen Level-Palette. Die sollten ja sowieso mit der Palette zusammen gelesen werden, da ja nicht jeder gegner mit jeder Palette möglich ist. 
+
+Da der Gedanke rumspukte immer noch eine alternative Levelpalette mit zu der ersten zu packen bleiben für die Gegnerinfos pro Palette 7E0 bytes. Bis zu 128 gegner sind bei harter Manipulation möglich. Ich hatte erst vor pro Gegner 16 bytes zu verwenden, was aber bei 128 Gegnern 0x200 bytes benötigen würde. Sind wir halt unordentlich und nehmen 15 bytes:
+
+Byte 0: Behaviourlistnr
+Bytes 1 - 14: Name
+
+Mögliche Gegner mit Palette 1:
+
+00 Chibibo
+02 Pakkun Flower
+04 Nokobon
+06 Pipe Fist
+08 King Totomesu
+0A #Platform Horizontal 3
+0B #Platform Vertical 3
+0C Falling Brick
+0E Fly
+20 Floating Fly
+35 #Falling Stalaktite
+36 #Instable platform
+38 #plattform diagonally 3
+39 #plattform diagonally 3
+3A #plattform vertical 2
+3B #patform horizontal 2
+3F Gao
+42 Bunbun
+49 Gira Launcher
+4C #skip level platform
+54 Rotating Fireball
+55 Headstand Pakkun
+
+Mögliche Gegner mit Palette 2:
+
+00 Chibibo
+02 Pakkun Flower
+04 Nokobon
+06 Pipe Fist
+0A #Platform Horizontal 3
+0B #Platform Vertical 3
+0C Falling Brick
+0E Land Gunion
+10 Honen
+16 Mekabon
+1A Dragonzamasu
+1D Yurarin
+20 Gunion
+24 Yurarin Boo
+2F 3x Torion
+30 Torion
+35 Falling Stalaktite
+36 #Instable platform
+38 #plattform diagonally 3
+39 #plattform diagonally 3
+3A #plattform vertical 2
+3B #patform horizontal 2
+3F Stationary Yurarin Boo
+48 Tamao
+49 Gira Launcher
+4C #skip level platform
+54 Rotating Fireball
+55 Headstand Pakkun
+
+Mögliche Gegner mit Palette 3:
+
+00 Chibibo
+02 Pakkun Flower
+03 Infinte Ganchan 
+04 Nokobon
+06 Pipe Fist
+0A #Platform Horizontal 3
+0B #Platform Vertical 3
+0C Falling Brick
+0E Kumo
+20 Floating Kumo
+25 Suu
+31 Tokotoko
+32 Hioihoi
+33 Ganchan
+35 Falling Stalaktite
+36 #Instable platform
+38 #plattform diagonally 3
+39 #plattform diagonally 3
+3A #plattform vertical 2
+3B #patform horizontal 2
+3C Batadon
+3F Fireball Tokotoko?
+47 Single Ganchan
+49 Gira Launcher
+4C #skip level platform
+54 Rotating Fireball
+55 Headstand Pakkun
+
+Mögliche Gegner mit Palette 4:
+
+00 Chibibo
+02 Pakkun Flower
+04 Nokobon
+06 Pipe Fist
+09 Pompon Flower
+0A #Platform Horizontal 3
+0B #Platform Vertical 3
+0C Falling Brick
+35 Falling Stalaktite
+36 #Instable platform
+38 #plattform diagonally 3
+39 #plattform diagonally 3
+3A #plattform vertical 2
+3B #patform horizontal 2
+3F Nyoloiin
+49 Gira Launcher
+4C #skip level platform
+52 Rocketon
+53 Chicken
+54 Rotating Fireball
+55 Headstand Pakkun
+56 Pionpi
+5B Tatanga
+60 Tatanga instant
+61 Biokinton
+
+Ok! Ist alles drinne! Jetzt muss ich das aus dem Rom auslesen.
+
+Auch das ist drinn. Als nächstes muss ich diese Liste im Level auswerten (mit der Palette) und eine Liste für Gegner sowie eine für Architektur erstellen.
+
+Alles gemacht. Der enemy-picker ist auch schon drinn spinnt aber noch ein Bisschen. Morgen weiter. 3:16: Ich bin müde! 
+
+
+4.1.2016
+
+Ok... ich muss beim Anklicken der Enemies eine Variable mit dem aktuellen Enemytyp setzen. Ausserdem brauche ich im Screen-Preview einen Layer der die Sprites anzeigt.
+
+Sprites sind drinne! Komplett! Rausnehmen, reintuen, alles klappt. Zugegeben: Gibt noch bugs aber ich bin ziemlich zufrieden.
+
+Next: Items!
+
+Sollte ich so machen wie die Röhren. Also wenn ich über einen beitembaren Block hovere wird signalisiert, dass ich ein item reintun kann. Allerdings reicht hier ein kleines Kontextmenü. 
+
+Ich hab auch mal infos für die Items @0x5000 ins Rom gepackt. Die muss ich auslesen.
+
+Ok! Auslesen ist drinne. Jetzt müssen beim levelwechsel auch die Items reingeladen werden.
+
+Auch das ist erfolgreich! Jetzt frage ich mich wie ich die Itemwahl umsetze. Ich denke mal ich werde es erstmal einfach lösen:
+
+Wenn man über einem in Frage kommenden Block das Mausrad bewegt kann man durch die 6 möglichen Items + kein Item durchswitchen. 
+
+Doof: Mouswheel über Picturebox ist ein Problemkind. Habe eine Seite gebookmarkt die da Abhilfe schaffen dürfte. Ist aber n batzen Code den ich erstmal verstehen muss. Und zwar Morgen. 05:51: Höchste Eisenbahn für Betting!
+
+5.1.2016:
+
+Heute habe ich die Items fertig gemacht. Alles funktioniert jetzt....    ... so halbwegs. :) Trotzdem der große Meilenstein ist erreicht. Jetzt gehts drum übersehene (und ignorierte) Fehler zu beseitigen und das ganze zu verfeinern. Nacht! Es ist 08:20! Morgen kommt der Zunker wegen Schreiben-Job.
+
+6.1.2016:
+
+So, erster Text geschrieben. Zurück zum Editor: Ich habe jetzt Buttons reingemacht mit denen ich neue leere Screens einfügen und bestehende entfernen kann. Jetzt mache ich mir grade Gedanken über Copy und Paste. Idee: Ich mache zwei Buttons mit denen ich den anfang der screen selection und das Ende auswählen kann. Idealerweise geht das auch über shift-klicken in der Panorama Ansicht. In dieser sollte der markierte Bereich auf jeden fall hervorgehoeen sein. Durch klicken auf einen copy button wird der ganze bereich in einem temporären Level gespeichert, dass in einem weiteren Panorama Tab einsehbar und evtl auch editierbar ist. Durch drücken des Paste buttons wird dann das temporäre Level ab dem folgenden Screen eingefügt. Sollte die zahl der möglichen Screens dabei überschritten werden wird kurz über YES NO Buttons gefragt ob man bis zum höchsten möglichen Screen füllen möchte. Die Röhren lasse ich dabei weg. Zumindest solange ihr returnscreen ausserhalb des selektierten Bereiches liegt. Ausserdem sind noch ein cut und ein paste over button denkbar mit denen der selektierte Bereich ausgeschnitten bzw über die bestehenden screens gepastet wird.
+
+14.1.2016:
+
+Selection ist drinn. Copy geht schon in ein templevel aber da raus wird schwierig. Ich brauch auf jeden fall eine copy-screen funktion. 
+
+15.1.2016:
+
+Ok... ich denke ich muss das folgendermaßen machen: Ein Level kann 32 Screens haben. Wenn also durch einfügen weiterer Screens das Level länger werden würde muss das Programm in irgendeiner Weise reagieren. Mein Favorit wäre dabei, dass das Level im Editor einfach länger sein kann als 32 Screens. Nach dem 32. kommt ein Screengroßer-Marker, der darüber informiert, dass der rest im Gameboy ignoriert wird und danach kann man nach herzenslust zwischenspeichern. Die Frage ist nur: Wie lang geht das gut? Ich schaue mal nach.
+
+Also:
+
+Screens: 		Werden in listen gespeichert. Es sind also ansich beliebig viele möglich.
+Checkpoints: 	Auch eine liste.
+Pipes: 			Sollten nach screen 32 nicht mehr funktionieren
+Enemys:			Sind auch in einer liste gespeichert. Allerdings haben sie eine fortlaufende xpos die die größe einer integer hat. Diese 					könnte theoretisch überlaufen. ... wenn dem level mehr als 144115188075855872 Screens hinzugefügt werden. Weiste was? Pfff... 				  Dann solls halt crashen!
+Items:			Diese sind auch in einer liste, haben aber wieder ne screen-notation. Also kein Problem. 
+
+
+Ok... dann muss das Program beim exportieren immer nur bis zu screen 32 gehen. Das sollte machbar sein. Was mach ich mit den röhren?
+Ich sorge dafür, dass pipes nur bis screen 32 erkannt werden und lasse auch den pipeeditor nur bis dahin arbeiten. Beim kopieren werden sie ignoriert.
+
+DONE... würde ich sagen... ausprobieren kann ichs noch nicht. :)
+
+Jetzt kann ichs. Alles ist drinn aber einiges spinnt noch. Die sprites spacken bei deleteScreen rum. Besonders wenn ich den ersten screen lösche. Und ich muss auf jeden fall nochmal den Pipeedit-Code durchgehen. 
+
+
+20.1.2016:
+
+Oh Mann! Ich habe vorhin angefangen die Levels doch als eine Liste von Screens aufzufassen. Hab also viel umgeschrieben und muss jetzt die Konsequenzen ausbügeln. Das ist ein ganzes Stück Arbeit! 154 Errors gibt es noch zu beseitigen. Naja.... im Notfall habe ich ein Backup. Erstmal schlafen. Es ist 4 und ich kann ja auch mal vernünftig sein.
+
+.getFullBonuspipeList()
+.getFullGeneralpipeList()
+.getFullEnemyList()
+.getFullItemList()

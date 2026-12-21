@@ -1,0 +1,368 @@
+{\rtf1\ansi\ansicpg1252\deff0{\fonttbl{\f0\froman\fprq2\fcharset0 Times New Roman;}}
+{\colortbl ;\red0\green0\blue0;}
+{\*\generator Msftedit 5.41.21.2508;}\viewkind4\uc1\pard\lang1031\f0\fs22 NEUE DATENSTRUKTUR:\par
+\par
+Jedes Level bekommt eine eigene ROM-Bank.\par
+Jede ROM-Bank ist 4000 Bytes gro\'df (4000 - 7FFF)\par
+Welt 1 benutzt ROM-Bank 04.\par
+\par
+010000 (4000):\tab Pointer zu Screenorder 1-1\par
+\par
+010018 (4018):\tab Pointer zu Titelscreen\par
+\par
+0100C0 (40C0):\tab Pointerliste Bonusscreens 1-1 (Platz f\'fcr 32 Screens)\par
+010100 (4100):\tab Screenorder 1-1 (Pointerliste) (Platz f\'fcr 32 Screens)\par
+\par
+011000 (5000):\tab Screens 1-1 (3000 Bytes Platz f\'fcr Screendaten)\par
+\par
+\par
+\par
+\par
+\par
+hex workshop 6\par
+http://www.enliten.force9.co.uk/gameboy/memory.htm\cf1\par
+\cf0 http://rs145l32.rapidshare.com/files/322331794/dl/idapro55.zip\cf1\par
+\par
+Aus irgendeinem Grund hat sich bei mir der Wunsch festgesetzt, einen Level-Editor f\'fcr Super Mario Land zu basteln. Ich errinnere mich, dass es zuerst nur eine Idee war. Sie kam mir selber recht bescheuert vor. Hinzu kam, dass ich keine ernsthafte Ahnung hatte wie ich es angehen soll. Nichtsdestotrotz ging ich es an.\par
+\par
+Mein erster Ansatz (ich denke mal es d\'fcrfte jetzt irgendwo um die sechs Jahre zur\'fcckliegen) war das Super Mario Land Rom in einem Hex-Editor zu \'f6ffnen. Ich erinnere mich noch heute, wie ich mich dar\'fcber gefreut habe, dass ich direkt in den Ersten Bytes die Worte "Super Mario Land" als normalen ASCII Text fand. Wer sich ein wenig mit Gameboy-Roms auskennt, d\'fcrfte ahnen, dass es ausser diesem besagten Romnamen keinen weiteren ASCII-Text zu finden gab. Ich sah mich also mit einer schieren \'fcbermacht an Hexadezimalziffern konfrontiert, scrollte rauf und runter, \'e4nderte nach dem Zufallsprinzip ein paar, startete das ver\'e4nderte Rom und so weiter. Am Ende war mir klar, dass ich keine Ahnung hatte, und dass es wohl besser sei mich mit etwas anderem zu besch\'e4ftigen.\par
+\par
+Nicht all zu viel sp\'e4ter entdeckte ich in der B\'fcchersammlung meiner damaligen Freundin ein Buch, dass mich wieder zur\'fcck ins Rennen bringen sollte. Es war Rodney Zaks "Die Programmierung des Z80". (Gibts inzwischen f\'fcr Lau als E-Book: http://www.msxarchive.nl/pub/msx/mirrors/msx2.com/zaks/index-nf.htm) Is klar was Ihr jetzt denkt: "Was ist denn das f\'fcr ne abgefahrene Nerd-Perle!?" Nicht ganz meine Freunde. Das Buch hatte Ihr ihr Vater einmal mitgegeben, vermutlich in einer Art verblendeten, v\'e4terlichen Hoffnung, sie w\'fcrde eine tiefe und innige Beziehung zu einem Mikroprozessor aufbauen, der widerum selber ihr Vater sein k\'f6nnte. Das Ende vom Lied kann jeder singen: Sie hat vorne mal ein bisschen drinn gebl\'e4ttert, hinten mal ein bisschen drinn gebl\'e4ttert und es dann in den Schrank gelegt. \par
+\par
+Da w\'e4re es vermutlich auch bis zu seiner Vernichtung im dritten Weltkrieg liegengeblieben, h\'e4tte ich mir nicht beim St\'f6bern in der Stadtb\'fccherei ein Buch \'fcber die Geschichte des Mikroprozessors mitgenommen. Ich hatte nicht damit gerechnet, dass ein solches Buch so interessant sein kann. Als ich v\'f6llig begeistert \'fcber die Kuriosit\'e4ten die darin beschrieben werden berichtete, kramte meine Freundin "Die Programmierung des Z80" hervor. Ich las ein wenig darin, stellte fest, dass der Z80 in heutigen Ger\'e4ten wohl nicht mehr verbaut wird und legte das Buch beiseite. \par
+\par
+Einige Tage sp\'e4ter fiehl mein Blick erneut auf das Buch. Es war interessant geschrieben aber ich hatte keine Verwendung f\'fcr Z80-Maschinensprache. Trotzdem beschloss ich mir mal den Wikipedia-Artikel zum Thema Z80 anzusehen. Dabei stolperte ich \'fcber die information, dass der im Gameboy verwendete Prozessor, bis auf einige minimale Details identisch mit dem Z80 ist. Da ich ja den Super-Mario-Floh im Ohr hatte beschloss ich das Buch doch zu lesen. \par
+\par
+Wenn das Buch mir eines deutlich gemacht hat dann ist es folgendes: Es gibt da draussen massenweise Leute, denen beim Begriff Assambler der Angstschwei\'df auf der Stirn steht. Sie denken, dass Leute die ASM coden k\'f6nnen \'fcber mindesten sechzehn Gehirne verf\'fcgen. Kurz gesagt: Es ist die g\'e4ngige Meinung, dass Maschinencode f\'fcr gew\'f6hnlicht Menschen nicht erschlie\'dfbar ist. Auch auf die Gefahr hin, dass ihr mich f\'fcr ein sechzehnhirniges Supergenie haltet: ASM IST NICHT SCHWER, ES IST NUR AUFW\'c4NDIG!! \par
+\par
+Zugegeben, wenn ich mich in die Zeit zur\'fcckversetze, in der ich ausser einem bischen Pascal und einer Priese Basic keine besonderen Programmiererfahrungen hatte kann ich verstehen, dass man ASM-Code als unverst\'e4ndlich auffassen kann. Um ASM zu verstehen ist es absolut notwendig so viel wie m\'f6glich \'fcber den zugeh\'f6rigen Microprozessor zu wissen und zu begreifen. Wer nichts \'fcber Prozessoren wei\'df, f\'fcr den wird ASM-Code vermutlich nie mehr als ein Haufen Zahlen und Buchstaben sein.\par
+\par
+Ich will mich hier im \'fcbrigen nicht als Korif\'e4he auf dem Gebiet des kunstvollen high-level-coding-Ballets oder als jemand der seinen Z80 wie seine eigene Westentasche kennt darstellen. Ich habe weder Informatik studiert noch habe ich besonders ausgiebige Programmiererfahrungen. Ich bin Musiker! Von daher kann es sein, dass ich von Zeit zu Zeit etwas schreibe, was so nicht ganz stimmt. Sollte also einer der findigeren Leser so findig sein, dass er eine solche Unstimmigkeit findet, empfinde ich es keineswegs als Anma\'dfung mir eine kleine Nachricht zukommen zu lassen. Ich werde dann versuchen die Falschinformationen zu korrigieren (oder mich auf eine hitzige Diskussion einlassen).\par
+\par
+So... jetzt schwafel ich hier schon recht lange, und trotzdem habe ich noch garnicht erw\'e4hnt warum ich den Schei\'df hier \'fcberhaupt schreibe. Dem ist wie folgt: Ich bastele jetzt ja schon seit geraumer Zeit an diesem Mario kram rum und um so mehr ich dieses verflixte Game in den Griff bekomme, desto mehr w\'e4chst die Angst in mir, dass ich den \'dcberblick verliere. Es werden immer mehr Textdateien, Screenshots und so weiter. Ich schreibe dieses Dokument also zuallererst einmal um ein Wenig Ordnung zu schaffen. Des Weiteren glaube ich auch, dass mir ein solches Dokument die M\'f6glichkeit bietet, das Projekt, sollte es je abgeschlossen werden, geb\'fchrend zu res\'fcmieren. Ich schreibe das Dokument also in erster Linie f\'fcr mich. Trotzdem ist es mir ein Anliegen das was ich schreibe allgemeinverst\'e4ndlich zu formulieren. Schlie\'dflich hat man bei einem solchen Hobbie im daylie social live nicht besonders viele mit denen man dar\'fcber plaudern kann. Vielleicht werden es so ja ein paar mehr! ;) LOL ROFL!!! <3 <3\par
+\par
+Nunja ... ich denke ich habe gerade sowas wie ein Vorwort geschrieben.... das wollte ich garnicht! Aber ich halte den ausschweifenden Stil f\'fcr angenehmer. Kompakte Info-Dokumente gibts genug. \par
+\par
+Eins sei noch gesagt: Ich werde nicht immer alles bis ins Detail erkl\'e4ren. Wenn ich es sein lasse dann kann das zwei Gr\'fcnde haben: 1. Ich habs selber noch nicht ganz verstanden. (Wenn das der Fall ist gebe ich mir die bl\'f6\'dfe und schreibs dazu!) 2. Es hat schon jemand anderes genau dieses Thema hervorragend erkl\'e4rt. (In diesem Falle gebe ich einem Link zu besagtem Dokument an. Ich geh mal davon aus, dass Ihr Englisch sprecht. Andere Sprachen ausser Englisch und Deutsch werde ich euch nicht zumuten.)\par
+\par
+\par
+\ul DIE SUCHE NACH DEN LEVELDATEN\par
+\ulnone\par
+Als ich damals im Hexeditor (ich benutze Hex-Workshop und bin damit sehr zufrieden) das SML-Rom \'f6ffnete hatte ich folgenden Gedanken im Kopf:\par
+\par
+Die Levels in SML sind aus diversen 8x8 Pixel gro\'dfen Bl\'f6cken zusammengepuzzelt. Diese Bl\'f6cke nennt man Tiles und jedes GB-Spiel verwendet sie. Es h\'e4ngt alledings vom Gamedesign ab wie stark man sie wahrnimmt. Ich finde bei SML nimmt man sie recht deutlich wahr. Auf dem Bilschirmauschnitt der das Level darstellt ist Platz f\'fcr 20 x 16 solcher Tiles. \par
+\par
+Meine \'dcberlegung war also, dass die Reihenfolge der Tiles der einzelnen Level ja irgendwo im ROM drinn sein muss. Ich stellte mir das folgenderma\'dfe vor: \par
+\par
+Das Bild in SML scrollt horizontal was nahelegt, dass das Level in senkrechten Zeilen geladen wird. (Es werden also wenn Mario nach rechts rennt immer die n\'e4chsten sechzehn \'fcbereinandergestapelten Tiles geladen damit das Level weitergeht.) \par
+\par
+Da oftmals mehr als acht verschiedene Tiles zu sehen sind ging ich davon aus, dass es f\'fcr jedes Tile einen entsprechenden 2 Byte langen Wert (quasi ein Name) gibt. \i (Bits?? Bytes?? Hex?? H\'e4\'e4\'e4???? Ich geh mal davon aus, dass ihr in etwa wisst was ich meine. Ich habe keinen Bock das alles komplett nochma aufzurollen. Solltet ihr wirklich garnict wissen wovon ich rede st\'f6bert ein bischen im Netz danach. Die ersten Kapitel von "Die Programmierung des Z80" sind auch sehr informativ.) \i0\par
+\par
+Ich erwartete also, dass irgendwo im ROM eine Bytefolge zu finden sei, die Zeile f\'fcr zeile alle Tiles der einzelnen Levels enthalten. Leider wurde ich nicht f\'fcndig. \par
+\par
+Wie sich sp\'e4ter herausstellen sollte waren meine Vermutungen gar nicht so falsch wie ich damals dachte. Die Level sind tats\'e4chlich Zeilenweise gespeichert und es gibt auch f\'fcr jedes Tile eine 2 Byte lange Bezeichnung. \par
+Allerdings sind die Tiles nicht einfach eines nach dem anderen im ROM abgelegt sondern gewisserma\'dfen komprimiert. So sicher ich das heute wei\'df, so sehr empfand ich es damals als frustrierend das ich einfach die Levelinformationen nicht fand. Nunja.. stattdessen besch\'e4ftigte ich mich mit ASM. Meine Hoffnung war die, dass ich, sollte es mir gelingen den Code von SML zu verstehen, auch die Stelle im Code finden w\'fcrde an der die Level geladen werden. \par
+\par
+Ich bewaffnete mich also mit Hexeditor und NO$GMB \i (Ein Gameboy-Emulator mit unz\'e4hligen Debugging-Features. Ihr k\'f6nnt ihn hier kostenlos herunterladen: http://nocash.emubase.de/gmb.htm Das Teil ist absolut geil also seid so nett und spendet dem Kollegen n paar \'80 wenn er euch gef\'e4llt)\i0  und durchk\'e4mmte das ROM auf der Suche nach der Levelladefunktion. Dabei wurde mir recht schnell klar, wie viel Code doch in so ein winziges 64kByte-File passt. Ich entdeckte die verschiedendsten Routinen. Eine sorgte daf\'fcr, dass Mario ein Leben verliert wenn er in ein Loch f\'e4llt. Eine andere zeigte die Zahl der gesammelten M\'fcnzen an. Doch so viele ich auch fand, diejenige in der das eigentliche Level geladen wurde blieb mir verborgen. \par
+\par
+Den jenigen die jetzt schon wieder denken "Ich versteh kein Wort" sei gesagt: ich erz\'e4hle nur! H\'f6rt zu. Ihr m\'fcsst jetzt noch nicht alles raffen wovon ich quatsche! ... weiter im Text!\par
+\par
+Vor etwa einem Monat besuchte ich mal wieder www.romhacking.com und entdeckte dort (erst zu meinem Entsetzen dann zu meinem Entz\'fccken) ein Dokument namens "\cf0\fs24 Frank15\rquote s notes on how to hack Super Mario Land including level and enemy information"\cf1\fs22 , dass recht detailiert beschrieb wo sich die Levelinformationen im SML-Rom befinden. \i (hier ist es: http://www.romhacking.net/docs/334/)\i0  Meine erste Reaktion war Ver\'e4rgerung. Es st\'f6rte mich, dass mir jemand zuvor gekommen war. Als ich das Dokument dann aber studierte wurde mir klar, dass mit den darin gegeben Informationen zwar Level gebaut werden k\'f6nnen, diese aber bez\'fcglich ihres Umfangs sehr vielen beschr\'e4nkungen unterliegen. Mir wurde recht schnell klar, dass das viele ASM was ich mir reingetan hatte eine Art Wunderwaffe f\'fcr die Beseitigung dieser Beschr\'e4nkungen darstellt. \par
+\par
+In "Frank15' notes" wird die Datenstruktur der SML-Levels beschrieben. SML Besteht aus 4 Worlds. Diese lassen sich wie folgt unterteilen:\par
+\par
+\tab 16 Tiles \tab = 1 Zeile\par
+\tab 24 Zeile \tab = 1 Screen\par
+\tab X Screens \tab = 1 Level (Die Zahl der Screens pro Level ist variabel)\par
+\tab 3 Level \tab = 1 World\par
+\tab 4 Worlds\tab = Super Mario Land ;)\par
+\par
+\par
+\par
+\tab\tab\par
+\tab\tab\tab\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\ul Was will ich machen?\par
+\ulnone\par
+1. Mehr als zwei R\'f6hren pro Level.\par
+2. L\'e4ngere Level.\par
+\par
+\par
+\ul Mehr als zwei R\'f6hren pro Level:\par
+\ulnone\par
+\par
+Die Zahl der Bonus R\'e4ume muss erh\'f6ht werden.\par
+Daf\'fcr m\'fcssen alle Pointer verschoben werden.\par
+\par
+\par
+\par
+\par
+AN $21CA ist der Pointer der 1-1 l\'e4d!!!:\par
+\par
+\par
+PROZEDUR 22A9 (R\'f6hrenlogik?):\par
+\par
+PROZEDUR 2321 (Zertr\'fcmmerbarer Stein Logik?)\par
+\par
+PROZEDUR 2321 (Komplett wei\'dfes Tile)\par
+\par
+PROZEDUR 084E (Levelende??)\tab\tab\tab\tab\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+&8000 Verweis auf 1 - 1\par
+\par
+\par
+\par
+\par
+\par
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\par
+\par
+LEVEL DATA\par
+\par
+Welt 1:\par
+\par
+\pard\ri68\tx3550 $A200 - $B8D7\tab (L\'e4nge: $16D8)\par
+\pard\ri4472\tx3550\par
+\par
+Welt 2:\par
+\par
+\pard $56CD - $65D2\tab\tab\tab (L\'e4nge: $0F06)\par
+\par
+\par
+Welt 3:\par
+\par
+$D22C - $E416\tab\tab\tab (L\'e4nge: $11EB)\par
+\par
+\par
+Welt 4:\par
+\par
+$65D3 - $7FFD\tab\tab\tab (L\'e4nge: $1A2B)\par
+\par
+SCREEN ORDER\par
+\par
+1-1: $A198-$A1B5\tab\tab ($6198 - $61B5)\par
+1-2: $A1BD-$A1D8\par
+1-3: $A1E0-$A1FD\par
+2-1: $55C1-$55E0\par
+2-2: $55E8-$5603\par
+2-3: $560B-$562E\par
+3-1: $D045-$D072\par
+3-2: $D07A-$D099\par
+3-3: $D0A1-$D0BE\par
+4-1: $5636-$5663\par
+4-2: $566B-$5692\par
+4-3: $569A-$56C9\par
+\par
+\par
+\par
+Struktur:\par
+\par
+Die Level setzen sich aus x Screens a 16 x 20 Tiles zusammen.\par
+\par
+Die Reihenfolge der einzelnen Screens wird in der Screen Order angegeben.\par
+\par
+Die Screen Order ist eine Liste aus 2 Byte langen Pointern die jeweils auf die Position des Screeninhalts verweisen.\par
+\par
+Screens k\'f6nnen auch mehrfach verwendet und in beliebiger Reihenfolge aneinandergeh\'e4ngt werden.\par
+\par
+Dem Pointer zum letzten screen folgt ein FF.\par
+\par
+FF bedeutet, dass der Folgescreen leer dagestellt wird und dient vermutlich auch als Information f\'fcr das spiel, dass das Level zu Ende ist. Am rechten Rand des Screens werden automatisch die Levelausg\'e4nge positioniert.\par
+\par
+Die Screens werden in senkrechten Zeilen von links nach rechts aufgebaut.\par
+\par
+Jede Zeile besteht aus 16 Tiles.\par
+\par
+Das erste Nibble enth\'e4lt die Position des ersten darzustellenden Tiles von oben gez\'e4hlt.\par
+\par
+Um beispielsweise einen grauen Block an die Position 03 von oben zu setzen muss das erste Nibble $2 sein.\par
+\par
+Das zweite Nibble enth\'e4lt die information wie viele aufeinanderfolgende Tiles dargestellt werden sollen. F\'fcr einen einzelnen grauen Block muss hier eine 1 hin.\par
+\par
+Mit diesen Informationen versorgt lie\'dft der Gameboy das n\'e4chste Byte aus und l\'e4d das entsprechende Tile aus dem VRAM. F\'fcr den Grauen Block ist der ben\'f6tigte Wert die $62\par
+\par
+Ein weiteres Beispiel:\par
+\par
+Um von zweiten position von oben das Wort MARIO von oben nach unten zu schreiben ist folgendes n\'f6tig:\par
+\par
+Zuerst muss das erste Nibble auf $1 gesetzt werden um dem Gameboy klar zu machen, dass wir \par
+das ab dem 2. Tile Grafiken einf\'fcgen wollen. Als n\'e4chstes muss das 2. Nibble auf $5 gesetzt werden um dem Gameboy zu erkl\'e4ren, dass wir f\'fcnf aufeinanderfolgende Tiles darstellen wollen. Nun m\'fcssen nur noch die nachfolgenden 5 Bytes mit den Tilepositionen im VRAM gef\'fcttert werden. In diesem Falle w\'e4ren das:\par
+\par
+16 0A 1B 12 18\par
+\par
+Nachdem alle Eingriffe in eine Zeile gemacht wurden muss diese mit FE beendet werden.\par
+\par
+\par
+\par
+\par
+\par
+\par
+LEVEL DATA\par
+\par
+Level information for World 1 is from $A200-$B872, though it looks like there's free space from $A200-$B8D7, if needed.\par
+\par
+Level information for World 2 is from $56CD-$65D2, while level information for World 4 is from $65D3-$7DAD, though there's a decent amount of free space, up to $7FFD. The information for worlds 2 and 4 run together, and you could likely use more space for World 4 by using less for World 2, and vice versa.\par
+\par
+Level information in World 3 is from $D22C-$E416. No additional free space this time.\par
+\par
+And here is the data that determines the screen order: each "screen" is two bytes; specifically, the address of the start of the screen you want to use for that "screen" of the level. If desired, you can start the screen after any occurance of FE without trouble, though it's easiest to design levels by just working with individual screens of twenty FEs.\par
+\par
+The four bytes before the screen order for the levels is for the screen you would like to use for up to two bonus rooms. 1-2, 2-3, and 4-3 have this as well, even though you cannot add bonus rooms for those levels. Maybe with ASM, but that's above my level here.\par
+\par
+Note that the addresses, for some reason, are listed as 4000 lower than they truly are for World 1, and 8000 lower for World 3. No idea why, but they are.\par
+\par
+SCREEN ORDER\par
+\par
+1-1: $A198-$A1B5\par
+1-2: $A1BD-$A1D8\par
+1-3: $A1E0-$A1FD\par
+2-1: $55C1-$55E0\par
+2-2: $55E8-$5603\par
+2-3: $560B-$562E\par
+3-1: $D045-$D072\par
+3-2: $D07A-$D099\par
+3-3: $D0A1-$D0BE\par
+4-1: $5636-$5663\par
+4-2: $566B-$5692\par
+4-3: $569A-$56C9\par
+\par
+As for editing the levels--or screens themselves, each screen is made up of 20 vertical lines. The information for each vertical line ends in FE. A vertical line with no objects would simply have another FE after the previous FE. Objects you want to use require at least two bytes: one for the vertical location in that line, and another for the actual object.\par
+\par
+Let's see if I can word this better, 'cause that's confusing even for me to look at. For the first byte, you'd have to have something like, say, E2. The E is the vertical height for the object, and the 2 is the number of objects you're going to have. After the E2, you would have two more bytes, to indicate the two objects at the E and F heights. Probably ground tiles in this case. And of course, you'd put FE after you've put all the objects you want for that vertical line.\par
+------------------------------------------------------------------------------------------------------------------\par
+ENEMIES\par
+\par
+Each enemy is three bytes, looking enemy looks something like this:\par
+\par
+19 8F 04\par
+\par
+The first byte is for the horizontal position, by pixels. Each screen has 0A "spaces." The checkpoints at every level are at 00, 28, 50, 78, A0, and C8, for your convenience, if you have trouble keeping track of where in the level you're placing enemies: they're useful points of reference. It is important to place the enemies in the same horizontal order they appear in the level, or the spites can mess up.\par
+\par
+The second byte is, mostly, the vertical position. 0F is actually ground level. 4F, 8F, and CF can also be used to fine-tune the horizontal positioning a little more. Also, 4x and Cx should be used for Piranha Plants and Bullet Bill cannons so that they appear correctly. Jumping fish start start at 13, 53, 93, or D3, depending on how you want it to be aligned horizontally.\par
+\par
+The third byte is the specific enemy. A list of common enemies is below.\par
+\par
+And below is the location for the enemies, and other non-power-up sprites for each level. Tempting as it is, you are not allowed to use fewer enemies in one level to add more to another. It's really annoying in 3-3, which uses way too few sprites.\par
+\par
+1-1: $A002-$A070\par
+1-2: $A073-$A0FC\par
+1-3: $A0FE-$A18D\par
+2-1: $5179-$5220\par
+2-2: $5222-$5299\par
+2-3: $529B-$530F\par
+3-1: $CE74-$CF1B\par
+3-2: $CF1D-$CFD6\par
+3-3: $CFD8-$D03D\par
+4-1: $5311-$5403\par
+4-2: $5405-$54D3\par
+4-3: $54D5-$55B8\par
+\par
+And the enemy list. Add 8 to the first digit to have an enemy appear in hard mode only. Like 80 would be a Goomba that only appears in hard mode, A4 would be a jumping seahorse that appears only in hard mode, etc. This also applies to the moving platforms, despite that the original game never had hard mode-only moving platforms.\par
+\par
+00: Goomba.\par
+02: Piranha Plant.\par
+03: Infinite giant boulders.\par
+04: Bomb Koopa.\par
+06: Pipe fist.\par
+08: Sphinx boss.\par
+09: Bubble-spitting flower.\par
+0A: Vertically moving platform.\par
+0B: Horizontally moving platform.\par
+0C: Stone that falls after a few seconds, used in 1-3.\par
+0E: Fly (world 1) or jumping spider (world 3)--same enemy, different graphics for it.\par
+10: Jumping skeleton fish.\par
+16: Head-throwing robot.\par
+1A: Seahorse boss.\par
+1D: Swimming seahorse.\par
+24: Jumping seahorse.\par
+25: Descending ceiling spider.\par
+2F: Triple fish.\par
+31: Really really fast running stone head.\par
+32: Stone head boss.\par
+35: Falling stalactite.\par
+36: Platform that falls when stepped on.\par
+38: Diagonally moving platform.\par
+39: Diagonally moving platform. Can't think which was which.\par
+3A: Skinny vertically moving platform.\par
+3B: Skinny horizontally moving platform.\par
+3C: Flying stone head.\par
+3F: Sphinx (world 1) or snake (world 4)--same enemy, different graphics for it.\par
+42: Flying arrow-dropping bee.\par
+47: Single giant boulder.\par
+48: Seahorse invincible fireball protector.\par
+49: Bullet Bill cannon.\par
+52: Airplane gunner.\par
+53: Flying chicken.\par
+54: Roto-Disc.\par
+55: Upside-down Piranha Plant.\par
+56: Jumping zombie ninja.\par
+61: Cloud boss.\par
+------------------------------------------------------------------------------------------------------------------\par
+PIPES\par
+\par
+$D0CA starts pipe information. The pipe information has six bytes. Like for the first bonus pipe room in 1-1, the bytes are as follows:\par
+\par
+05 01 01 06 18 88\par
+\par
+The first byte is the screen number where you can enter the pipe. Keep in mind that the first screen of the level if 03, the second screen is 04, the third 05, et cetera.\par
+\par
+The second byte is the horizontal location for the left side of the pipe. There must be a pipe here: if there is no pipe at this location, Mario will not just enter whatever ground is there.\par
+\par
+The third pipe indicates where the pipe will lead. Only 01 or 02 should be used; these indicate two bonus rooms. If the third byte above were changed to 02, then the first bonus room in level 1-1 would be identical to the second. Values above 02 should not be used: these lead to either single screens of a level that cannot be completed, garbage screens, or other random stuff you don't want.\par
+\par
+The fourth byte indicates the screen you'll wind up at when you exit the bonus room. Notice that this does not have to be the same as the first byte: you can exit on a different screen that you entered from! However, if you exit the bonus room from a part of the level that comes before the bonus room, you will be able to re-enter, unlike when you exit the bonus room from the screen you entered.\par
+\par
+The fifth and sixth bytes are the horizontal and vertical positions that you'll appear on the screen when you exit the bonus room. It seems to go by pixels from the left for the first byte, and pixels from the top for the second byte.\par
+\par
+Pipes cannot be used in 1-2, 2-3, or 4-3: some sort of fancier hacking may be able to get usable bonus rooms for those levels, but those levels are skipped in the data. The other nine levels can have up to two bonus rooms each.\par
+------------------------------------------------------------------------------------------------------------------\par
+ITEMS\par
+\par
+$D13F starts the information for items! Each item has three bytes. The first mushroom in 1-1 has this:\par
+\par
+04 02 28\par
+\par
+The first byte indicates the screen number that the item is in. There can be more than one item on the same screen. Keep in mind that the screens, again, start with 03 at the very start of the level.\par
+\par
+The second byte indicates the horizontal position of the item on the screen. No vertical assignment necessary: the item will automatically put itself in the brick, ?-block, or invisible block object (?) on that vertical line. If there is more than one such block on the same vertical line, the item will always be in the top-most block. You cannot have two items on the same vertical line, even if there are two blocks on the vertical line.\par
+\par
+The third byte indicates the item inside the box. 28 is for a mushroom, 2A for a 1-up heart, 2C for a star, C0 for a multiple coin box, 07 for a rising platform, and F0 for a "blank" box: this is usually used to make invisible blocks appear, but it can be used for normal bricks and ?-blocks as well. There is probably a special invisible block object that must be used in the main layout of the screen itself for F0 to be used as a normal invisible block, though.\par
+\par
+Enemies can be placed inside bricks and ?-blocks, but they do not seem to harm Mario, and Mario cannot kill them, either.\par
+\par
+Any ?-block not assigned to an item will always have 1 coin. Any brick without an item assigned will always be a regular brick.\par
+}
+ 
